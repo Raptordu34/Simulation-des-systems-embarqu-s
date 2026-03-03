@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="content.css">
+</head>
+<body class="mode-detailed">
+    <h2>Contexte</h2>
+
+    <!-- Mode Résumé -->
+    <div class="compact-content">
+        <h3 style="margin-top: 0;">📌 Synthèse</h3>
+        <ul>
+            <li><strong>Démonstration :</strong> prouver le comportement ou les performances d'un système à un client, une autorité ou une équipe projet.</li>
+            <li><strong>Mise au point :</strong> affiner et régler le système (paramètres, lois de commande, architecture) de façon itérative avant de le figer.</li>
+            <li><strong>Validation :</strong> s'assurer que le système satisfait ses exigences fonctionnelles et de performance sans avoir à tester sur le système réel.</li>
+            <li><strong>Maintien en conditions opérationnelles :</strong> rejouer des scénarios de référence pour vérifier qu'une évolution logicielle ou matérielle ne dégrade pas le comportement existant.</li>
+            <li><strong>Entraînement à l'utilisation :</strong> former les opérateurs sur simulateur sans risque pour les personnes, les équipements ou la mission.</li>
+            <li><strong>Informatisés :</strong> les sous-systèmes embarquent du logiciel (RTOS, lois de commande, supervision) qui pilote leur comportement.</li>
+            <li><strong>Hétérogènes :</strong> ils relèvent de domaines physiques différents — mécanique, électronique, thermique, hydraulique, logiciel — avec des dynamiques et des échelles de temps propres à chacun.</li>
+            <li><strong>Reliés :</strong> ils échangent en permanence des données via des bus de communication embarqués (CAN, ARINC 429, AFDX, MIL-STD 1553…).</li>
+            <li><strong>Pluridisciplinaires :</strong> leur conception et leur validation mobilisent simultanément plusieurs corps de métier — mécaniciens, électroniciens, informaticiens, automaticiens.</li>
+        </ul>
+    </div>
+
+    <!-- Mode Détaillé (Défaut) -->
+    <div class="detailed-content">
+
+        <h3>1. Dans l'industrie, la simulation est utilisée pour…</h3>
+        <p>La simulation intervient à toutes les phases du cycle de vie d'un système embarqué, de la conception amont jusqu'au maintien en service. Elle couvre cinq grandes finalités :</p>
+
+        <div class="usage-cards">
+
+            <div class="usage-card">
+                <div class="usage-number">1</div>
+                <div class="usage-body">
+                    <h4>La démonstration</h4>
+                    <p>Montrer le comportement ou les performances d'un système à un client, une autorité de certification ou une équipe projet, sans disposer du système réel ou avant qu'il soit opérationnel.</p>
+                    <p><em>Ex : démontrer à un donneur d'ordre qu'une loi de commande stabilise l'aéronef dans des conditions de vent définies, à partir d'un modèle de dynamique de vol.</em></p>
+                </div>
+            </div>
+
+            <div class="usage-card">
+                <div class="usage-number">2</div>
+                <div class="usage-body">
+                    <h4>La mise au point d'un système</h4>
+                    <p>Affiner et régler le système de façon itérative — paramètres de contrôleur, architecture logicielle, dimensionnement mécanique — sans risque de casse et à coût réduit. Le cycle modifier → simuler → analyser est bien plus rapide que le cycle modifier → fabriquer → tester.</p>
+                    <p><em>Ex : réglage des gains PID d'un ABS sur modèle véhicule, optimisation de la taille d'un radiateur sur un modèle thermique embarqué.</em></p>
+                </div>
+            </div>
+
+            <div class="usage-card">
+                <div class="usage-number">3</div>
+                <div class="usage-body">
+                    <h4>La validation d'un système</h4>
+                    <p>S'assurer formellement que le système satisfait ses exigences fonctionnelles et de performance à chaque niveau d'intégration (SIL → PIL → HIL). Certaines situations à valider — pannes multiples simultanées, conditions extrêmes — seraient impossibles ou trop dangereuses à reproduire sur le système réel.</p>
+                    <p><em>Ex : les autorités de certification (EASA, FAA) exigent que des milliers de combinaisons de pannes soient testées en simulation avant d'autoriser un premier vol.</em></p>
+                </div>
+            </div>
+
+            <div class="usage-card">
+                <div class="usage-number">4</div>
+                <div class="usage-body">
+                    <h4>Le maintien en conditions opérationnelles (MCO)</h4>
+                    <p>Tout au long de la vie du produit, rejouer des scénarios de référence sur simulateur pour vérifier qu'une évolution logicielle, un correctif ou un changement de composant ne dégrade pas le comportement existant (test de non-régression). Permet également de diagnostiquer des défaillances en rejouant les conditions d'une mission réelle.</p>
+                    <p><em>Ex : après une mise à jour du calculateur de vol, rejouer la batterie de tests de référence en HIL pour valider la non-régression avant remise en service.</em></p>
+                </div>
+            </div>
+
+            <div class="usage-card">
+                <div class="usage-number">5</div>
+                <div class="usage-body">
+                    <h4>L'entraînement à l'utilisation d'un système</h4>
+                    <p>Former les opérateurs à des procédures complexes ou d'urgence sans mettre en danger des vies, des équipements ou la mission. La fidélité visée est comportementale (ressenti, réponse à une commande), pas nécessairement physique.</p>
+                    <p><em>Ex : un pilote de ligne acquiert ses qualifications de type sur Full Flight Simulator certifié EASA niveau D, incluant des scénarios de panne moteur au décollage impossibles à reproduire en vol réel pour l'entraînement.</em></p>
+                </div>
+            </div>
+
+        </div>
+
+        <h3>2. Les systèmes composant un produit industriel sont en général…</h3>
+        <p>Un produit industriel complexe (avion, véhicule, centrale, équipement médical) est constitué de sous-systèmes qui partagent quatre caractéristiques structurantes, directement impactantes pour leur simulation :</p>
+
+        <div class="systems-grid">
+
+            <div class="sys-card sys-info">
+                <h4>Informatisés</h4>
+                <p>Les sous-systèmes embarquent du <strong>logiciel</strong> — RTOS, lois de commande, supervision, diagnostic — qui pilote leur comportement en temps-réel. Ce logiciel est souvent critique (niveaux DAL A/B en avionique, ASIL D en automobile).</p>
+                <p>C'est précisément pour tester ce logiciel en amont que les approches SIL et PIL ont été développées : le code est exécuté contre un modèle de son environnement physique, avant que le matériel cible soit disponible.</p>
+                <p><em>Ex : calculateur moteur (ECU), calculateur de vol (FCC), unité de contrôle de freinage (ABS/ESC).</em></p>
+            </div>
+
+            <div class="sys-card sys-hetero">
+                <h4>Hétérogènes</h4>
+                <p>Ils relèvent de <strong>domaines physiques différents</strong> — mécanique, électronique, thermique, hydraulique, pneumatique, logiciel — chacun obéissant à ses propres équations et ayant ses propres constantes de temps (de la microseconde pour l'électronique à la minute pour la thermique).</p>
+                <p>La simulation doit être <strong>multi-physique</strong> et multi-domaine. C'est le rôle de la co-simulation (norme FMI/FMU) et d'outils comme MATLAB/Simulink ou Modelica.</p>
+                <p><em>Ex : un système de freinage ABS combine dynamique véhicule, actuateurs hydrauliques, algorithme de commande et capteurs de vitesse.</em></p>
+            </div>
+
+            <div class="sys-card sys-linked">
+                <h4>Reliés</h4>
+                <p>Les sous-systèmes échangent en permanence des données via des <strong>bus de communication embarqués</strong> — CAN, ARINC 429, AFDX, MIL-STD 1553, FlexRay — avec des contraintes strictes de bande passante, de latence et de déterminisme.</p>
+                <p>La simulation distribuée (HIL multi-ECU, HLA) doit reproduire fidèlement ces échanges : les retards de bus, les pertes de trame, les priorités d'accès font partie du comportement système à valider.</p>
+                <p><em>Ex : dans un avion moderne, des dizaines de calculateurs communiquent sur plusieurs bus redondants ; un banc HIL doit émuler ces échanges en temps-réel.</em></p>
+            </div>
+
+            <div class="sys-card sys-multi">
+                <h4>Pluridisciplinaires</h4>
+                <p>Leur conception et leur validation mobilisent simultanément plusieurs corps de métier : mécaniciens, électroniciens, informaticiens, automaticiens, experts en sécurité. Chaque discipline dispose de ses propres outils de modélisation.</p>
+                <p>La simulation doit donc permettre la <strong>co-simulation inter-outils</strong> (FMI, COSIM) pour que chaque équipe travaille dans son environnement de référence tout en échangeant avec les autres modèles.</p>
+                <p><em>Ex : la conception d'un véhicule électrique implique simultanément des équipes en dynamique (Adams), électronique de puissance (PLECS), thermique (Fluent) et contrôle-commande (Simulink).</em></p>
+            </div>
+
+        </div>
+
+        <div class="instruction">
+            <strong>Conséquence directe :</strong> simuler chaque sous-système de façon isolée ne suffit pas. Il faut une <em>co-simulation multi-domaine, multi-outil et temps-réel</em> qui reproduit les couplages, les échanges sur bus et les contraintes d'échéances — c'est ce que visent les bancs HIL, les architectures HLA et la norme FMI.
+        </div>
+
+    </div> <!-- Fin du mode détaillé -->
+
+    <style>
+        /* Usage cards (5 usages industriels) */
+        .usage-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 1.2rem 0 1.8rem;
+        }
+
+        .usage-card {
+            display: flex;
+            gap: 1rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 1rem 1.2rem;
+        }
+
+        .usage-number {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            background: #0f172a;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-top: 2px;
+        }
+
+        .usage-body { flex: 1; }
+        .usage-body h4 { margin: 0 0 0.4rem; font-size: 1rem; color: #0f172a; }
+        .usage-body p  { margin: 0.3rem 0; font-size: 0.93rem; color: #374151; }
+
+        /* Systems grid (4 caractéristiques) */
+        .systems-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.2rem 0 1.8rem;
+        }
+        @media (max-width: 680px) { .systems-grid { grid-template-columns: 1fr; } }
+
+        .sys-card {
+            border-radius: 10px;
+            padding: 1rem 1.2rem;
+            font-size: 0.93rem;
+        }
+        .sys-card h4 { margin: 0 0 0.5rem; font-size: 1rem; }
+        .sys-card p  { margin: 0.35rem 0; color: #374151; }
+
+        .sys-info    { background: #f0fdf4; border: 1px solid #86efac; }
+        .sys-info h4 { color: #15803d; }
+        .sys-hetero  { background: #eff6ff; border: 1px solid #93c5fd; }
+        .sys-hetero h4 { color: #1d4ed8; }
+        .sys-linked  { background: #fefce8; border: 1px solid #fde68a; }
+        .sys-linked h4 { color: #92400e; }
+        .sys-multi   { background: #fff7ed; border: 1px solid #fdba74; }
+        .sys-multi h4 { color: #c2410c; }
+    </style>
+</body>
+</html>

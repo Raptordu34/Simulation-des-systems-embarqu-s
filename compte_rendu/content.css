@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap');
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    padding: 60px 80px;
+    color: #1e293b; /* Slate 800 - Texte principal */
+    background: transparent;
+    line-height: 1.8;
+    margin: 0;
+}
+
+h2 {
+    color: #0f172a; /* Slate 900 */
+    border-bottom: none;
+    padding-bottom: 12px;
+    margin-top: 0;
+    font-size: 2.6rem;
+    font-weight: 800;
+    position: relative;
+    display: inline-block;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60%;
+    height: 6px;
+    background: #f97316;
+    border-radius: 3px;
+}
+
+h3 {
+    color: #334155; /* Slate 700 */
+    font-size: 1.6rem;
+    margin-top: 3.5rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+h3::before {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background-color: #f97316;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(249, 115, 22, 0.4);
+}
+
+p, li {
+    font-size: 1.15rem;
+    color: #475569; /* Slate 600 */
+}
+
+ul {
+    margin-top: 12px;
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+.instruction {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 6px solid #f97316;
+    padding: 24px 30px;
+    margin-top: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+    position: relative;
+    overflow: hidden;
+}
+
+.instruction::before {
+    content: '💡';
+    position: absolute;
+    right: -10px;
+    bottom: -20px;
+    font-size: 5rem;
+    opacity: 0.05;
+}
+
+strong {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+/* --- Gestion des Modes: Détaillé vs Résumé --- */
+body.mode-compact .detailed-content {
+    display: none !important;
+}
+
+body.mode-detailed .compact-content {
+    display: none !important;
+}
+
+.compact-content {
+    /* Par défaut, caché dans le mode détaillé standard */
+    display: none;
+    background: #fff8f1; /* Léger fond orangé pour s'accorder au thème */
+    padding: 1.5rem;
+    border-radius: 12px;
+    border-left: 4px solid #f97316; /* Bordure orange */
+    box-shadow: 0 4px 15px rgba(249, 115, 22, 0.05); /* Ombre douce orange */
+    margin-bottom: 2rem;
+}

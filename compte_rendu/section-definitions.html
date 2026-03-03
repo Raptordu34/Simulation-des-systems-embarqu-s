@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="content.css">
+</head>
+<body class="mode-detailed">
+    <h2>Définitions</h2>
+    
+    <!-- Mode Résumé -->
+    <div class="compact-content">
+        <h3 style="margin-top: 0;">📌 Synthèse</h3>
+        <ul>
+            <li><strong>Classical technology:</strong> Deux axes majeurs :<br>
+                <strong>Basics avionics</strong> : équipements dédiés pour chaque fonction (navigation, communication, moteur), interconnectés via <strong>ARINC 429</strong>.<br>
+                <strong>Benefits</strong> : diagnostic rapide, maintenance facilitée, fiabilité et sécurité grâce à la simplicité du bus <strong>A429</strong>.
+            </li>
+            <li><strong>OSI :</strong> Modèle de référence en 7 couches pour la conception et l'interopérabilité des réseaux embarqués.</li>
+            <li><strong>UNIX :</strong> Système d'exploitation stable et portable, base de nombreux OS embarqués.</li>
+            <li><strong>POSIX :</strong> Standard d'interface pour UNIX, facilite la portabilité et l'intégration logicielle dans l'embarqué.</li>
+            <li><strong>Système :</strong> Assemblage matériel/logiciel (capteurs/actionneurs) soumis à des contraintes (temps réel, énergie). <em>Ex: ABS.</em></li>
+            <li><strong>Modèle :</strong> Représentation simplifiée et abstraite (mathématique, informatique ou graphique) du système.</li>
+            <li><strong>Simulation :</strong> Exécution du modèle dans le temps (étudier son comportement).</li>
+            <li><strong>Modeling and Simulation (M&S) :</strong> Processus permettant de concevoir des "Digital Twins" (jumeaux numériques).</li>
+            <li><strong>Enjeu Industriel :</strong> Réduction des coûts, tests extrêmes sans danger, et validation précoce du logiciel (approche <em>Shift-left</em>).</li>
+            <li><strong>Cycle en V :</strong> Intègre la simulation tôt dans la validation (SITL, HITL) avant de passer sur le matériel réel.</li>
+            <li><strong>Bus multiplexés :</strong> AFDX, CAN, MIL-STD 1553 sont des exemples de ressources partagées pour la communication des systèmes embarqués.</li>
+        </ul>
+    </div>
+
+    <!-- Mode Détaillé (Défaut) -->
+    <div class="detailed-content">
+        <p>Pour bien aborder la simulation des systèmes embarqués, il est primordial de définir les trois concepts fondamentaux sur lesquels repose toute la discipline.</p>
+    
+    <h3>1. Système</h3>
+    <p>Un <strong>système</strong> est un assemblage d'éléments en interaction, organisés pour accomplir une tâche ou une fonction spécifique dans un environnement donné.</p>
+    <p>Dans le domaine de l'embarqué, il s'agit d'une combinaison de matériel (composants électroniques, capteurs, actionneurs) et de logiciel. Ces systèmes sont soumis à de fortes contraintes physiques et temporelles (temps réel, consommation d'énergie, encombrement). <em>Exemples :</em> Le contrôleur de vol d'un drone, le système de freinage ABS d'un véhicule, ou encore un stimulateur cardiaque.</p>
+
+    <h3>2. Modèle</h3>
+    <p>Un <strong>modèle</strong> est une représentation simplifiée, abstraite ou mathématique du système réel. Son but est de capturer le fonctionnement et les caractéristiques essentielles nécessaires à l'étude, tout en ignorant les détails jugés non pertinents pour le problème posé.</p>
+    <p>Il existe plusieurs types de modèles selon les besoins :
+        <ul>
+            <li><strong>Modèles mathématiques :</strong> Équations différentielles décrivant la physique du système.</li>
+            <li><strong>Modèles informatiques :</strong> Algorithmes ou machines à états.</li>
+            <li><strong>Modèles graphiques :</strong> Schémas blocs, SysML, UML.</li>
+        </ul>
+    </p>
+
+    <h3>3. Simulation</h3>
+    <p>La <strong>simulation</strong> est l'exécution ou l'évaluation du modèle au cours du temps. C'est l'action de "faire tourner" le modèle pour observer son comportement dynamique face à différentes entrées ou conditions initiales.</p>
+    <p>Elle permet de :
+        <ul>
+            <li>Tester des scénarios limites ou critiques sans danger.</li>
+            <li>Valider des comportements et des algorithmes avant même que le matériel physique ne soit construit.</li>
+            <li>Réduire drastiquement les coûts et les temps de développement (Time-to-Market).</li>
+        </ul>
+    </p>
+
+    <h3>4. Modeling and simulation (Modélisation et simulation)</h3>
+    <p>La <strong>modélisation</strong> est le processus de construction et d'affinage du modèle, tandis que la <strong>simulation</strong> consiste à exécuter ce modèle. La synergie des deux (M&S - Modeling and Simulation) permet de créer des jumeaux numériques (Digital Twins) et d'étudier le comportement dynamique de systèmes complexes dans des environnements virtuels contrôlés, avant même leur fabrication matérielle.</p>
+
+    <h3>5. Dans l'industrie</h3>
+    <p>Dans l'industrie (automobile, aéronautique, aérospatial, médical, etc.), la simulation des systèmes embarqués est devenue une norme incontournable. Ses apports principaux sont :</p>
+    <ul>
+        <li><strong>Réduction des coûts et des risques :</strong> Moins de prototypes physiques destructifs ou onéreux à produire.</li>
+        <li><strong>Tests de sécurité (Safety/Security) :</strong> Possibilité de tester des scénarios d'accidents, des pannes capteurs ou des conditions extrêmes sans danger physique.</li>
+        <li><strong>Validation précoce (Shift-left testing) :</strong> Les ingénieurs logiciels peuvent tester leur code sur des modèles matériels virtuels (Hardware-in-the-Loop, Software-in-the-Loop) bien avant que la carte électronique ne soit disponible.</li>
+    </ul>
+
+    <h3>6. Le Cycle de Développement (Cycle en V - Exemple : Avionique)</h3>
+    <p>Le <strong>cycle en V</strong> illustre parfaitement l'importance de la simulation dans l'industrie pour réaliser une validation asynchrone ("Shift-left"). La branche descendante représente la conception et l'implémentation, la branche montante représente les tests et la validation matérielle.</p>
+    
+    <div class="v-cycle-container" style="overflow-x: auto; padding: 2rem; flex-direction: column; align-items: center;">
+        <h4 style="text-align: center; margin-top: 0; margin-bottom: 2rem; color: #0f172a; font-size: 1.3rem;">Different simulators in the A/C development process</h4>
+        <svg class="v-cycle-svg" viewBox="0 0 1600 550" xmlns="http://www.w3.org/2000/svg" style="min-width: 1200px;">
+            <!-- Définitions d'effets visuels -->
+            <defs>
+                <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="5" result="blur" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                </filter>
+                <linearGradient id="line-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#3b82f6" />
+                    <stop offset="50%" stop-color="#f97316" />
+                    <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+                <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
+                </marker>
+            </defs>
+
+            <g transform="translate(0, 0)">
+                <!-- Lignes du V -->
+                <path class="v-line" d="M 450 150 L 775 475 L 1100 150" fill="none" stroke="url(#line-grad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+                
+                <!-- Continuation de la ligne pour le training -->
+                <path class="v-line2" d="M 1100 150 L 1200 50" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray: 2000; stroke-dashoffset: 2000; animation: drawV 3s ease forwards; animation-delay: 1.5s;" />
+
+                <!-- Flèches horizontales de validation croisée -->
+                <path class="shift-arrow" d="M 500 150 L 1050 150" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrow)"/>
+                <path class="shift-arrow" d="M 600 250 L 950 250" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrow)"/>
+                <path class="shift-arrow" d="M 700 350 L 850 350" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrow)"/>
+
+                <!-- Nœuds de Conception (Gauche) -->
+                <g class="node node-left" transform="translate(450, 150)">
+                    <circle cx="0" cy="0" r="14" fill="#3b82f6" stroke="#fff" stroke-width="3"/>
+                    <text x="-25" y="-5" fill="#334155" text-anchor="end" font-family="sans-serif" font-weight="bold" font-size="16">Demonstrators and research simulators</text>
+                    <text x="-25" y="15" fill="#64748b" text-anchor="end" font-family="sans-serif" font-size="14">Choice of concepts, control laws, technologies</text>
+                </g>
+                <g class="node node-left" transform="translate(550, 250)">
+                    <circle cx="0" cy="0" r="14" fill="#3b82f6" stroke="#fff" stroke-width="3"/>
+                    <text x="-25" y="5" fill="#334155" text-anchor="end" font-family="sans-serif" font-weight="bold" font-size="16">A/C Programme launch</text>
+                </g>
+                <g class="node node-left" transform="translate(650, 350)">
+                    <circle cx="0" cy="0" r="14" fill="#3b82f6" stroke="#fff" stroke-width="3"/>
+                    <text x="-25" y="-15" fill="#334155" text-anchor="end" font-family="sans-serif" font-weight="bold" font-size="16">A/C - 1</text>
+                    <text x="-25" y="5" fill="#64748b" text-anchor="end" font-family="sans-serif" font-size="14">Desktop simulators</text>
+                    <text x="-25" y="25" fill="#64748b" text-anchor="end" font-family="sans-serif" font-size="14">Validation with a pilot in the loop</text>
+                </g>
+                
+                <!-- Nœud Central -->
+                <g class="node node-center" transform="translate(775, 475)">
+                    <rect x="-160" y="-25" width="320" height="50" rx="12" fill="#f97316" stroke="#fff" stroke-width="3" />
+                    <text x="0" y="5" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold">Equipement definition and development</text>
+                </g>
+
+                <!-- Nœuds de Validation (Droite) -->
+                <g class="node node-right" transform="translate(900, 350)">
+                    <circle cx="0" cy="0" r="14" fill="#10b981" stroke="#fff" stroke-width="3"/>
+                    <text x="25" y="-5" fill="#334155" text-anchor="start" font-family="sans-serif" font-weight="bold" font-size="16">Validation &amp; integration at A/C system level</text>
+                    <text x="25" y="15" fill="#64748b" text-anchor="start" font-family="sans-serif" font-size="14">System integration test bench</text>
+                </g>
+                <g class="node node-right" transform="translate(1000, 250)">
+                    <circle cx="0" cy="0" r="14" fill="#10b981" stroke="#fff" stroke-width="3"/>
+                    <text x="25" y="5" fill="#334155" text-anchor="start" font-family="sans-serif" font-weight="bold" font-size="16">Validation &amp; integration at A/C level (A/C 0)</text>
+                </g>
+                <g class="node node-right" transform="translate(1100, 150)">
+                    <circle cx="0" cy="0" r="14" fill="#10b981" stroke="#fff" stroke-width="3"/>
+                    <text x="25" y="5" fill="#334155" text-anchor="start" font-family="sans-serif" font-weight="bold" font-size="16">Validation Flight tests (A/C 1)</text>
+                </g>
+                <g class="node node-right" transform="translate(1200, 50)">
+                    <circle cx="0" cy="0" r="14" fill="#10b981" stroke="#fff" stroke-width="3"/>
+                    <text x="25" y="5" fill="#334155" text-anchor="start" font-family="sans-serif" font-weight="bold" font-size="16">Flight crew training</text>
+                </g>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Classical Technology: Basic Avionics -->
+    <h3>Classical technology: Basic avionics</h3>
+    <h4>Specific equipment</h4>
+    <p>Chaque fonction embarquée (navigation, communication, gestion moteur) était assurée par un boîtier dédié, conçu pour une tâche précise. Cette architecture modulaire facilitait la maintenance et l'évolution des systèmes.</p>
+    <h4>ARINC 429</h4>
+    <p>Le bus <strong>ARINC 429</strong> est un protocole de communication série point à point, très répandu dans l'avionique classique. Il se distingue par sa simplicité et sa robustesse, permettant une interopérabilité fiable entre les équipements.</p>
+
+    <h3>Benefits</h3>
+    <h4>Specific equipment</h4>
+    <p>La séparation des fonctions dans des équipements dédiés permettait un diagnostic rapide et une maintenance facilitée. L'architecture était évolutive et modulaire.</p>
+    <h4>A429: The Simplicity</h4>
+    <p>L'ARINC 429 a longtemps été privilégié pour sa simplicité d'intégration et sa faible sensibilité aux erreurs. Cette simplicité a permis de garantir la sécurité et la fiabilité des systèmes embarqués sur les avions de ligne (A320, A340).</p>
+    <p>Cette approche "classique" reste une référence pour comprendre l'évolution vers les architectures plus intégrées et les bus de données modernes (ARINC 664, AFDX, etc.).</p>
+
+    <!-- Shared resources — multiplexed buses -->
+    <h3>Shared resources — multiplexed buses</h3>
+    <p>Plusieurs systèmes avioniques partagent aujourd'hui des ressources de communication via des bus multiplexés :</p>
+    <ul>
+        <li><strong>Avionics Full DupleX Switched Ethernet (AFDX)</strong> : bus Ethernet commuté offrant bande passante garantie et isolation entre flux.</li>
+        <li><strong>Controller Area Network (CAN)</strong> : largement utilisé en automobile, bus léger et robuste entre capteurs et actionneurs.</li>
+        <li><strong>MIL-STD 1553</strong> : bus série redondant pour l'aéronautique militaire, avec contrôle centralisé et messages formatés.</li>
+    </ul>
+
+    <!-- IMA/Automobile -->
+    <h3>IMA (Integrated Modular Avionics) &amp; équivalent automobile</h3>
+    <p>Le <strong>calculateur IMA</strong> (Integrated Modular Avionics) est une architecture embarquée moderne utilisée dans l'aéronautique. Il regroupe plusieurs fonctions (navigation, contrôle, communication) sur une même plateforme matérielle, grâce à la virtualisation et à la séparation logicielle.</p>
+    <h4>Shared Resources → Integrated Modular Avionics (simplified architecture)</h4>
+    <p>Dans une vue simplifiée, un module IMA exécute plusieurs fonctions applicatives isolées par partition. Une table de configuration décrit l'allocation temporelle et spatiale, puis l'API ARINC 653 fournit les services normalisés pour l'exécution et la communication.</p>
+
+    <div class="ima-arch-container" style="overflow-x: auto;">
+        <svg class="ima-arch-svg" viewBox="0 0 1200 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture IMA simplifiée">
+            <defs>
+                <marker id="ima-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
+                </marker>
+            </defs>
+
+            <rect x="60" y="110" width="210" height="80" rx="12" fill="#3b82f6" />
+            <text x="165" y="157" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="20" font-weight="bold">IMA Module</text>
+
+            <line x1="280" y1="150" x2="410" y2="150" stroke="#64748b" stroke-width="3" marker-end="url(#ima-arrow)" />
+
+            <rect x="420" y="110" width="250" height="80" rx="12" fill="#f97316" />
+            <text x="545" y="145" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="bold">Configuration table</text>
+            <text x="545" y="167" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13">(partitions, scheduling, memory)</text>
+
+            <line x1="680" y1="150" x2="810" y2="150" stroke="#64748b" stroke-width="3" marker-end="url(#ima-arrow)" />
+
+            <rect x="820" y="110" width="230" height="80" rx="12" fill="#10b981" />
+            <text x="935" y="157" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="20" font-weight="bold">ARINC 653 API</text>
+
+            <line x1="935" y1="200" x2="935" y2="255" stroke="#64748b" stroke-width="3" marker-end="url(#ima-arrow)" />
+
+            <rect x="735" y="265" width="120" height="60" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <text x="795" y="302" text-anchor="middle" fill="#334155" font-family="sans-serif" font-size="16" font-weight="bold">Function 1</text>
+
+            <rect x="875" y="265" width="120" height="60" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <text x="935" y="302" text-anchor="middle" fill="#334155" font-family="sans-serif" font-size="16" font-weight="bold">Function 2</text>
+
+            <rect x="1015" y="265" width="120" height="60" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <text x="1075" y="302" text-anchor="middle" fill="#334155" font-family="sans-serif" font-size="16" font-weight="bold">Function 3</text>
+        </svg>
+    </div>
+
+    <ul>
+        <li><strong>Configuration table :</strong> définit les partitions et le plan d'ordonnancement (fenêtres temporelles), ce qui garantit le déterminisme.</li>
+        <li><strong>ARINC 653 API :</strong> offre une interface standard (processus, ports, communication inter-partitions, gestion d'erreurs).</li>
+        <li><strong>Functions 1/2/3 :</strong> représentent des applications avioniques isolées ; une défaillance d'une fonction ne doit pas corrompre les autres.</li>
+    </ul>
+
+    <p><strong>Équivalent automobile :</strong> Dans le secteur automobile, l'équivalent de l'IMA est le <strong>calculateur centralisé</strong> ou <strong>ECU central</strong> (Electronic Control Unit). Il permet de regrouper et d'orchestrer les fonctions critiques du véhicule (ADAS, gestion moteur, sécurité) sur une même unité, facilitant la maintenance, la mise à jour logicielle et l'intégration de nouvelles fonctionnalités.</p>
+
+    <!-- OSI, UNIX, POSIX -->
+    <h3>OSI, UNIX, POSIX</h3>
+    <p>Ces trois notions sont complémentaires : <strong>OSI</strong> structure la communication réseau, <strong>UNIX</strong> fournit les principes de conception d'OS robustes, et <strong>POSIX</strong> normalise les interfaces logicielles pour améliorer la portabilité.</p>
+    <h4>OSI (Open Systems Interconnection)</h4>
+    <p>Le modèle OSI découpe les communications en <strong>7 couches</strong> afin de séparer les responsabilités, faciliter le diagnostic et garantir l'interopérabilité entre équipements hétérogènes.</p>
+    <ul>
+        <li><strong>Couche 1 — Physique :</strong> support matériel (câble, signal, connectique).</li>
+        <li><strong>Couche 2 — Liaison :</strong> trames, adressage local, détection d'erreurs (ex. Ethernet MAC).</li>
+        <li><strong>Couche 3 — Réseau :</strong> adressage logique et routage (ex. IP).</li>
+        <li><strong>Couche 4 — Transport :</strong> segmentation, fiabilité, contrôle de flux (ex. UDP/TCP).</li>
+        <li><strong>Couche 5 — Session :</strong> gestion du dialogue entre applications.</li>
+        <li><strong>Couche 6 — Présentation :</strong> formatage, encodage, chiffrement éventuel.</li>
+        <li><strong>Couche 7 — Application :</strong> services applicatifs métier.</li>
+    </ul>
+    <p>Dans l'embarqué, OSI sert surtout de <strong>grille d'analyse</strong> : on peut localiser rapidement un défaut (physique, protocole, routage, applicatif) et concevoir des architectures réseau plus testables.</p>
+
+    <h4>UNIX</h4>
+    <p><strong>UNIX</strong> est une famille d'OS fondée sur des principes qui ont fortement influencé les systèmes embarqués modernes :</p>
+    <ul>
+        <li><strong>Modularité :</strong> composants simples combinables.</li>
+        <li><strong>Abstraction uniforme :</strong> périphériques et flux manipulés via des descripteurs/fichiers.</li>
+        <li><strong>Multi-tâche :</strong> exécution concurrente de processus/threads.</li>
+        <li><strong>Outils robustes :</strong> base solide pour le développement, le test et l'automatisation.</li>
+    </ul>
+    <p>En pratique, de nombreux environnements embarqués reprennent cette philosophie (Linux embarqué, RTOS inspirés POSIX), car elle améliore la maintenabilité et la réutilisation logicielle.</p>
+
+    <h4>POSIX</h4>
+    <p><strong>POSIX</strong> (Portable Operating System Interface) définit un ensemble d'API standardisées pour rendre les applications plus portables entre systèmes compatibles.</p>
+    <ul>
+        <li><strong>Processus / threads :</strong> création, synchronisation, ordonnancement de base.</li>
+        <li><strong>Synchronisation :</strong> mutex, sémaphores, variables de condition.</li>
+        <li><strong>Entrées/sorties :</strong> opérations fichiers/flux uniformisées.</li>
+        <li><strong>Temps réel :</strong> extensions pour contraintes temporelles déterministes.</li>
+    </ul>
+    <p>Dans un projet embarqué, POSIX réduit l'effort de portage : un même code applicatif peut passer plus facilement d'une plateforme de simulation à une cible matérielle compatible.</p>
+
+    <h4>Lien avec l'avionique et l'IMA</h4>
+    <ul>
+        <li><strong>OSI :</strong> aide à structurer et analyser les communications (ARINC 429, AFDX, etc.).</li>
+        <li><strong>UNIX/POSIX :</strong> apportent des concepts/API pour développer des logiciels plus portables et testables.</li>
+        <li><strong>ARINC 653 :</strong> complète cette base via un cadre avionique de partitionnement spatial et temporel pour la sûreté.</li>
+    </ul>
+
+    <!-- Trames / taille des trames -->
+    <h3>Trames réseau et taille des trames (notes techniques)</h3>
+    <p>Question fréquente : faut-il privilégier de très grosses trames (ex. 1&nbsp;MB, 1&nbsp;GB) ou beaucoup de petites trames&nbsp;? En pratique, le choix dépend fortement des contraintes d'<em>interopérabilité</em>, de <em>latence</em> et de <em>déterminisme</em> propres au système embarqué :</p>
+    <ul>
+        <li><strong>Latence &amp; déterminisme :</strong> Pour des systèmes temps-réel, de nombreuses petites trames (quelques centaines à quelques milliers d'octets) permettent de réduire la latence et la gigue ; un message important ne doit pas bloquer l'ensemble du canal.</li>
+        <li><strong>Surcharge protocolaire :</strong> Les trames plus petites augmentent l'overhead (entêtes, interruptions CPU). Il faut trouver un compromis entre overhead et latence.</li>
+        <li><strong>MTU et fragmentation :</strong> Les réseaux standard (Ethernet) ont des MTU typiques ≈1500&nbsp;octets (jumbo frames ≈9&nbsp;KB). Envoyer des trames très grandes (MB/GB) entraîne fragmentation, retransmissions coûteuses et perte de déterminisme.</li>
+        <li><strong>Robustesse et reprise d'erreur :</strong> En cas d'erreur, une grosse trame implique retransmission d'une grande quantité de données ; des trames plus petites limitent la quantité à retransmettre.</li>
+        <li><strong>Cas avionique :</strong> Sur AFDX (AFDX/ARINC 664) on dimensionne les Virtual Links et la bande passante garantie ; on préfère des PDUs de taille contrôlée et des fenêtres temporelles pour garantir la QoS. MIL-STD-1553 et ARINC429 ont aussi des formats et tailles contraintes, il faut s'aligner dessus.</li>
+    </ul>
+    <p>Recommandation pratique : évitez les trames « gigantesques » (MB/GB) pour des échanges temps-réel. Privilégiez des trames de taille raisonnable (quelques centaines d'octets à quelques kilo-octets) adaptées au MTU et agrégation si nécessaire au-dessus (batching) pour améliorer l'efficacité sans sacrifier le déterminisme.</p>
+    <style>
+        .v-cycle-container {
+            margin: 2rem 0;
+            background: #ffffff; /* Correspond au style global clair */
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03); /* Ombre légère comme instruction */
+        }
+        
+        .v-cycle-svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .ima-arch-container {
+            margin: 1rem 0 1.25rem;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .ima-arch-svg {
+            min-width: 900px;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .v-line {
+            stroke-dasharray: 2000;
+            stroke-dashoffset: 2000;
+            animation: drawV 3s ease forwards;
+        }
+
+        .node {
+            opacity: 0;
+            animation: fadeInNode 0.5s ease forwards;
+        }
+        
+        .node-left:nth-child(7) { animation-delay: 0.5s; }
+        .node-left:nth-child(8) { animation-delay: 1.0s; }
+        .node-left:nth-child(9) { animation-delay: 1.5s; }
+        
+        .node-center { animation-delay: 2.0s; }
+        
+        .node-right:nth-child(11) { animation-delay: 2.5s; }
+        .node-right:nth-child(12) { animation-delay: 3.0s; }
+        .node-right:nth-child(13) { animation-delay: 3.5s; }
+        
+        .shift-arrow {
+            stroke-dasharray: 8;
+            animation: shiftLeftFlow 2s linear infinite;
+        }
+
+        @keyframes drawV {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes fadeInNode {
+            to { opacity: 1; }
+        }
+        
+        @keyframes shiftLeftFlow {
+            to { stroke-dashoffset: -16; }
+        }
+    </style>
+
+    <div class="instruction">
+        <strong>En résumé :</strong> Le Modèle est la représentation du Système ; la Simulation est l'exécution de ce Modèle dans le temps.
+    </div>
+    </div> <!-- Fin du mode détaillé -->
+</body>
+</html>

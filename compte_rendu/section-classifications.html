@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="content.css">
+</head>
+<body class="mode-detailed">
+    <h2>Classifications</h2>
+
+    <!-- Mode Résumé -->
+    <div class="compact-content">
+        <h3 style="margin-top: 0;">📌 Synthèse</h3>
+        <ul>
+            <li><strong>Simulation opérationnelle :</strong> Reproduit les conditions réelles d'exploitation ; opérateur humain souvent en boucle. <em>Ex : simulateur de vol pilote, simulateur de conduite, simulation de mission militaire.</em></li>
+            <li><strong>Simulation scientifique :</strong> Explore et valide des phénomènes physiques ou algorithmiques ; priorité à la précision mathématique, pas nécessairement temps-réel. <em>Ex : CFD, éléments finis, modèles thermiques.</em></li>
+            <li><strong>Axes de différenciation :</strong> Finalité (entraînement/décision vs. compréhension/validation), temporalité (temps-réel vs. accéléré/ralenti), fidélité (comportementale vs. physique).</li>
+            <li><strong>Simulation technico-opérationnelle :</strong> Valide le comportement technique du système dans des scénarios opérationnels réalistes ; équipement réel ou émulé sous profil de mission. <em>Ex : banc d'intégration avionique sous scénario de vol, radar en contexte tactique.</em></li>
+            <li><strong>Simulation technico-fonctionnelle :</strong> Vérifie que le système satisfait ses exigences fonctionnelles en intégrant plusieurs sous-systèmes ; focus sur les interfaces et la correction des fonctions. <em>Ex : test de fusion de données nav GPS+INS+baro, banc d'intégration ADAS.</em></li>
+            <li><strong>SIL / HIL / PIL :</strong> Niveaux d'intégration croissante — logiciel seul → logiciel + matériel → opérateur humain en boucle.</li>
+            <li><strong>Simulation à événements discrets :</strong> Le temps avance de front d'événement en front d'événement ; aucun calcul entre deux événements. <em>Ex : simulation réseau, file d'attente, protocole bus CAN.</em></li>
+            <li><strong>Simulation périodique :</strong> Le temps avance à pas constants (période fixe Δt) ; adaptée aux systèmes temps-réel cadencés. <em>Ex : boucle de commande à 10 ms, calculateur de vol.</em></li>
+            <li><strong>Simulation continue :</strong> Résout des équations différentielles sur un axe temporel continu (solveurs ODE/DAE). <em>Ex : dynamique de vol, modèle thermique, ABS.</em></li>
+            <li><strong>Shannon-Nyquist :</strong> f<sub>e</sub> ≥ 2·f<sub>max</sub> — le pas de temps doit être au moins deux fois plus fin que la dynamique la plus rapide du signal. En dessous : aliasing (signal fantôme). <em>Analogie : photographier un ventilateur trop lentement — il semble immobile.</em></li>
+            <li><strong>Statique vs. dynamique :</strong> statique = pas de mémoire (sortie = f(entrée) instantanée) ; dynamique = état qui évolue dans le temps (équations différentielles, automates).</li>
+            <li><strong>Monolithique vs. distribuée :</strong> monolithique = un seul programme sur une machine ; distribuée = plusieurs fédérés synchronisés via middleware (HLA, DIS, FMI). <em>Ex distribué : simulation de mission militaire multi-site.</em></li>
+        </ul>
+    </div>
+
+    <!-- Mode Détaillé (Défaut) -->
+    <div class="detailed-content">
+        <p>La taxonomie des simulations s'organise selon deux axes : la <strong>finalité</strong> et la <strong>représentation du temps</strong>. Ces axes sont indépendants et se combinent selon les besoins du projet.</p>
+
+        <h3>1. Simulation opérationnelle</h3>
+        <p>Reproduit les conditions réelles d'exploitation pour l'entraînement des opérateurs ou la validation de procédures. L'opérateur humain est <strong>en boucle</strong> (Man-in-the-Loop) ; le simulateur tourne en <strong>temps-réel strict</strong>. La fidélité visée est comportementale (ressenti, réponse à une commande), pas nécessairement physique.</p>
+        <ul>
+            <li><strong>SIL</strong> (Software-in-the-Loop) : code embarqué + modèles d'environnement sur PC.</li>
+            <li><strong>PIL</strong> (Processor-in-the-Loop) : code sur la cible réelle (ou émulée), environnement simulé.</li>
+            <li><strong>HIL</strong> (Hardware-in-the-Loop) : calculateur réel connecté à des stimulateurs de capteurs/actionneurs.</li>
+        </ul>
+        <p><em>Ex : Full Flight Simulator (FFS) certifié EASA, simulateur de conduite ADAS, simulateur de mission militaire.</em></p>
+
+        <div class="hil-diagram-container">
+            <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" class="hil-svg">
+                <defs>
+                    <marker id="cls-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+                    </marker>
+                </defs>
+
+                <!-- SIL -->
+                <rect x="20" y="60" width="200" height="100" rx="12" fill="#3b82f6"/>
+                <text x="120" y="100" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="15" font-weight="bold">SIL</text>
+                <text x="120" y="120" text-anchor="middle" fill="#bfdbfe" font-family="sans-serif" font-size="12">Software-in-the-Loop</text>
+                <text x="120" y="140" text-anchor="middle" fill="#bfdbfe" font-family="sans-serif" font-size="11">Code + modèles sur PC</text>
+
+                <line x1="230" y1="110" x2="295" y2="110" stroke="#64748b" stroke-width="2" marker-end="url(#cls-arrow)"/>
+                <text x="262" y="103" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="11">+CPU réel</text>
+
+                <!-- PIL -->
+                <rect x="305" y="60" width="200" height="100" rx="12" fill="#f97316"/>
+                <text x="405" y="100" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="15" font-weight="bold">PIL</text>
+                <text x="405" y="120" text-anchor="middle" fill="#fed7aa" font-family="sans-serif" font-size="12">Processor-in-the-Loop</text>
+                <text x="405" y="140" text-anchor="middle" fill="#fed7aa" font-family="sans-serif" font-size="11">Code sur cible réelle</text>
+
+                <line x1="515" y1="110" x2="580" y2="110" stroke="#64748b" stroke-width="2" marker-end="url(#cls-arrow)"/>
+                <text x="547" y="103" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="11">+HW réel</text>
+
+                <!-- HIL -->
+                <rect x="590" y="60" width="200" height="100" rx="12" fill="#10b981"/>
+                <text x="690" y="100" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="15" font-weight="bold">HIL</text>
+                <text x="690" y="120" text-anchor="middle" fill="#a7f3d0" font-family="sans-serif" font-size="12">Hardware-in-the-Loop</text>
+                <text x="690" y="140" text-anchor="middle" fill="#a7f3d0" font-family="sans-serif" font-size="11">Calculateur réel + stimulateurs</text>
+
+                <!-- Légende fidélité -->
+                <text x="450" y="195" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="13">Fidélité et coût croissants →</text>
+            </svg>
+        </div>
+
+        <h3>2. Simulation scientifique</h3>
+        <p>Explore et valide des phénomènes physiques ou algorithmiques. Priorité à la <strong>rigueur mathématique</strong> ; pas de contrainte temps-réel. Les résultats sont vérifiés contre des données expérimentales ou des solutions analytiques.</p>
+        <ul>
+            <li><strong>CFD</strong> (Computational Fluid Dynamics) : aérodynamique, refroidissement de calculateurs embarqués.</li>
+            <li><strong>FEM/FEA</strong> : résistance mécanique, vibrations, contraintes thermiques sur cartes électroniques.</li>
+            <li><strong>Co-simulation</strong> (FMI/FMU) : couplage de domaines physiques (mécanique + thermique + électronique).</li>
+        </ul>
+        <p><em>Ex : modèle aéroélastique d'un avion, thermique d'un module IMA, chaîne de traction électrique.</em></p>
+
+        <h3>3. Simulation technique</h3>
+        <p>Position intermédiaire entre scientifique et opérationnelle : valide le comportement d'un système <strong>réel ou émulé</strong> dans un contexte d'intégration, sans opérateur humain en boucle.</p>
+
+        <h4>3.1 Simulation technico-opérationnelle</h4>
+        <p>Confronte l'équipement à des <strong>scénarios opérationnels réalistes</strong> (profils de mission, pannes, conditions extrêmes). Les critères de succès sont mesurés objectivement : latences, taux d'erreur, comportement sous charge.</p>
+        <p><em>Ex : calculateur de vol réel sous profil de mission complet, radar avec cibles synthétiques, ECU moteur sur cycle WLTP.</em></p>
+
+        <h4>3.2 Simulation technico-fonctionnelle</h4>
+        <p>Vérifie que des <strong>sous-systèmes assemblés</strong> satisfont collectivement les exigences fonctionnelles. L'accent porte sur les interfaces : timing, formats de données, ordonnancement.</p>
+        <p><em>Ex : fusion GPS+INS+baro (position dans les tolérances), banc ADAS (freinage auto aux bons seuils), partitions ARINC 653 en co-exécution.</em></p>
+
+        <h3>4. Classification selon la représentation du temps</h3>
+        <p>Axe orthogonal à la finalité — comment le temps simulé s'écoule-t-il ?</p>
+
+        <h4>4.1 Événements discrets (DES)</h4>
+        <p>Le temps saute de front d'événement en front d'événement via une <strong>horloge virtuelle</strong>. Aucun calcul entre deux événements → très efficace quand les événements sont rares.</p>
+        <p><em>Ex : arbitrage de trames CAN, Virtual Links AFDX, changements de contexte RTOS.</em></p>
+
+        <h4>4.2 Simulation périodique (pas fixe)</h4>
+        <p>Le temps avance par incréments constants <strong>Δt</strong>. Déterminisme garanti, crucial pour les systèmes temps-réel. En pratique : simulation multi-taux (ex. commande à 100 Hz, supervision à 1 Hz).</p>
+
+        <div class="shannon-box">
+            <strong>Critère de Shannon-Nyquist</strong> : pour reproduire fidèlement un signal de fréquence maximale f<sub>max</sub>, il faut échantillonner à une fréquence <em>au moins double</em> :
+            <div class="shannon-formula">f<sub>e</sub> ≥ 2 · f<sub>max</sub> &nbsp;⟺&nbsp; Δt ≤ 1 / (2 · f<sub>max</sub>)</div>
+
+            <p><strong>Analogie :</strong> imagine un ventilateur qui tourne à 10 tours/seconde. Si tu prends une photo toutes les 0,1 s (10 photos/s = exactement la même fréquence), le ventilateur apparaîtra <em>immobile</em> sur toutes les photos — tu rates complètement la rotation. Il faut prendre au moins 20 photos/s pour voir qu'il tourne. C'est l'aliasing.</p>
+
+            <p><strong>Lien avec Fourier :</strong> n'importe quel signal physique se décompose en une somme de sinusoïdes (séries de Fourier). La transformée de Fourier révèle quelles fréquences sont présentes et lesquelles dominent. Shannon dit simplement : ton pas de temps doit être assez fin pour capter la sinusoïde la plus rapide du signal.</p>
+
+            <p><strong>Exemple concret :</strong> un capteur de vibrations moteur capte jusqu'à 5 kHz → il faut échantillonner à ≥ 10 kHz, soit Δt ≤ 0,1 ms. Une boucle de commande de vol (dynamique ~5 Hz) tourne à 100 Hz (Δt = 10 ms) — largement au-dessus de la limite.</p>
+        </div>
+        <p><em>Ex : boucle de commande de vol à 10 ms, banc HIL à 1 ms, solveur Simulink ode4 pas fixe.</em></p>
+
+        <!-- Schéma Shannon : bon échantillonnage vs aliasing -->
+        <div class="schema-container">
+            <svg viewBox="0 0 860 240" xmlns="http://www.w3.org/2000/svg" class="schema-svg">
+                <defs>
+                    <marker id="sh-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+                    </marker>
+                </defs>
+
+                <text x="430" y="22" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="bold">Critère de Shannon — Bon échantillonnage vs. Aliasing</text>
+
+                <!-- ===== GAUCHE : bon échantillonnage ===== -->
+                <text x="215" y="45" text-anchor="middle" fill="#15803d" font-family="sans-serif" font-size="12" font-weight="bold">f_e = 4 · f_signal  ✓  (Shannon respecté)</text>
+                <!-- axe -->
+                <line x1="30" y1="140" x2="400" y2="140" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#sh-arrow)"/>
+                <text x="405" y="144" fill="#94a3b8" font-family="sans-serif" font-size="10">t</text>
+                <!-- signal sinusoïdal original -->
+                <path d="M 40 140 C 60 90, 80 90, 100 140 C 120 190, 140 190, 160 140 C 180 90, 200 90, 220 140 C 240 190, 260 190, 280 140 C 300 90, 320 90, 340 140 C 360 190, 380 190, 395 148"
+                      fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3"/>
+                <!-- points d'échantillonnage (fe = 4*f, donc 4 points par période) -->
+                <circle cx="40"  cy="140" r="5" fill="#15803d"/>
+                <circle cx="70"  cy="100" r="5" fill="#15803d"/>
+                <circle cx="100" cy="140" r="5" fill="#15803d"/>
+                <circle cx="130" cy="180" r="5" fill="#15803d"/>
+                <circle cx="160" cy="140" r="5" fill="#15803d"/>
+                <circle cx="190" cy="100" r="5" fill="#15803d"/>
+                <circle cx="220" cy="140" r="5" fill="#15803d"/>
+                <circle cx="250" cy="180" r="5" fill="#15803d"/>
+                <circle cx="280" cy="140" r="5" fill="#15803d"/>
+                <circle cx="310" cy="100" r="5" fill="#15803d"/>
+                <circle cx="340" cy="140" r="5" fill="#15803d"/>
+                <circle cx="370" cy="180" r="5" fill="#15803d"/>
+                <!-- signal reconstruit (colle au signal) -->
+                <path d="M 40 140 C 55 105, 85 105, 100 140 C 115 175, 145 175, 160 140 C 175 105, 205 105, 220 140 C 235 175, 265 175, 280 140 C 295 105, 325 105, 340 140 C 355 175, 370 175, 375 165"
+                      fill="none" stroke="#15803d" stroke-width="2.5"/>
+                <text x="215" y="215" text-anchor="middle" fill="#15803d" font-family="sans-serif" font-size="11">Signal reconstruit = signal original</text>
+
+                <!-- séparateur -->
+                <line x1="430" y1="35" x2="430" y2="225" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+                <!-- ===== DROITE : aliasing ===== -->
+                <text x="645" y="45" text-anchor="middle" fill="#dc2626" font-family="sans-serif" font-size="12" font-weight="bold">f_e = 0,8 · f_signal  ✗  (Shannon violé)</text>
+                <!-- axe -->
+                <line x1="450" y1="140" x2="820" y2="140" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#sh-arrow)"/>
+                <text x="825" y="144" fill="#94a3b8" font-family="sans-serif" font-size="10">t</text>
+                <!-- signal original -->
+                <path d="M 460 140 C 480 90, 500 90, 520 140 C 540 190, 560 190, 580 140 C 600 90, 620 90, 640 140 C 660 190, 680 190, 700 140 C 720 90, 740 90, 760 140 C 780 190, 800 190, 815 148"
+                      fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3"/>
+                <!-- points d'échantillonnage (fe < f, sous-échantillonnage) -->
+                <circle cx="460"  cy="140" r="5" fill="#dc2626"/>
+                <circle cx="510"  cy="127" r="5" fill="#dc2626"/>
+                <circle cx="560"  cy="190" r="5" fill="#dc2626"/>
+                <circle cx="610"  cy="110" r="5" fill="#dc2626"/>
+                <circle cx="660"  cy="140" r="5" fill="#dc2626"/>
+                <circle cx="710"  cy="175" r="5" fill="#dc2626"/>
+                <circle cx="760"  cy="140" r="5" fill="#dc2626"/>
+                <circle cx="808"  cy="100" r="5" fill="#dc2626"/>
+                <!-- signal reconstruit (basse fréquence fantôme = aliasing) -->
+                <path d="M 460 140 C 490 132, 535 195, 560 190 C 585 185, 635 105, 660 140 C 685 175, 730 178, 760 140 C 775 120, 800 100, 808 100"
+                      fill="none" stroke="#dc2626" stroke-width="2.5"/>
+                <text x="645" y="215" text-anchor="middle" fill="#dc2626" font-family="sans-serif" font-size="11">Signal reconstruit ≠ original (fréquence fantôme)</text>
+
+                <!-- légende -->
+                <line x1="30" y1="228" x2="60" y2="228" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3"/>
+                <text x="65" y="232" fill="#94a3b8" font-family="sans-serif" font-size="10">Signal original</text>
+                <line x1="150" y1="228" x2="180" y2="228" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="165" cy="228" r="4" fill="#15803d"/>
+                <text x="185" y="232" fill="#0f172a" font-family="sans-serif" font-size="10">Signal reconstruit / points d'échantillonnage</text>
+            </svg>
+        </div>
+
+        <h4>4.3 Simulation continue (ODE/DAE)</h4>
+        <p>Résout des équations différentielles sur un axe temporel continu avec un solveur à <strong>pas adaptatif</strong> (Runge-Kutta 45, Dormand-Prince…). Le pas se resserre où la dynamique est rapide. Les discontinuités sont détectées par zero-crossing.</p>
+        <p><em>Ex : dynamique de vol 6 DDL, thermique calculateur embarqué, ABS (hybride : dynamique continue + commutation discrète).</em></p>
+
+        <div class="time-paradigms-container">
+            <svg viewBox="0 0 960 260" xmlns="http://www.w3.org/2000/svg" class="time-paradigms-svg">
+                <defs>
+                    <marker id="tp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+                    </marker>
+                </defs>
+
+                <!-- Axe du temps partagé -->
+                <text x="480" y="30" text-anchor="middle" fill="#334155" font-family="sans-serif" font-size="14" font-weight="600">Représentation du temps simulé</text>
+
+                <!-- === Événements discrets === -->
+                <text x="160" y="60" text-anchor="middle" fill="#3b82f6" font-family="sans-serif" font-size="13" font-weight="bold">Événements discrets</text>
+                <!-- axe -->
+                <line x1="20" y1="110" x2="300" y2="110" stroke="#cbd5e1" stroke-width="2" marker-end="url(#tp-arrow)"/>
+                <text x="305" y="114" fill="#94a3b8" font-family="sans-serif" font-size="11">t</text>
+                <!-- événements -->
+                <line x1="60"  y1="110" x2="60"  y2="80" stroke="#3b82f6" stroke-width="2.5"/>
+                <circle cx="60"  cy="78" r="5" fill="#3b82f6"/>
+                <line x1="120" y1="110" x2="120" y2="80" stroke="#3b82f6" stroke-width="2.5"/>
+                <circle cx="120" cy="78" r="5" fill="#3b82f6"/>
+                <line x1="200" y1="110" x2="200" y2="80" stroke="#3b82f6" stroke-width="2.5"/>
+                <circle cx="200" cy="78" r="5" fill="#3b82f6"/>
+                <line x1="260" y1="110" x2="260" y2="80" stroke="#3b82f6" stroke-width="2.5"/>
+                <circle cx="260" cy="78" r="5" fill="#3b82f6"/>
+                <!-- légende -->
+                <text x="160" y="145" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="11">t avance par sauts irréguliers</text>
+                <text x="160" y="160" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="11">CAN, AFDX, RTOS</text>
+
+                <!-- === Périodique === -->
+                <text x="480" y="60" text-anchor="middle" fill="#f97316" font-family="sans-serif" font-size="13" font-weight="bold">Périodique (pas fixe)</text>
+                <!-- axe -->
+                <line x1="340" y1="110" x2="620" y2="110" stroke="#cbd5e1" stroke-width="2" marker-end="url(#tp-arrow)"/>
+                <text x="625" y="114" fill="#94a3b8" font-family="sans-serif" font-size="11">t</text>
+                <!-- ticks uniformes -->
+                <line x1="370" y1="110" x2="370" y2="85" stroke="#f97316" stroke-width="2"/>
+                <line x1="410" y1="110" x2="410" y2="85" stroke="#f97316" stroke-width="2"/>
+                <line x1="450" y1="110" x2="450" y2="85" stroke="#f97316" stroke-width="2"/>
+                <line x1="490" y1="110" x2="490" y2="85" stroke="#f97316" stroke-width="2"/>
+                <line x1="530" y1="110" x2="530" y2="85" stroke="#f97316" stroke-width="2"/>
+                <line x1="570" y1="110" x2="570" y2="85" stroke="#f97316" stroke-width="2"/>
+                <!-- accolade Δt -->
+                <line x1="370" y1="75" x2="410" y2="75" stroke="#f97316" stroke-width="1.5"/>
+                <text x="390" y="70" text-anchor="middle" fill="#f97316" font-family="sans-serif" font-size="10">Δt</text>
+                <!-- légende -->
+                <text x="480" y="145" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="11">t avance par pas constants Δt</text>
+                <text x="480" y="160" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="11">HIL, Simulink pas fixe, loi de commande</text>
+
+                <!-- === Continu === -->
+                <text x="800" y="60" text-anchor="middle" fill="#10b981" font-family="sans-serif" font-size="13" font-weight="bold">Continu (ODE/DAE)</text>
+                <!-- axe -->
+                <line x1="660" y1="110" x2="940" y2="110" stroke="#cbd5e1" stroke-width="2" marker-end="url(#tp-arrow)"/>
+                <text x="945" y="114" fill="#94a3b8" font-family="sans-serif" font-size="11">t</text>
+                <!-- courbe continue -->
+                <path d="M 680 105 Q 710 70 750 95 Q 790 120 830 80 Q 860 50 900 90" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- petits points de solveur (pas variable) -->
+                <circle cx="680" cy="105" r="3.5" fill="#10b981"/>
+                <circle cx="710" cy="80"  r="3.5" fill="#10b981"/>
+                <circle cx="740" cy="92"  r="3.5" fill="#10b981"/>
+                <circle cx="770" cy="108" r="3.5" fill="#10b981"/>
+                <circle cx="800" cy="90"  r="3.5" fill="#10b981"/>
+                <circle cx="840" cy="70"  r="3.5" fill="#10b981"/>
+                <circle cx="900" cy="90"  r="3.5" fill="#10b981"/>
+                <!-- légende -->
+                <text x="800" y="145" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="11">t continu, pas adaptatif (solveur ODE)</text>
+                <text x="800" y="160" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="11">CFD, dynamique de vol, thermique</text>
+
+                <!-- Ligne de séparation visuelle -->
+                <line x1="325" y1="50" x2="325" y2="175" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="645" y1="50" x2="645" y2="175" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4,3"/>
+            </svg>
+        </div>
+
+        <h3>5. Simulation statique vs. dynamique</h3>
+        <p>Un troisième axe de classification porte sur le rôle du temps dans le modèle lui-même.</p>
+
+        <div class="two-col-cards">
+            <div class="card-static">
+                <h4>Simulation statique</h4>
+                <p>Le modèle n'a <strong>pas de mémoire</strong> : la sortie dépend uniquement des entrées instantanées, pas de l'état passé. Il n'y a pas de variable de temps.</p>
+                <p><em>Analogie :</em> une calculatrice — donner 2+3 donne toujours 5, peu importe quand tu poses la question.</p>
+                <p><em>Exemples :</em> calcul de résistance d'une structure sous charge fixe, bilan thermique stationnaire, table de vérité d'un circuit logique.</p>
+            </div>
+            <div class="card-dynamic">
+                <h4>Simulation dynamique</h4>
+                <p>Le modèle a un <strong>état interne qui évolue</strong> dans le temps. La sortie à l'instant t dépend de l'historique du système (équations différentielles, automates, files d'attente).</p>
+                <p><em>Analogie :</em> un thermostat — la température maintenant dépend de la température il y a 10 secondes et de ce que la chaudière a fait depuis.</p>
+                <p><em>Exemples :</em> dynamique de vol, charge d'une batterie, réseau de files d'attente (simulation CAN), ABS.</p>
+            </div>
+        </div>
+
+        <!-- Schéma statique vs dynamique -->
+        <div class="schema-container">
+            <svg viewBox="0 0 740 200" xmlns="http://www.w3.org/2000/svg" class="schema-svg">
+                <defs>
+                    <marker id="sd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+                    </marker>
+                </defs>
+                <text x="370" y="22" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="bold">Simulation statique vs. dynamique</text>
+
+                <!-- STATIQUE -->
+                <text x="185" y="50" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="12" font-weight="bold">STATIQUE</text>
+                <!-- Entrée -->
+                <rect x="20" y="80" width="90" height="40" rx="8" fill="#e2e8f0"/>
+                <text x="65" y="105" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="11">Entrées</text>
+                <!-- flèche -->
+                <line x1="110" y1="100" x2="145" y2="100" stroke="#64748b" stroke-width="2" marker-end="url(#sd-arrow)"/>
+                <!-- Modèle -->
+                <rect x="150" y="70" width="110" height="60" rx="8" fill="#475569"/>
+                <text x="205" y="98" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="11" font-weight="bold">Modèle f(x)</text>
+                <text x="205" y="115" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="10">pas de mémoire</text>
+                <!-- flèche -->
+                <line x1="260" y1="100" x2="295" y2="100" stroke="#64748b" stroke-width="2" marker-end="url(#sd-arrow)"/>
+                <!-- Sortie -->
+                <rect x="300" y="80" width="90" height="40" rx="8" fill="#e2e8f0"/>
+                <text x="345" y="105" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="11">Sorties</text>
+                <!-- légende -->
+                <text x="185" y="165" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="11">Sortie = f(Entrées)</text>
+                <text x="185" y="182" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="10">Ex : bilan stationnaire, table de vérité</text>
+
+                <!-- séparateur -->
+                <line x1="400" y1="40" x2="400" y2="190" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+                <!-- DYNAMIQUE -->
+                <text x="570" y="50" text-anchor="middle" fill="#1d4ed8" font-family="sans-serif" font-size="12" font-weight="bold">DYNAMIQUE</text>
+                <!-- Entrée -->
+                <rect x="420" y="80" width="80" height="40" rx="8" fill="#dbeafe"/>
+                <text x="460" y="105" text-anchor="middle" fill="#1d4ed8" font-family="sans-serif" font-size="11">Entrées</text>
+                <!-- flèche vers modèle -->
+                <line x1="500" y1="100" x2="530" y2="100" stroke="#64748b" stroke-width="2" marker-end="url(#sd-arrow)"/>
+                <!-- Modèle (avec état) -->
+                <rect x="535" y="65" width="110" height="70" rx="8" fill="#1d4ed8"/>
+                <text x="590" y="92" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="11" font-weight="bold">Modèle + État</text>
+                <text x="590" y="108" text-anchor="middle" fill="#bfdbfe" font-family="sans-serif" font-size="10">dx/dt = f(x, u)</text>
+                <text x="590" y="123" text-anchor="middle" fill="#bfdbfe" font-family="sans-serif" font-size="10">mémoire interne</text>
+                <!-- boucle retour état -->
+                <path d="M 590 135 Q 590 158 560 158 Q 535 158 535 145" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#sd-arrow)"/>
+                <text x="570" y="173" text-anchor="middle" fill="#60a5fa" font-family="sans-serif" font-size="10">état(t) → état(t+Δt)</text>
+                <!-- flèche sortie -->
+                <line x1="645" y1="100" x2="675" y2="100" stroke="#64748b" stroke-width="2" marker-end="url(#sd-arrow)"/>
+                <!-- Sortie -->
+                <rect x="678" y="80" width="50" height="40" rx="8" fill="#dbeafe"/>
+                <text x="703" y="105" text-anchor="middle" fill="#1d4ed8" font-family="sans-serif" font-size="11">Sorties</text>
+            </svg>
+        </div>
+
+        <h3>6. Simulation monolithique vs. distribuée</h3>
+        <p>Cet axe décrit <strong>comment le simulateur est architecturé</strong> — un seul bloc ou plusieurs fédérés qui coopèrent.</p>
+
+        <div class="two-col-cards">
+            <div class="card-mono">
+                <h4>Simulation monolithique</h4>
+                <p>Tout le modèle tourne dans <strong>un seul programme, sur une seule machine</strong>. Simple à développer, déterministe, mais limité en taille et impossible à partager entre équipes.</p>
+                <p><em>Analogie :</em> un seul cuisinier qui fait tout le repas — cohérent, mais il ne peut pas tout faire en même temps.</p>
+                <p><em>Exemples :</em> modèle Simulink d'un asservissement, script Python de simulation thermique, SIL sur PC.</em></p>
+            </div>
+            <div class="card-distrib">
+                <h4>Simulation distribuée</h4>
+                <p>Plusieurs simulateurs (fédérés) tournent en parallèle, potentiellement sur des machines différentes, et <strong>échangent des données via un middleware</strong> (HLA/RTI, DIS). Chaque fédéré possède son propre modèle de temps.</p>
+                <p><em>Analogie :</em> une brigade de cuisine — chaque chef gère son poste, mais ils doivent se synchroniser pour que tous les plats arrivent en même temps.</p>
+                <p><em>Exemples :</em> simulation de mission militaire (radar + avion + base sol en HLA), banc HIL multi-ECU, co-simulation FMI entre Simulink et Adams.</p>
+                <p><strong>Défi clé :</strong> synchronisation du temps simulé (algorithme de Chandy-Misra, Time Management HLA) et gestion des latences réseau.</p>
+            </div>
+        </div>
+
+        <!-- Schéma monolithique vs distribuée -->
+        <div class="schema-container">
+            <svg viewBox="0 0 820 230" xmlns="http://www.w3.org/2000/svg" class="schema-svg">
+                <defs>
+                    <marker id="md-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+                    </marker>
+                    <marker id="md-arrow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#15803d"/>
+                    </marker>
+                </defs>
+                <text x="410" y="22" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="bold">Simulation monolithique vs. distribuée</text>
+
+                <!-- ===== MONOLITHIQUE ===== -->
+                <text x="175" y="48" text-anchor="middle" fill="#92400e" font-family="sans-serif" font-size="12" font-weight="bold">MONOLITHIQUE</text>
+                <!-- Gros bloc unique -->
+                <rect x="30" y="60" width="290" height="130" rx="12" fill="#fef9c3" stroke="#fde68a" stroke-width="2"/>
+                <text x="175" y="85" text-anchor="middle" fill="#92400e" font-family="sans-serif" font-size="11" font-weight="bold">Simulateur unique</text>
+                <!-- sous-modèles internes -->
+                <rect x="50"  y="95" width="70" height="40" rx="6" fill="#fde68a"/>
+                <text x="85"  y="119" text-anchor="middle" fill="#78350f" font-family="sans-serif" font-size="10">Mécanique</text>
+                <rect x="140" y="95" width="70" height="40" rx="6" fill="#fde68a"/>
+                <text x="175" y="119" text-anchor="middle" fill="#78350f" font-family="sans-serif" font-size="10">Commande</text>
+                <rect x="230" y="95" width="70" height="40" rx="6" fill="#fde68a"/>
+                <text x="265" y="119" text-anchor="middle" fill="#78350f" font-family="sans-serif" font-size="10">Capteurs</text>
+                <!-- flèches internes -->
+                <line x1="120" y1="115" x2="138" y2="115" stroke="#92400e" stroke-width="1.5" marker-end="url(#md-arrow)"/>
+                <line x1="210" y1="115" x2="228" y2="115" stroke="#92400e" stroke-width="1.5" marker-end="url(#md-arrow)"/>
+                <text x="175" y="160" text-anchor="middle" fill="#92400e" font-family="sans-serif" font-size="10">Mémoire partagée — pas de réseau</text>
+                <text x="175" y="178" text-anchor="middle" fill="#a16207" font-family="sans-serif" font-size="10">✓ Simple  ✓ Déterministe  ✗ Limité en taille</text>
+
+                <!-- séparateur -->
+                <line x1="410" y1="40" x2="410" y2="210" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+                <!-- ===== DISTRIBUÉE ===== -->
+                <text x="615" y="48" text-anchor="middle" fill="#15803d" font-family="sans-serif" font-size="12" font-weight="bold">DISTRIBUÉE (ex: HLA)</text>
+                <!-- Fédéré 1 -->
+                <rect x="430" y="65" width="100" height="50" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+                <text x="480" y="87" text-anchor="middle" fill="#15803d" font-family="sans-serif" font-size="10" font-weight="bold">Fédéré 1</text>
+                <text x="480" y="104" text-anchor="middle" fill="#166534" font-family="sans-serif" font-size="9">Radar (Machine A)</text>
+
+                <!-- Fédéré 2 -->
+                <rect x="660" y="65" width="100" height="50" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+                <text x="710" y="87" text-anchor="middle" fill="#15803d" font-family="sans-serif" font-size="10" font-weight="bold">Fédéré 2</text>
+                <text x="710" y="104" text-anchor="middle" fill="#166534" font-family="sans-serif" font-size="9">Avion (Machine B)</text>
+
+                <!-- Fédéré 3 -->
+                <rect x="545" y="155" width="110" height="50" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+                <text x="600" y="177" text-anchor="middle" fill="#15803d" font-family="sans-serif" font-size="10" font-weight="bold">Fédéré 3</text>
+                <text x="600" y="193" text-anchor="middle" fill="#166534" font-family="sans-serif" font-size="9">Base sol (Machine C)</text>
+
+                <!-- RTI/Middleware au centre -->
+                <ellipse cx="600" cy="110" rx="50" ry="30" fill="#15803d" opacity="0.15" stroke="#15803d" stroke-width="1.5"/>
+                <text x="600" y="107" text-anchor="middle" fill="#14532d" font-family="sans-serif" font-size="10" font-weight="bold">RTI</text>
+                <text x="600" y="121" text-anchor="middle" fill="#14532d" font-family="sans-serif" font-size="9">HLA Middleware</text>
+
+                <!-- flèches fédérés ↔ RTI -->
+                <line x1="530" y1="103" x2="552" y2="108" stroke="#15803d" stroke-width="1.5" marker-end="url(#md-arrow-g)"/>
+                <line x1="552" y1="112" x2="530" y2="117" stroke="#15803d" stroke-width="1.5" marker-end="url(#md-arrow-g)"/>
+                <line x1="648" y1="108" x2="670" y2="103" stroke="#15803d" stroke-width="1.5" marker-end="url(#md-arrow-g)"/>
+                <line x1="670" y1="117" x2="648" y2="112" stroke="#15803d" stroke-width="1.5" marker-end="url(#md-arrow-g)"/>
+                <line x1="600" y1="140" x2="600" y2="153" stroke="#15803d" stroke-width="1.5" marker-end="url(#md-arrow-g)"/>
+                <line x1="590" y1="153" x2="590" y2="140" stroke="#15803d" stroke-width="1.5" marker-end="url(#md-arrow-g)"/>
+
+                <text x="600" y="220" text-anchor="middle" fill="#166534" font-family="sans-serif" font-size="10">✓ Scalable  ✓ Multi-équipe  ✗ Synchronisation complexe</text>
+            </svg>
+        </div>
+
+        <h3>7. Vue d'ensemble et complémentarité</h3>
+        <p>Ces catégories se combinent librement : un simulateur de vol (opérationnel) peut utiliser un moteur à pas fixe (périodique) pour sa dynamique et un moteur à événements discrets pour ses communications avioniques. Voici un aperçu comparatif des quatre grandes familles :</p>
+
+        <div class="comparison-table-container">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Critère</th>
+                        <th>Opérationnelle</th>
+                        <th>Technico-opérationnelle</th>
+                        <th>Technico-fonctionnelle</th>
+                        <th>Scientifique</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Objectif</strong></td>
+                        <td>Entraînement, décision</td>
+                        <td>Validation en conditions réelles</td>
+                        <td>Vérification des exigences fonct.</td>
+                        <td>Compréhension, optimisation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Opérateur</strong></td>
+                        <td>En boucle (MIL)</td>
+                        <td>Absent (stimuli auto.)</td>
+                        <td>Absent (critères automatiques)</td>
+                        <td>Absent ou supervision</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fidélité</strong></td>
+                        <td>Comportementale / sensorielle</td>
+                        <td>Opérationnelle (profils mission)</td>
+                        <td>Fonctionnelle (interfaces)</td>
+                        <td>Physique (mathématique)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Temps</strong></td>
+                        <td>Temps-réel strict</td>
+                        <td>Temps-réel ou accéléré</td>
+                        <td>Temps-réel ou accéléré</td>
+                        <td>Découplé du réel</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Phase cycle en V</strong></td>
+                        <td>Validation finale / formation</td>
+                        <td>Intégration système</td>
+                        <td>Intégration sous-système</td>
+                        <td>Conception amont</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Exemples</strong></td>
+                        <td>FFS, simulateur de conduite</td>
+                        <td>Banc HIL mission complète</td>
+                        <td>Banc ADAS, fusion nav</td>
+                        <td>CFD, FEM, ODE</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>Le paradigme temporel (événements discrets, périodique, continu) est orthogonal à ces catégories et s'applique à chacune selon la nature du phénomène modélisé.</p>
+
+        <div class="instruction">
+            <strong>En résumé :</strong> Deux axes structurent la classification — la <em>finalité</em> (scientifique → technico-fonctionnelle → technico-opérationnelle → opérationnelle) et la <em>représentation du temps</em> (continu → périodique → événements discrets). Dans la pratique, un système embarqué complexe mobilise souvent plusieurs de ces paradigmes simultanément.
+        </div>
+    </div> <!-- Fin du mode détaillé -->
+
+    <style>
+        .hil-diagram-container {
+            margin: 1.5rem 0;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1rem;
+            overflow-x: auto;
+        }
+
+        .hil-svg {
+            min-width: 700px;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .comparison-table-container {
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 1rem;
+        }
+
+        .comparison-table thead tr {
+            background: #0f172a;
+            color: #ffffff;
+        }
+
+        .comparison-table th {
+            padding: 14px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .comparison-table th:first-child {
+            border-radius: 11px 0 0 0;
+            width: 22%;
+        }
+
+        .comparison-table th:last-child {
+            border-radius: 0 11px 0 0;
+        }
+
+        .comparison-table tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .comparison-table tbody tr:nth-child(odd) {
+            background: #ffffff;
+        }
+
+        .comparison-table td {
+            padding: 12px 20px;
+            color: #475569;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: top;
+        }
+
+        .comparison-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table td:first-child {
+            color: #0f172a;
+        }
+
+        .comparison-table tbody tr:hover {
+            background: #fff8f1;
+        }
+
+        /* Schémas SVG génériques */
+        .schema-container {
+            margin: 1.2rem 0;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            overflow-x: auto;
+        }
+        .schema-svg {
+            min-width: 600px;
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Shannon box */
+        .shannon-box {
+            background: #f0f9ff;
+            border-left: 4px solid #0ea5e9;
+            border-radius: 0 10px 10px 0;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            font-size: 0.97rem;
+            color: #0f172a;
+        }
+        .shannon-box p { margin: 0.5rem 0 0; }
+        .shannon-formula {
+            font-family: 'Courier New', monospace;
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: #0369a1;
+            margin: 0.6rem 0;
+            padding: 0.4rem 0.8rem;
+            background: #e0f2fe;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        /* Two-col cards */
+        .two-col-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0 1.5rem;
+        }
+        @media (max-width: 700px) { .two-col-cards { grid-template-columns: 1fr; } }
+
+        .two-col-cards > div {
+            border-radius: 10px;
+            padding: 1rem 1.2rem;
+            font-size: 0.95rem;
+        }
+        .two-col-cards h4 { margin: 0 0 0.6rem; font-size: 1rem; }
+        .two-col-cards p { margin: 0.4rem 0; color: #374151; }
+
+        .card-static  { background: #f1f5f9; border: 1px solid #cbd5e1; }
+        .card-static h4 { color: #475569; }
+        .card-dynamic { background: #eff6ff; border: 1px solid #93c5fd; }
+        .card-dynamic h4 { color: #1d4ed8; }
+        .card-mono    { background: #fefce8; border: 1px solid #fde68a; }
+        .card-mono h4 { color: #92400e; }
+        .card-distrib { background: #f0fdf4; border: 1px solid #86efac; }
+        .card-distrib h4 { color: #15803d; }
+    </style>
+</body>
+</html>
