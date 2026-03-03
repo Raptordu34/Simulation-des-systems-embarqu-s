@@ -4,8 +4,927 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="content.css">
 </head>
-<body>
+<body class="mode-detailed">
     <h2>Simulation distribuée</h2>
-    <p>Le contenu de cette section sera généré une fois vos notes fournies.</p>
+
+    <!-- Mode Résumé -->
+    <div class="compact-content">
+        <h3 style="margin-top: 0;">📌 Synthèse</h3>
+        <ul>
+            <li><strong>Contexte :</strong> les systèmes complexes (avion, véhicule autonome, système de défense) sont trop vastes pour être simulés d'un seul bloc. La simulation distribuée découpe la simulation en modules indépendants (fédérés) qui collaborent.</li>
+            <li><strong>Architecture modulaire :</strong> objectif central — permettre l'intégration de simulateurs internes (modèles maison) et externes (sous-traitants, partenaires) via des interfaces standardisées, sans imposer une technologie commune.</li>
+            <li><strong>HLA (IEEE 1516) :</strong> standard de référence pour la simulation distribuée. Une <em>fédération</em> regroupe des <em>fédérés</em> communicants via une infrastructure RTI. Le FOM définit les objets et interactions partagés.</li>
+            <li><strong>DIS (IEEE 1278) :</strong> protocole orienté diffusion de PDUs sur réseau IP. Plus simple que HLA, utilisé en défense et simulation militaire pour la coordination d'entités.</li>
+            <li><strong>FMI/FMU :</strong> standard d'échange de modèles entre outils (Simulink, Modelica, OpenModelica…). Un FMU est une boîte noire exportable et importable dans tout environnement compatible FMI.</li>
+            <li><strong>Interopérabilité :</strong> capacité de simulateurs hétérogènes à échanger des données et à se synchroniser. Elle requiert un accord sur les modèles de données (FOM/SOM), les protocoles de communication et la gestion du temps.</li>
+            <li><strong>Principe général :</strong> toute simulation distribuée repose sur un <em>contrôleur de temps externe</em> (qui synchronise l'avancement de chaque module) et des <em>services transverses centralisés</em> (logging, découverte, gestion du temps) partagés par l'ensemble des participants.</li>
+            <li><strong>Deux familles d'architecture :</strong> <em>point à point</em> — chaque simulateur communique directement avec les autres (N² liens, ne passe pas à l'échelle) ; <em>data-centrique</em> — les simulateurs publient et souscrivent via un bus de données central (RTI, DDS), sans se connaître mutuellement.</li>
+        </ul>
+    </div>
+
+    <!-- Mode Détaillé -->
+    <div class="detailed-content">
+        <p>Dans le cas de systèmes complexes — aéronefs, véhicules autonomes, systèmes de défense — aucun simulateur unique ne peut modéliser l'ensemble avec la fidélité requise. La <strong>simulation distribuée</strong> répond à ce besoin en décomposant la simulation globale en modules spécialisés, développés et maintenus indépendamment, qui collaborent via des protocoles normalisés. L'objectif est de prévoir une <strong>architecture modulaire</strong> permettant l'intégration de modules internes (développés en interne) ou externes (fournis par des sous-traitants ou partenaires).</p>
+
+        <h3>1. Principe général</h3>
+
+        <h4>Contrôleur de temps externe</h4>
+        <p>Dans une simulation monolithique, le temps est géré localement par un seul moteur. Dès que la simulation est distribuée, chaque module avance son propre état à son propre rythme — il faut donc un <strong>contrôleur de temps externe</strong>, entité indépendante de tout simulateur, dont le rôle est de :</p>
+        <ul>
+            <li><strong>Coordonner l'avancement temporel</strong> : il accorde à chaque module le droit de progresser jusqu'à un certain instant logique, en garantissant que nul ne dépasse le point de synchronisation global.</li>
+            <li><strong>Garantir la causalité</strong> : un module ne peut consommer un message estampillé à <em>t</em> que si le contrôleur lui a accordé le droit d'avancer jusqu'à <em>t</em>. Cela interdit qu'un événement futur influence un calcul passé.</li>
+            <li><strong>Gérer les modes</strong> : démarrage (join), pause, reprise, fin de simulation (resign/destroy) — le contrôleur pilote le cycle de vie de la fédération.</li>
+        </ul>
+        <p>En HLA, ce rôle est tenu par la <strong>RTI</strong> via ses services de <em>Time Management</em>. En co-simulation FMI, c'est le <strong>master algorithm</strong> qui joue ce rôle. En DIS, il n'y a pas de contrôleur centralisé — chaque participant est autonome, ce qui simplifie l'architecture mais supprime toute garantie de causalité stricte.</p>
+
+        <h4>Services transverses centralisés</h4>
+        <p>Au-delà du temps, une simulation distribuée requiert des <strong>services partagés</strong> que chaque module utilise sans avoir à les réimplémenter. Ces services <em>transverses</em> sont centralisés pour garantir la cohérence de l'ensemble :</p>
+        <ul>
+            <li><strong>Découverte (naming / directory service) :</strong> chaque module peut localiser les autres et connaître leurs interfaces publiées, sans configuration statique préalable.</li>
+            <li><strong>Enregistrement centralisé (logging / recording) :</strong> toutes les données échangées sont horodatées et archivées par un fédéré dédié, indépendamment des simulateurs métier. Permet le rejeu et l'analyse post-simulation.</li>
+            <li><strong>Monitoring et supervision :</strong> état de santé de chaque module, latences, taux d'échange — visualisés en temps réel par un tableau de bord central.</li>
+            <li><strong>Gestion des droits de propriété (ownership) :</strong> en HLA, un seul fédéré est propriétaire d'un attribut à un instant donné ; la RTI arbitre les transferts de propriété.</li>
+        </ul>
+        <div class="instruction">
+            <strong>Principe clé :</strong> un service transverse centralisé élimine la duplication et les incohérences. Si chaque module loggait localement, les timestamps seraient désynchronisés et la reconstruction d'une trace globale cohérente serait impossible.
+        </div>
+
+        <h3>2. Deux familles d'architecture</h3>
+        <p>Les architectures de simulation distribuée se répartissent en deux grandes familles selon la manière dont les modules échangent des données.</p>
+
+        <!-- Diagramme comparatif P2P vs data-centrique -->
+        <div class="timeline-diagram-container">
+            <h4 style="text-align:center; margin-top:0; margin-bottom:1.5rem; color:#0f172a; font-size:1.1rem;">Point à point vs. Architecture data-centrique</h4>
+            <svg viewBox="0 0 820 310" xmlns="http://www.w3.org/2000/svg" style="min-width:600px;max-width:100%;height:auto;">
+                <defs>
+                    <marker id="p2p-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316"/>
+                    </marker>
+                    <marker id="dc-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6"/>
+                    </marker>
+                </defs>
+
+                <!-- ─── Colonne gauche : Point à point ─── -->
+                <text x="185" y="22" fill="#f97316" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Point à point</text>
+                <text x="185" y="40" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">N modules → N·(N−1)/2 liens directs</text>
+
+                <!-- 4 nœuds en losange -->
+                <!-- Haut -->
+                <rect x="155" y="58" width="60" height="36" rx="7" fill="#431407" stroke="#f97316" stroke-width="1.8"/>
+                <text x="185" y="81" fill="#fed7aa" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim A</text>
+                <!-- Gauche -->
+                <rect x="60" y="148" width="60" height="36" rx="7" fill="#431407" stroke="#f97316" stroke-width="1.8"/>
+                <text x="90" y="171" fill="#fed7aa" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim B</text>
+                <!-- Droite -->
+                <rect x="250" y="148" width="60" height="36" rx="7" fill="#431407" stroke="#f97316" stroke-width="1.8"/>
+                <text x="280" y="171" fill="#fed7aa" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim C</text>
+                <!-- Bas -->
+                <rect x="155" y="238" width="60" height="36" rx="7" fill="#431407" stroke="#f97316" stroke-width="1.8"/>
+                <text x="185" y="261" fill="#fed7aa" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim D</text>
+
+                <!-- 6 liens bidirectionnels -->
+                <line x1="185" y1="94"  x2="90"  y2="148" stroke="#f97316" stroke-width="1.5" marker-end="url(#p2p-arr)"/>
+                <line x1="90"  y1="148" x2="185" y2="94"  stroke="#f97316" stroke-width="1.5" marker-end="url(#p2p-arr)"/>
+
+                <line x1="185" y1="94"  x2="280" y2="148" stroke="#f97316" stroke-width="1.5" marker-end="url(#p2p-arr)"/>
+                <line x1="280" y1="148" x2="185" y2="94"  stroke="#f97316" stroke-width="1.5" marker-end="url(#p2p-arr)"/>
+
+                <line x1="90"  y1="184" x2="185" y2="238" stroke="#f97316" stroke-width="1.5" marker-end="url(#p2p-arr)"/>
+                <line x1="185" y1="238" x2="90"  y2="184" stroke="#f97316" stroke-width="1.5" marker-end="url(#p2p-arr)"/>
+
+                <line x1="280" y1="184" x2="185" y2="238" stroke="#f97316" stroke-width="1.5" marker-end="url(#p2p-arr)"/>
+                <line x1="185" y1="238" x2="280" y2="184" stroke="#f97316" stroke-width="1.5" marker-end="url(#p2p-arr)"/>
+
+                <line x1="120" y1="166" x2="250" y2="166" stroke="#f97316" stroke-width="1.5" marker-end="url(#p2p-arr)"/>
+                <line x1="250" y1="166" x2="120" y2="166" stroke="#f97316" stroke-width="1.5" marker-end="url(#p2p-arr)"/>
+
+                <line x1="185" y1="94"  x2="185" y2="238" stroke="#f97316" stroke-width="1" stroke-dasharray="3,4"/>
+
+                <!-- Annotations P2P -->
+                <text x="185" y="295" fill="#f97316" font-family="sans-serif" font-size="10" text-anchor="middle">Couplé, ne scale pas</text>
+                <text x="185" y="308" fill="#94a3b8" font-family="sans-serif" font-size="9" text-anchor="middle">Chaque module connaît les autres</text>
+
+                <!-- Séparateur vertical -->
+                <line x1="410" y1="10" x2="410" y2="300" stroke="#334155" stroke-width="1" stroke-dasharray="6,4"/>
+
+                <!-- ─── Colonne droite : Data-centrique ─── -->
+                <text x="615" y="22" fill="#3b82f6" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Data-centrique (pub/sub)</text>
+                <text x="615" y="40" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">N modules → N liens vers le bus central</text>
+
+                <!-- Bus central / RTI -->
+                <rect x="515" y="138" width="200" height="50" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="2.5"/>
+                <text x="615" y="158" fill="#e2e8f0" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Bus de données central</text>
+                <text x="615" y="175" fill="#3b82f6" font-family="sans-serif" font-size="10" text-anchor="middle">RTI / DDS / middleware</text>
+
+                <!-- 4 nœuds -->
+                <!-- Haut gauche -->
+                <rect x="430" y="58" width="60" height="36" rx="7" fill="#172554" stroke="#60a5fa" stroke-width="1.8"/>
+                <text x="460" y="81" fill="#bfdbfe" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim A</text>
+                <!-- Haut droite -->
+                <rect x="720" y="58" width="60" height="36" rx="7" fill="#172554" stroke="#60a5fa" stroke-width="1.8"/>
+                <text x="750" y="81" fill="#bfdbfe" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim B</text>
+                <!-- Bas gauche -->
+                <rect x="430" y="238" width="60" height="36" rx="7" fill="#172554" stroke="#60a5fa" stroke-width="1.8"/>
+                <text x="460" y="261" fill="#bfdbfe" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim C</text>
+                <!-- Bas droite -->
+                <rect x="720" y="238" width="60" height="36" rx="7" fill="#172554" stroke="#60a5fa" stroke-width="1.8"/>
+                <text x="750" y="261" fill="#bfdbfe" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim D</text>
+
+                <!-- Liens vers bus uniquement -->
+                <line x1="490" y1="94"  x2="555" y2="138" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#dc-arr)"/>
+                <line x1="555" y1="138" x2="490" y2="94"  stroke="#60a5fa" stroke-width="1.8" marker-end="url(#dc-arr)"/>
+
+                <line x1="720" y1="94"  x2="675" y2="138" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#dc-arr)"/>
+                <line x1="675" y1="138" x2="720" y2="94"  stroke="#60a5fa" stroke-width="1.8" marker-end="url(#dc-arr)"/>
+
+                <line x1="490" y1="238" x2="555" y2="188" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#dc-arr)"/>
+                <line x1="555" y1="188" x2="490" y2="238" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#dc-arr)"/>
+
+                <line x1="720" y1="238" x2="675" y2="188" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#dc-arr)"/>
+                <line x1="675" y1="188" x2="720" y2="238" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#dc-arr)"/>
+
+                <!-- Labels pub/sub -->
+                <text x="510" y="118" fill="#60a5fa" font-family="sans-serif" font-size="8" text-anchor="middle">publish</text>
+                <text x="510" y="128" fill="#60a5fa" font-family="sans-serif" font-size="8" text-anchor="middle">subscribe</text>
+
+                <!-- Annotations data-centrique -->
+                <text x="615" y="295" fill="#3b82f6" font-family="sans-serif" font-size="10" text-anchor="middle">Découplé, scalable</text>
+                <text x="615" y="308" fill="#94a3b8" font-family="sans-serif" font-size="9" text-anchor="middle">Les modules ne se connaissent pas</text>
+            </svg>
+        </div>
+
+        <h4>Architecture point à point</h4>
+        <p>Dans une architecture <strong>point à point</strong>, chaque simulateur établit des canaux de communication directs avec les simulateurs avec lesquels il échange des données. C'est le modèle le plus intuitif, mais il souffre de limitations structurelles :</p>
+        <ul>
+            <li><strong>Explosion du nombre de liens :</strong> pour N modules, il faut potentiellement N·(N−1)/2 connexions. À 10 modules : 45 liens ; à 20 modules : 190 liens. La maintenance devient ingérable.</li>
+            <li><strong>Couplage fort :</strong> chaque module doit connaître l'adresse, le protocole et le format de données de ses interlocuteurs. L'ajout d'un nouveau module impose de modifier tous ceux qui doivent lui parler.</li>
+            <li><strong>Gestion du temps difficile :</strong> sans contrôleur centralisé, garantir la causalité globale requiert des protocoles complexes entre paires de modules.</li>
+            <li><strong>Usage typique :</strong> DIS (diffusion broadcast sur UDP), prototypes, simulations avec peu de participants.</li>
+        </ul>
+
+        <h4>Architecture data-centrique (publish/subscribe)</h4>
+        <p>Dans une architecture <strong>data-centrique</strong>, les simulateurs ne communiquent pas entre eux directement — ils interagissent via un <strong>espace de données partagé</strong> (bus, RTI, broker). Ce modèle est fondé sur le paradigme <em>publish/subscribe</em> :</p>
+        <ul>
+            <li><strong>Producteur (publisher) :</strong> un module publie des données (attributs, topics) dans le bus central. Il ne sait pas qui les consommera.</li>
+            <li><strong>Consommateur (subscriber) :</strong> un module souscrit aux données qui l'intéressent. Il ne sait pas qui les produit.</li>
+            <li><strong>Découplage total :</strong> ajouter un nouveau module ne nécessite aucune modification des modules existants — il lui suffit de déclarer ce qu'il publie et ce à quoi il souscrit.</li>
+            <li><strong>Scalabilité :</strong> le nombre de liens reste proportionnel à N (chaque module → bus), non à N². Le bus gère le routage.</li>
+            <li><strong>Contrôleur de temps intégré :</strong> le bus central (RTI en HLA, master en FMI) joue naturellement le rôle de contrôleur de temps externe — il est le point de passage obligé de toute donnée.</li>
+            <li><strong>Usage typique :</strong> HLA/RTI, DDS (Data Distribution Service), MQTT, co-simulation FMI.</li>
+        </ul>
+
+        <!-- Diagramme : architecture d'une fédération HLA -->
+        <div class="timeline-diagram-container">
+            <h4 style="text-align:center; margin-top:0; margin-bottom:1.5rem; color:#0f172a; font-size:1.15rem;">Architecture d'une fédération HLA</h4>
+            <svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg" style="min-width:640px;max-width:100%;height:auto;" role="img" aria-label="Architecture HLA : fédérés connectés à la RTI centrale">
+                <defs>
+                    <marker id="d-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+                    </marker>
+                    <marker id="d-arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6"/>
+                    </marker>
+                </defs>
+
+                <!-- RTI centrale -->
+                <rect x="310" y="130" width="240" height="80" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+                <text x="430" y="162" fill="#e2e8f0" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">RTI</text>
+                <text x="430" y="180" fill="#94a3b8" font-family="sans-serif" font-size="11" text-anchor="middle">Run-Time Infrastructure</text>
+                <text x="430" y="196" fill="#3b82f6" font-family="sans-serif" font-size="10" text-anchor="middle">IEEE 1516</text>
+
+                <!-- FOM label sous RTI -->
+                <rect x="370" y="220" width="120" height="28" rx="6" fill="#0f172a" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <text x="430" y="238" fill="#3b82f6" font-family="sans-serif" font-size="11" text-anchor="middle" font-weight="bold">FOM partagé</text>
+
+                <!-- Fédéré 1 : Modèle de vol -->
+                <rect x="20" y="40" width="175" height="70" rx="8" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+                <text x="107" y="67" fill="#bfdbfe" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Fédéré 1</text>
+                <text x="107" y="84" fill="#93c5fd" font-family="sans-serif" font-size="10" text-anchor="middle">Modèle de vol</text>
+                <text x="107" y="98" fill="#64748b" font-family="sans-serif" font-size="9" text-anchor="middle">(interne)</text>
+                <!-- Lien F1 → RTI -->
+                <line x1="195" y1="75" x2="308" y2="155" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#d-arr-blue)"/>
+
+                <!-- Fédéré 2 : Moteur -->
+                <rect x="20" y="160" width="175" height="70" rx="8" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+                <text x="107" y="187" fill="#bfdbfe" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Fédéré 2</text>
+                <text x="107" y="204" fill="#93c5fd" font-family="sans-serif" font-size="10" text-anchor="middle">Modèle moteur</text>
+                <text x="107" y="218" fill="#64748b" font-family="sans-serif" font-size="9" text-anchor="middle">(externe — sous-traitant)</text>
+                <!-- Lien F2 → RTI -->
+                <line x1="195" y1="195" x2="308" y2="180" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#d-arr-blue)"/>
+
+                <!-- Fédéré 3 : HIL -->
+                <rect x="20" y="270" width="175" height="55" rx="8" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+                <text x="107" y="295" fill="#bfdbfe" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Fédéré 3</text>
+                <text x="107" y="312" fill="#93c5fd" font-family="sans-serif" font-size="10" text-anchor="middle">Cockpit HIL</text>
+                <!-- Lien F3 → RTI -->
+                <line x1="195" y1="285" x2="308" y2="200" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#d-arr-blue)"/>
+
+                <!-- Fédéré 4 : Environnement -->
+                <rect x="665" y="40" width="175" height="70" rx="8" fill="#14532d" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="752" y="67" fill="#bbf7d0" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Fédéré 4</text>
+                <text x="752" y="84" fill="#86efac" font-family="sans-serif" font-size="10" text-anchor="middle">Environnement</text>
+                <text x="752" y="98" fill="#64748b" font-family="sans-serif" font-size="9" text-anchor="middle">(météo, terrain)</text>
+                <!-- Lien F4 → RTI -->
+                <line x1="665" y1="75" x2="552" y2="155" stroke="#4ade80" stroke-width="1.8" marker-end="url(#d-arr)"/>
+
+                <!-- Fédéré 5 : Avionique -->
+                <rect x="665" y="160" width="175" height="70" rx="8" fill="#14532d" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="752" y="187" fill="#bbf7d0" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Fédéré 5</text>
+                <text x="752" y="204" fill="#86efac" font-family="sans-serif" font-size="10" text-anchor="middle">Avionique SIL</text>
+                <text x="752" y="218" fill="#64748b" font-family="sans-serif" font-size="9" text-anchor="middle">(partenaire)</text>
+                <!-- Lien F5 → RTI -->
+                <line x1="665" y1="195" x2="552" y2="180" stroke="#4ade80" stroke-width="1.8" marker-end="url(#d-arr)"/>
+
+                <!-- Fédéré 6 : Logger -->
+                <rect x="665" y="270" width="175" height="55" rx="8" fill="#14532d" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="752" y="295" fill="#bbf7d0" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Fédéré 6</text>
+                <text x="752" y="312" fill="#86efac" font-family="sans-serif" font-size="10" text-anchor="middle">Logger / Visualisation</text>
+                <!-- Lien F6 → RTI -->
+                <line x1="665" y1="285" x2="552" y2="200" stroke="#4ade80" stroke-width="1.8" marker-end="url(#d-arr)"/>
+
+                <!-- Légende -->
+                <rect x="285" y="280" width="14" height="14" rx="3" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+                <text x="303" y="292" fill="#64748b" font-family="sans-serif" font-size="10">Modules internes / sous-traitants</text>
+                <rect x="285" y="300" width="14" height="14" rx="3" fill="#14532d" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="303" y="312" fill="#64748b" font-family="sans-serif" font-size="10">Modules partenaires / externes</text>
+            </svg>
+        </div>
+
+        <h3>3. Pourquoi la simulation distribuée ?</h3>
+        <p>Un système complexe réunit des dizaines de sous-systèmes hétérogènes : mécanique, avionique, logiciel embarqué, environnement extérieur, interface homme-machine. Les raisons de distribuer la simulation sont multiples :</p>
+        <ul>
+            <li><strong>Taille et complexité :</strong> aucun outil unique ne peut modéliser l'ensemble avec la fidélité requise. Chaque domaine (aérodynamique, électronique, thermique) dispose de ses propres outils spécialisés.</li>
+            <li><strong>Répartition des responsabilités :</strong> dans l'industrie aéronautique ou automobile, chaque équipementier (motoriste, avioniste) maintient son propre modèle. Il faut les assembler sans accès au code source.</li>
+            <li><strong>Réutilisabilité :</strong> un modèle de moteur validé pour un projet peut être réutilisé dans une autre fédération sans modification.</li>
+            <li><strong>Passage à l'échelle :</strong> répartir les calculs sur plusieurs machines permet de maintenir des performances acceptables malgré la complexité globale.</li>
+        </ul>
+        <p>L'enjeu architectural est donc de définir des <strong>interfaces standardisées</strong> permettant à des simulateurs développés avec des technologies différentes de collaborer — c'est le cœur de l'interopérabilité.</p>
+
+        <h3>4. VISTAS — Architecture générique de banc de test avionique</h3>
+        <p><strong>VISTAS</strong> (Virtual Iron Simulator for Test Avionics Systems) est une architecture de référence pour les bancs de test avioniques distribuée. Elle définit comment connecter des composants hétérogènes (équipements réels, modèles simulés, outils de contrôle) via un <strong>bus de simulation commun</strong> et un protocole normalisé sur Ethernet.</p>
+
+        <!-- Schéma vertical VISTAS -->
+        <div class="timeline-diagram-container">
+            <h4 style="text-align:center;margin-top:0;margin-bottom:1.2rem;color:#0f172a;font-size:1.05rem;">Architecture générique VISTAS</h4>
+            <svg viewBox="0 0 620 640" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%;height:auto;display:block;margin:0 auto;">
+                <defs>
+                    <marker id="v-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+                    </marker>
+                    <marker id="v-arr-up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+                    </marker>
+                </defs>
+
+                <!-- ══ COUCHE 1 : Contrôle et opération ══ -->
+                <text x="310" y="18" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle" font-style="italic">Couche contrôle &amp; opération</text>
+                <!-- Test Bench -->
+                <rect x="30" y="24" width="170" height="44" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.8"/>
+                <text x="115" y="44" fill="#e0e7ff" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Test Bench</text>
+                <text x="115" y="59" fill="#a5b4fc" font-family="sans-serif" font-size="10" text-anchor="middle">Banc de test / scénarios</text>
+                <!-- Operator Station -->
+                <rect x="420" y="24" width="170" height="44" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.8"/>
+                <text x="505" y="44" fill="#e0e7ff" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Operator Station</text>
+                <text x="505" y="59" fill="#a5b4fc" font-family="sans-serif" font-size="10" text-anchor="middle">IHM &amp; supervision</text>
+
+                <!-- Flèches vers services transverses -->
+                <line x1="115" y1="68" x2="115" y2="108" stroke="#64748b" stroke-width="1.5" marker-end="url(#v-arr)"/>
+                <line x1="505" y1="68" x2="505" y2="108" stroke="#64748b" stroke-width="1.5" marker-end="url(#v-arr)"/>
+
+                <!-- ══ COUCHE 2 : Services transverses ══ -->
+                <text x="310" y="100" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle" font-style="italic">Services transverses centralisés</text>
+                <!-- Failures Controller -->
+                <rect x="20" y="108" width="150" height="44" rx="7" fill="#450a0a" stroke="#f87171" stroke-width="1.5"/>
+                <text x="95" y="126" fill="#fecaca" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Failures Controller</text>
+                <text x="95" y="141" fill="#f87171" font-family="sans-serif" font-size="9" text-anchor="middle">Injection de pannes</text>
+                <!-- Power Supply -->
+                <rect x="235" y="108" width="150" height="44" rx="7" fill="#1c1917" stroke="#a8a29e" stroke-width="1.5"/>
+                <text x="310" y="126" fill="#e7e5e4" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Power Supply</text>
+                <text x="310" y="141" fill="#a8a29e" font-family="sans-serif" font-size="9" text-anchor="middle">Alimentation simulée</text>
+                <!-- Simulation Monitoring -->
+                <rect x="450" y="108" width="150" height="44" rx="7" fill="#052e16" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="525" y="126" fill="#bbf7d0" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Simulation Monitor</text>
+                <text x="525" y="141" fill="#4ade80" font-family="sans-serif" font-size="9" text-anchor="middle">État &amp; logging global</text>
+
+                <!-- Flèches vers bus -->
+                <line x1="95"  y1="152" x2="200" y2="210" stroke="#64748b" stroke-width="1.5" marker-end="url(#v-arr)"/>
+                <line x1="310" y1="152" x2="310" y2="210" stroke="#64748b" stroke-width="1.5" marker-end="url(#v-arr)"/>
+                <line x1="525" y1="152" x2="420" y2="210" stroke="#64748b" stroke-width="1.5" marker-end="url(#v-arr)"/>
+
+                <!-- ══ COUCHE 3 : Simulation Bus ══ -->
+                <rect x="60" y="210" width="500" height="52" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+                <text x="310" y="232" fill="#e0f2fe" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Simulation Bus</text>
+                <text x="310" y="250" fill="#38bdf8" font-family="sans-serif" font-size="10" text-anchor="middle">Bus de simulation centralisé — point de passage unique de toutes les données</text>
+
+                <!-- Flèches bidirectionnelles vers composants -->
+                <line x1="130" y1="262" x2="100" y2="330" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#v-arr)"/>
+                <line x1="100" y1="330" x2="130" y2="262" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#v-arr)"/>
+
+                <line x1="220" y1="262" x2="210" y2="330" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#v-arr)"/>
+                <line x1="210" y1="330" x2="220" y2="262" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#v-arr)"/>
+
+                <line x1="310" y1="262" x2="310" y2="330" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#v-arr)"/>
+                <line x1="310" y1="330" x2="310" y2="262" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#v-arr)"/>
+
+                <line x1="400" y1="262" x2="410" y2="330" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#v-arr)"/>
+                <line x1="410" y1="330" x2="400" y2="262" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#v-arr)"/>
+
+                <line x1="490" y1="262" x2="510" y2="330" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#v-arr)"/>
+                <line x1="510" y1="330" x2="490" y2="262" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#v-arr)"/>
+
+                <!-- ══ COUCHE 4 : Composants ══ -->
+                <text x="310" y="322" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle" font-style="italic">Composants connectés (UUT, modèles, outils)</text>
+
+                <!-- Supplier Component / UUT -->
+                <rect x="20" y="330" width="140" height="52" rx="7" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+                <text x="90" y="351" fill="#bfdbfe" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Supplier Component</text>
+                <text x="90" y="365" fill="#93c5fd" font-family="sans-serif" font-size="9" text-anchor="middle">UUT / BM</text>
+                <text x="90" y="376" fill="#64748b" font-family="sans-serif" font-size="8" text-anchor="middle">(équipement sous test)</text>
+
+                <!-- Airframer Component -->
+                <rect x="175" y="330" width="130" height="52" rx="7" fill="#14532d" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="240" y="351" fill="#bbf7d0" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Airframer</text>
+                <text x="240" y="365" fill="#86efac" font-family="sans-serif" font-size="9" text-anchor="middle">Component</text>
+                <text x="240" y="376" fill="#64748b" font-family="sans-serif" font-size="8" text-anchor="middle">(modèle avionneur)</text>
+
+                <!-- Supplier Component 2 -->
+                <rect x="320" y="330" width="130" height="52" rx="7" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+                <text x="385" y="351" fill="#bfdbfe" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Supplier</text>
+                <text x="385" y="365" fill="#93c5fd" font-family="sans-serif" font-size="9" text-anchor="middle">Component</text>
+                <text x="385" y="376" fill="#64748b" font-family="sans-serif" font-size="8" text-anchor="middle">(sous-traitant)</text>
+
+                <!-- Pollution Controller -->
+                <rect x="465" y="330" width="135" height="52" rx="7" fill="#450a0a" stroke="#f87171" stroke-width="1.5"/>
+                <text x="532" y="351" fill="#fecaca" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Pollution</text>
+                <text x="532" y="365" fill="#f87171" font-family="sans-serif" font-size="9" text-anchor="middle">Controller</text>
+                <text x="532" y="376" fill="#64748b" font-family="sans-serif" font-size="8" text-anchor="middle">(perturbations bus)</text>
+
+                <!-- Flèches vers protocole VISTAS -->
+                <line x1="90"  y1="382" x2="180" y2="438" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#v-arr)"/>
+                <line x1="240" y1="382" x2="260" y2="438" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#v-arr)"/>
+                <line x1="385" y1="382" x2="360" y2="438" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#v-arr)"/>
+                <line x1="532" y1="382" x2="440" y2="438" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#v-arr)"/>
+
+                <!-- ══ COUCHE 5 : Protocole VISTAS ══ -->
+                <text x="310" y="430" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle" font-style="italic">Protocole VISTAS</text>
+                <rect x="60" y="438" width="500" height="44" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-width="2"/>
+                <text x="310" y="456" fill="#ede9fe" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">VISTAS Protocol</text>
+                <text x="310" y="471" fill="#a78bfa" font-family="sans-serif" font-size="10" text-anchor="middle">Virtual Avionics Bus over Ethernet</text>
+
+                <!-- Flèches vers services bas -->
+                <line x1="180" y1="482" x2="130" y2="530" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#v-arr)"/>
+                <line x1="310" y1="482" x2="310" y2="530" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#v-arr)"/>
+                <line x1="440" y1="482" x2="490" y2="530" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#v-arr)"/>
+
+                <!-- ══ COUCHE 6 : Services bas niveau ══ -->
+                <!-- Bus Observer -->
+                <rect x="30" y="530" width="185" height="44" rx="7" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
+                <text x="122" y="549" fill="#e0e7ff" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Bus Observer</text>
+                <text x="122" y="564" fill="#a5b4fc" font-family="sans-serif" font-size="9" text-anchor="middle">Capture &amp; analyse du trafic</text>
+                <!-- Virtual Avionics Bus -->
+                <rect x="230" y="530" width="160" height="44" rx="7" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
+                <text x="310" y="549" fill="#e0e7ff" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Virtual Av. Bus</text>
+                <text x="310" y="564" fill="#a5b4fc" font-family="sans-serif" font-size="9" text-anchor="middle">ARINC 429/664 simulé</text>
+                <!-- Virtual Warning -->
+                <rect x="405" y="530" width="185" height="44" rx="7" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
+                <text x="497" y="549" fill="#e0e7ff" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Virtual Warning</text>
+                <text x="497" y="564" fill="#a5b4fc" font-family="sans-serif" font-size="9" text-anchor="middle">Alarmes &amp; alertes simulées</text>
+
+                <!-- Bande Ethernet physique -->
+                <rect x="60" y="592" width="500" height="24" rx="6" fill="#334155" stroke="#475569" stroke-width="1"/>
+                <text x="310" y="609" fill="#94a3b8" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Réseau Ethernet physique (support de transport)</text>
+            </svg>
+        </div>
+
+        <p>L'architecture VISTAS illustre concrètement les deux principes du §1 : un <strong>contrôleur de temps externe</strong> (Simulation Monitor) et des <strong>services transverses centralisés</strong> (Failures Controller, Power Supply, Bus Observer). Elle repose sur une topologie <strong>data-centrique</strong> — tous les composants communiquent via le Simulation Bus, jamais directement entre eux.</p>
+
+        <h3>5. HLA — High Level Architecture (IEEE 1516)</h3>
+        <p>Le <strong>HLA</strong> est la norme de référence pour la simulation distribuée, initialement développée par le DoD américain, standardisée par l'IEEE (1516) et adoptée par l'OTAN. Il définit une architecture logicielle et un ensemble de règles (les <em>HLA Rules</em>) que doivent respecter tous les participants.</p>
+
+        <h4>Concepts fondamentaux</h4>
+        <ul>
+            <li><strong>Fédération :</strong> ensemble cohérent de fédérés qui collaborent pour réaliser une simulation globale. Une fédération représente un scénario de simulation complet (ex. : simulation d'un vol d'essai).</li>
+            <li><strong>Fédéré :</strong> composant individuel de la fédération — un simulateur, un modèle, un système HIL, un logger, ou un visualisateur. Chaque fédéré est autonome et possède son propre état interne.</li>
+            <li><strong>RTI (Run-Time Infrastructure) :</strong> middleware central qui gère toutes les communications entre fédérés. Il est à HLA ce qu'un bus de données est à une architecture embarquée — un canal de communication commun avec des services normalisés.</li>
+            <li><strong>FOM (Federation Object Model) :</strong> contrat de données de la fédération. Il définit quels objets (attributs) et quelles interactions (paramètres) sont partagés entre fédérés. Tous les fédérés doivent s'y conformer.</li>
+            <li><strong>SOM (Simulation Object Model) :</strong> déclaration de ce qu'un fédéré individuel publie et souscrit. Le SOM d'un fédéré est un sous-ensemble du FOM.</li>
+        </ul>
+
+        <h4>Services RTI</h4>
+        <p>La RTI fournit six familles de services normalisés :</p>
+        <ul>
+            <li><strong>Federation Management :</strong> création/destruction de la fédération, enregistrement des fédérés.</li>
+            <li><strong>Declaration Management :</strong> déclaration de ce que chaque fédéré publie et souscrit (publish/subscribe).</li>
+            <li><strong>Object Management :</strong> création d'instances d'objets, mise à jour et réception d'attributs.</li>
+            <li><strong>Ownership Management :</strong> transfert de la propriété d'un attribut d'un fédéré à un autre.</li>
+            <li><strong>Time Management :</strong> synchronisation du temps logique entre fédérés (LBTS, lookahead — cf. ci-dessous).</li>
+            <li><strong>Data Distribution Management :</strong> filtrage des données par régions pour réduire la bande passante.</li>
+        </ul>
+
+        <h4>Gestion du temps en HLA</h4>
+        <p>La synchronisation temporelle est le problème le plus délicat de la simulation distribuée. Chaque fédéré avance son propre temps logique ; la RTI garantit la causalité globale via deux mécanismes :</p>
+        <ul>
+            <li><strong>LBTS (Lower Bound on Time Stamp) :</strong> valeur minimale garantie du prochain timestamp que la RTI pourra délivrer à un fédéré. Un fédéré ne peut avancer son temps que jusqu'au LBTS.</li>
+            <li><strong>Lookahead :</strong> délai minimal que s'engage à respecter un fédéré entre l'heure courante et l'heure des messages qu'il émet. Un lookahead faible améliore la fidélité mais dégrade les performances (synchronisations plus fréquentes).</li>
+        </ul>
+        <div class="instruction">
+            <strong>Règle de causalité HLA :</strong> un fédéré ne peut recevoir un message estampillé à t=T que si son temps logique est inférieur à T. La RTI retient les messages jusqu'à ce que cette condition soit assurée pour tous les fédérés concernés.
+        </div>
+
+        <h3>6. DIS — Distributed Interactive Simulation (IEEE 1278)</h3>
+        <p>Le <strong>DIS</strong> est un protocole plus ancien et plus simple que HLA, conçu pour la simulation interactive en temps réel — notamment la simulation militaire et les entraînements tactiques. Son principe repose sur la diffusion de <strong>PDUs (Protocol Data Units)</strong> sur un réseau IP (UDP broadcast ou multicast).</p>
+
+        <h4>Caractéristiques principales</h4>
+        <ul>
+            <li><strong>Sans infrastructure centrale :</strong> contrairement à HLA, DIS ne requiert pas de RTI. Les simulateurs diffusent leurs PDUs directement sur le réseau ; tout participant qui écoute peut les recevoir.</li>
+            <li><strong>Modèle d'entité :</strong> chaque participant publie l'état de ses entités (position, vitesse, orientation, état d'armement) via des <em>Entity State PDU</em> envoyées périodiquement (dead reckoning).</li>
+            <li><strong>Dead Reckoning :</strong> pour limiter la bande passante, chaque participant prédit la position des entités distantes entre deux PDUs reçus, en extrapolant selon la vitesse et l'accélération déclarées.</li>
+            <li><strong>Types de PDUs :</strong> Entity State, Fire, Detonation, Collision, Signal (radio), Transmitter, Receiver — couvrant les interactions typiques d'une simulation de combat.</li>
+        </ul>
+
+        <h4>HLA vs DIS — quand choisir ?</h4>
+        <ul>
+            <li><strong>DIS :</strong> simulation temps-réel dur, grand nombre de participants, réseau peu fiable, interopérabilité immédiate sans configuration. Limites : pas de gestion du temps avancée, pas de publish/subscribe, scalabilité réduite (flood réseau).</li>
+            <li><strong>HLA :</strong> simulations complexes avec gestion du temps logique, réutilisabilité des composants, fédérations hétérogènes avec des outils différents. Plus lourd à configurer (FOM, RTI) mais beaucoup plus puissant.</li>
+        </ul>
+        <p>Les deux normes sont complémentaires ; il existe des passerelles HLA↔DIS permettant d'intégrer des simulateurs DIS existants dans une fédération HLA.</p>
+
+        <h3>7. Protocoles réseau pour la simulation distribuée</h3>
+        <p>Le choix du protocole de transport conditionne directement les performances, la fiabilité et la scalabilité d'une simulation distribuée. Chaque protocole présente des compromis différents entre latence, débit, fiabilité et surcoût.</p>
+
+        <table class="proto-table">
+            <thead>
+                <tr>
+                    <th>Protocole</th>
+                    <th>Type</th>
+                    <th>Fiabilité / Ordre</th>
+                    <th>Usage en simulation</th>
+                    <th>Latence</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong style="color:#60a5fa;">TCP</strong><br><span class="proto-sub">Unicast</span></td>
+                    <td>Connexion orientée, flots continus</td>
+                    <td><span class="tag-ok">Fiable · Ordonné</span><br><span class="proto-sub">ACK + retransmission</span></td>
+                    <td>Plan de contrôle (join, config FOM), commandes opérateur</td>
+                    <td><span class="tag-warn">Élevée</span></td>
+                </tr>
+                <tr>
+                    <td><strong style="color:#4ade80;">UDP</strong><br><span class="proto-sub">Unicast / Multicast</span></td>
+                    <td>Sans connexion, datagrammes</td>
+                    <td><span class="tag-ko">Non fiable · Non ordonné</span><br><span class="proto-sub">Pas de retransmission</span></td>
+                    <td>État des entités temps-réel (DIS PDUs), télémétrie, dead reckoning</td>
+                    <td><span class="tag-ok">Faible</span></td>
+                </tr>
+                <tr>
+                    <td><strong style="color:#a78bfa;">PGM</strong><br><span class="proto-sub">Multicast fiable · RFC 3208</span></td>
+                    <td>Multicast orienté source (arbre)</td>
+                    <td><span class="tag-ok">Fiable · Ordonné</span><br><span class="proto-sub">via NACK, 1 source → N récepteurs</span></td>
+                    <td>RTI HLA — diffusion d'attributs à N fédérés sans flood d'ACKs</td>
+                    <td><span class="tag-mid">Moyenne</span></td>
+                </tr>
+                <tr>
+                    <td><strong style="color:#f87171;">NACK</strong><br><span class="proto-sub">Mécanisme</span></td>
+                    <td>ACK négatif — signalement de perte à la demande</td>
+                    <td><span class="tag-ok">Fiabilité conditionnelle</span><br><span class="proto-sub">Retransmission uniquement si perte</span></td>
+                    <td>Utilisé par PGM et certaines RTI ; zéro surcoût en cas nominal</td>
+                    <td><span class="tag-ok">Faible (nominal)</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>TCP — Transmission Control Protocol</h4>
+        <p>TCP offre une livraison <strong>garantie et ordonnée</strong> via un mécanisme d'acquittement (ACK) et de retransmission en cas de perte. Ces garanties ont un coût : chaque perte déclenche une retransmission qui peut introduire un délai de plusieurs dizaines de millisecondes — rédhibitoire pour la simulation temps-réel.</p>
+        <ul>
+            <li><strong>Usage en simulation :</strong> plan de contrôle (connexion à la RTI, négociation FOM, commandes opérateur), échange de fichiers de configuration, logging non temps-réel.</li>
+            <li><strong>Éviter pour :</strong> les données de simulation à cadence élevée (attributs d'état, position, vitesse) — la latence variable de TCP perturbe la synchronisation.</li>
+        </ul>
+
+        <h4>UDP — User Datagram Protocol</h4>
+        <p>UDP est sans connexion et <strong>sans garantie de livraison</strong>. Les datagrammes peuvent être perdus, dupliqués ou arriver dans le désordre. En contrepartie, la latence est minimale et prévisible — aucune retransmission n'alourdit le flux.</p>
+        <ul>
+            <li><strong>Multicast UDP :</strong> un émetteur peut atteindre N récepteurs avec un seul paquet réseau. C'est la base de DIS (broadcast/multicast sur le LAN).</li>
+            <li><strong>Usage en simulation :</strong> état des entités (position, vitesse, orientation) où une trame perdue est immédiatement remplacée par la suivante. La perte occasionnelle est acceptable car le dead reckoning compense.</li>
+            <li><strong>Limite :</strong> sans mécanisme de fiabilité, des pertes répétées sur des données critiques (événements discrets, commandes) peuvent corrompre l'état global.</li>
+        </ul>
+
+        <h4>PGM — Pragmatic General Multicast (RFC 3208)</h4>
+        <p>PGM est un protocole multicast <strong>fiable</strong> : il combine l'efficacité du multicast UDP (1 émetteur → N récepteurs) avec un mécanisme de récupération des pertes, sans les inconvénients du multicast fiable naïf (flood d'ACKs vers la source).</p>
+        <ul>
+            <li><strong>Principe :</strong> la source numérote ses paquets. Les récepteurs détectent les pertes par discontinuité de numéros et émettent un <strong>NACK</strong> (cf. ci-dessous). La source retransmet uniquement les paquets perdus.</li>
+            <li><strong>Scalabilité :</strong> contrairement à TCP, le nombre de messages de contrôle ne croît pas linéairement avec le nombre de récepteurs — seuls les récepteurs ayant perdu un paquet envoient un NACK.</li>
+            <li><strong>Usage en simulation :</strong> plusieurs implémentations de RTI HLA (Pitch, VT MÄK) utilisent PGM pour diffuser les mises à jour d'attributs à l'ensemble des fédérés abonnés.</li>
+        </ul>
+
+        <h4>NACK — Negative ACKnowledgement</h4>
+        <p>Le NACK est un <strong>mécanisme de signalement de perte</strong>, non un protocole à part entière. Plutôt qu'acquitter chaque paquet reçu (comme TCP avec ses ACKs positifs), le récepteur ne réagit qu'en cas de perte détectée, en envoyant un NACK pour demander la retransmission du paquet manquant.</p>
+        <ul>
+            <li><strong>Avantage :</strong> en l'absence de perte (cas nominal sur un LAN fiable), <em>aucun message de contrôle</em> n'est émis. Le surcoût réseau est nul.</li>
+            <li><strong>Inconvénient :</strong> en cas de pertes massives (réseau surchargé), une avalanche de NACKs peut elle-même congestionner le réseau — phénomène de <em>NACK implosion</em>, atténué en PGM par un mécanisme de suppression des NACKs dupliqués.</li>
+        </ul>
+        <div class="instruction">
+            <strong>Règle de choix :</strong> TCP pour le contrôle et la configuration ; UDP multicast pour les données temps-réel tolérantes aux pertes (DIS, état des entités) ; PGM/NACK pour les données temps-réel qui doivent être reçues par tous les participants sans flood d'ACKs (RTI HLA, bus de simulation distribuée).
+        </div>
+
+        <h4>DMA et RDMA</h4>
+        <p>Dans les environnements de simulation temps-réel haute performance, le transfert de données entre composants (CPU, GPU, NIC) est un goulot d'étranglement. Le <strong>DMA</strong> (Direct Memory Access) et le <strong>RDMA</strong> (Remote DMA) permettent de contourner le CPU pour les transferts de données.</p>
+        <ul>
+            <li><strong>DMA :</strong> un contrôleur dédié transfère les données entre un périphérique (GPU, NIC) et la RAM sans mobiliser le CPU. Le CPU initie le transfert puis reprend son exécution ; il est notifié par interruption à la fin.</li>
+            <li><strong>RDMA :</strong> extension réseau du DMA — la NIC lit ou écrit directement dans la RAM d'une machine distante, sans que le CPU ni l'OS distant soient impliqués dans le transfert. Latence sub-microseconde, débit maximal.</li>
+            <li><strong>Usage en simulation distribuée :</strong> RDMA (via InfiniBand ou RoCE) est utilisé dans les RTIs HLA haute performance pour le transfert d'état entre nœuds de simulation sans surcharge CPU.</li>
+        </ul>
+        <div class="timeline-diagram-container" style="margin:1.2rem 0;">
+            <svg viewBox="0 0 620 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:620px;display:block;margin:auto;font-family:sans-serif;font-size:13px;">
+                <!-- CPU -->
+                <rect x="10" y="80" width="100" height="60" rx="6" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
+                <text x="60" y="106" text-anchor="middle" fill="#60a5fa" font-weight="bold">CPU</text>
+                <text x="60" y="123" text-anchor="middle" fill="#94a3b8" font-size="11">+ CRAM</text>
+                <!-- RAM -->
+                <rect x="250" y="80" width="100" height="60" rx="6" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5"/>
+                <text x="300" y="115" text-anchor="middle" fill="#a78bfa" font-weight="bold">RAM</text>
+                <!-- GPU -->
+                <rect x="490" y="30" width="100" height="55" rx="6" fill="#1e293b" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="540" y="63" text-anchor="middle" fill="#4ade80" font-weight="bold">GPU</text>
+                <!-- VRAM -->
+                <rect x="490" y="135" width="100" height="55" rx="6" fill="#1e293b" stroke="#fb923c" stroke-width="1.5"/>
+                <text x="540" y="168" text-anchor="middle" fill="#fb923c" font-weight="bold">VRAM</text>
+                <!-- NIC -->
+                <rect x="250" y="175" width="100" height="40" rx="6" fill="#1e293b" stroke="#f87171" stroke-width="1.5"/>
+                <text x="300" y="200" text-anchor="middle" fill="#f87171" font-weight="bold">NIC</text>
+
+                <!-- CPU <-> RAM (DMA) -->
+                <line x1="110" y1="110" x2="250" y2="110" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="5,3"/>
+                <text x="180" y="104" text-anchor="middle" fill="#a78bfa" font-size="11">DMA</text>
+
+                <!-- RAM <-> GPU (DMA) -->
+                <line x1="350" y1="95" x2="490" y2="57" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="5,3"/>
+                <text x="430" y="68" text-anchor="middle" fill="#4ade80" font-size="11">DMA</text>
+
+                <!-- GPU <-> VRAM -->
+                <line x1="540" y1="85" x2="540" y2="135" stroke="#e2e8f0" stroke-width="1.5"/>
+                <text x="556" y="115" fill="#94a3b8" font-size="10">local</text>
+
+                <!-- NIC <-> RAM (RDMA local) -->
+                <line x1="300" y1="175" x2="300" y2="140" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <text x="316" y="162" fill="#f87171" font-size="10">RDMA</text>
+
+                <!-- NIC -> réseau -->
+                <line x1="250" y1="195" x2="130" y2="195" stroke="#f87171" stroke-width="1.5" marker-end="url(#arr)"/>
+                <text x="190" y="210" text-anchor="middle" fill="#f87171" font-size="11">réseau →</text>
+
+                <defs>
+                    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L8,3 z" fill="#f87171"/>
+                    </marker>
+                </defs>
+            </svg>
+        </div>
+
+        <h4>Prédictibilité réseau — PRP et AFDX</h4>
+        <p>Dans les systèmes embarqués critiques (avionique, ferroviaire), Ethernet standard est non déterministe : les collisions, retransmissions et variations de latence le rendent impropre à un usage temps-réel strict. Deux approches adressent ce problème : la <strong>redondance parallèle (PRP)</strong> et le <strong>réseau commuté déterministe (AFDX)</strong>.</p>
+
+        <h5 style="color:#94a3b8;margin:1rem 0 0.4rem;">PRP — Parallel Redundancy Protocol (IEC 62439-3)</h5>
+        <p>PRP envoie chaque trame simultanément sur deux réseaux Ethernet indépendants (LAN A et LAN B). Le récepteur accepte la première trame arrivée et élimine le doublon.</p>
+        <ul>
+            <li><strong>Tolérance aux pannes à zéro-temps de recouvrement :</strong> si LAN A tombe, LAN B assure la continuité sans interruption ni retransmission — aucune reconfiguration n'est nécessaire.</li>
+            <li><strong>RedBox :</strong> boîtier d'adaptation permettant de connecter un équipement non-PRP (héritage) au réseau PRP, en dupliquant/éliminant les trames en son nom.</li>
+            <li><strong>Usage :</strong> sous-stations électriques (IEC 61850), SCADA industriel, réseaux avioniques redondants.</li>
+        </ul>
+        <div class="timeline-diagram-container" style="margin:1rem 0;">
+            <svg viewBox="0 0 580 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:580px;display:block;margin:auto;font-family:sans-serif;font-size:12px;">
+                <!-- Talker -->
+                <rect x="10" y="45" width="100" height="50" rx="6" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
+                <text x="60" y="66" text-anchor="middle" fill="#60a5fa" font-weight="bold">Talker</text>
+                <text x="60" y="82" text-anchor="middle" fill="#94a3b8" font-size="10">DANP</text>
+                <!-- LAN A -->
+                <rect x="200" y="15" width="160" height="36" rx="5" fill="#14532d" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="280" y="38" text-anchor="middle" fill="#4ade80" font-weight="bold">LAN A</text>
+                <!-- LAN B -->
+                <rect x="200" y="89" width="160" height="36" rx="5" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
+                <text x="280" y="112" text-anchor="middle" fill="#a5b4fc" font-weight="bold">LAN B</text>
+                <!-- Listener -->
+                <rect x="460" y="45" width="110" height="50" rx="6" fill="#1e293b" stroke="#f87171" stroke-width="1.5"/>
+                <text x="515" y="65" text-anchor="middle" fill="#f87171" font-weight="bold">Listener</text>
+                <text x="515" y="81" text-anchor="middle" fill="#94a3b8" font-size="10">élimine doublon</text>
+                <!-- Liens -->
+                <line x1="110" y1="60" x2="200" y2="33" stroke="#4ade80" stroke-width="1.5"/>
+                <line x1="110" y1="80" x2="200" y2="107" stroke="#818cf8" stroke-width="1.5"/>
+                <line x1="360" y1="33" x2="460" y2="60" stroke="#4ade80" stroke-width="1.5"/>
+                <line x1="360" y1="107" x2="460" y2="80" stroke="#818cf8" stroke-width="1.5"/>
+                <text x="280" y="75" text-anchor="middle" fill="#64748b" font-size="10">trames dupliquées</text>
+            </svg>
+        </div>
+
+        <h5 style="color:#94a3b8;margin:1rem 0 0.4rem;">AFDX — Avionics Full-Duplex Switched Ethernet (ARINC 664 Part 7)</h5>
+        <p>AFDX est un profil d'Ethernet commuté conçu pour l'avionique, imposant un déterminisme temporel strict via le concept de <strong>Virtual Link (VL)</strong>.</p>
+        <ul>
+            <li><strong>Virtual Link :</strong> canal logique unidirectionnel d'un émetteur vers un ou plusieurs récepteurs, configuré statiquement dans les commutateurs. Chaque VL a une bande passante garantie et bornée.</li>
+            <li><strong>BAG (Bandwidth Allocation Gap) :</strong> intervalle minimal entre deux trames d'un même VL (valeur entre 1 et 128 ms, puissance de 2). Garantit qu'aucun VL ne monopolise le réseau.</li>
+            <li><strong>Lmax :</strong> taille maximale d'une trame sur un VL. Combiné au BAG, il borne la latence maximale de bout en bout, permettant une analyse de pire cas (WCRT).</li>
+            <li><strong>Redondance intégrée :</strong> chaque trame AFDX est envoyée sur deux réseaux redondants (Network A / B), comme PRP — le récepteur choisit la première trame valide.</li>
+            <li><strong>Usage :</strong> A380, A400M, A350 — cœur du réseau avionique IMA (Integrated Modular Avionics).</li>
+        </ul>
+        <div class="instruction">
+            <strong>Différence clé PRP / AFDX :</strong> PRP garantit la <em>disponibilité</em> (zéro temps de recouvrement) mais pas le déterminisme temporel. AFDX garantit à la fois la <em>disponibilité</em> (réseau dual) et le <em>déterminisme</em> (BAG + Lmax → latence bornée). AFDX est donc plus adapté aux données temps-réel critiques (commandes de vol), PRP aux données critiques en disponibilité mais moins contraintes temporellement (monitoring, SCADA).
+        </div>
+
+        <h3>8. Injection de fautes et d'erreurs — niveau protocolaire</h3>
+        <p>L'injection de fautes (<em>fault injection</em>) consiste à introduire volontairement des défauts dans un système en fonctionnement afin de vérifier sa robustesse et la conformité de ses mécanismes de détection/recouvrement. Au niveau protocolaire, l'injection cible les échanges réseau ou bus entre composants.</p>
+
+        <h4>Taxonomie des fautes injectables</h4>
+        <p>Les fautes protocolaires se classent selon quatre axes :</p>
+        <ul>
+            <li><strong>Corruption de données :</strong> bit flip dans le payload ou le header, erreur CRC/FCS, troncature de trame. Teste la détection d'intégrité côté récepteur.</li>
+            <li><strong>Perturbation temporelle :</strong> délai artificiel (latency injection), variation de délai (jitter), retard périodique ou aléatoire. Teste la robustesse aux violations de timing.</li>
+            <li><strong>Perturbation de flux :</strong> perte de trame (drop), duplication, réordonnancement. Teste les mécanismes de séquencement et de retransmission.</li>
+            <li><strong>Saturation de bande passante :</strong> injection de trafic parasite (flooding), réduction artificielle du débit. Teste le comportement sous charge et la priorisation des flux.</li>
+        </ul>
+
+        <!-- Diagramme : point d'injection dans un chemin de communication -->
+        <div class="timeline-diagram-container" style="margin:1rem 0;">
+            <svg viewBox="0 0 620 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:620px;display:block;margin:auto;font-family:sans-serif;font-size:12px;">
+                <defs>
+                    <marker id="fi-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+                    </marker>
+                    <marker id="fi-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#f87171"/>
+                    </marker>
+                </defs>
+                <!-- Émetteur -->
+                <rect x="10" y="50" width="110" height="40" rx="6" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
+                <text x="65" y="75" text-anchor="middle" fill="#60a5fa" font-weight="bold">Émetteur</text>
+                <!-- Flèche normale -->
+                <line x1="120" y1="70" x2="240" y2="70" stroke="#64748b" stroke-width="1.5" marker-end="url(#fi-arr)"/>
+                <!-- Fault Injector -->
+                <rect x="240" y="40" width="140" height="60" rx="6" fill="#450a0a" stroke="#f87171" stroke-width="2"/>
+                <text x="310" y="65" text-anchor="middle" fill="#fecaca" font-weight="bold">Fault Injector</text>
+                <text x="310" y="82" text-anchor="middle" fill="#f87171" font-size="10">drop · delay · corrupt · dup</text>
+                <!-- Flèche perturbée -->
+                <line x1="380" y1="70" x2="500" y2="70" stroke="#f87171" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#fi-red)"/>
+                <!-- Récepteur -->
+                <rect x="500" y="50" width="110" height="40" rx="6" fill="#1e293b" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="555" y="75" text-anchor="middle" fill="#4ade80" font-weight="bold">Récepteur</text>
+                <!-- Injection verticale -->
+                <line x1="310" y1="20" x2="310" y2="40" stroke="#f87171" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#fi-red)"/>
+                <text x="310" y="15" text-anchor="middle" fill="#f87171" font-size="10">scénario de test</text>
+            </svg>
+        </div>
+
+        <h4>Mécanismes et outils</h4>
+        <ul>
+            <li><strong>Linux netem (Network Emulator) :</strong> module du noyau Linux contrôlable via <code>tc qdisc</code>. Permet d'injecter délai, gigue, perte, corruption, duplication et réordonnancement sur une interface réseau. Standard de fait pour les bancs de test logiciels.</li>
+            <li><strong>Pollution Controller (VISTAS §4) :</strong> composant dédié du bus de simulation VISTAS qui injecte du trafic parasite sur le Virtual Avionics Bus pour tester la robustesse des composants face à la congestion.</li>
+            <li><strong>Failures Controller (VISTAS §4) :</strong> simule des défaillances d'équipements (absence de trame, données incohérentes, équipement muet) afin de valider les mécanismes de surveillance et de bascule.</li>
+            <li><strong>TTCN-3 (Testing and Test Control Notation, ETSI ES 201 873) :</strong> langage de test normalisé pour la conformité des protocoles de communication. Permet de définir des séquences de messages valides et invalides, des timers et des verdicts de test. Utilisé pour la certification de protocoles embarqués (LTE, IMS, AFDX).</li>
+            <li><strong>Fuzzing protocolaire :</strong> génération automatique de trames malformées ou aléatoires. Complémentaire à TTCN-3 pour la découverte de comportements non spécifiés.</li>
+        </ul>
+
+        <h4>Niveaux d'injection selon la couche OSI</h4>
+        <table class="proto-table">
+            <thead>
+                <tr><th>Couche</th><th>Type de faute</th><th>Exemple</th><th>Outil typique</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong style="color:#60a5fa;">Physique (L1)</strong></td>
+                    <td>Atténuation, bruit électrique</td>
+                    <td>Signal CAN perturbé, câble dégradé</td>
+                    <td>Générateur de signal, résistance variable</td>
+                </tr>
+                <tr>
+                    <td><strong style="color:#4ade80;">Liaison (L2)</strong></td>
+                    <td>Corruption CRC, trame tronquée</td>
+                    <td>FCS invalide, erreur bit AFDX</td>
+                    <td>Scapy, FPGA injecteur</td>
+                </tr>
+                <tr>
+                    <td><strong style="color:#a78bfa;">Réseau/Transport (L3-L4)</strong></td>
+                    <td>Drop, délai, duplication</td>
+                    <td>Perte paquet UDP, retard TCP</td>
+                    <td>netem, iptables, Wireshark+Lua</td>
+                </tr>
+                <tr>
+                    <td><strong style="color:#fb923c;">Application (L7)</strong></td>
+                    <td>Données hors gabarit, valeurs aberrantes</td>
+                    <td>PDU DIS incohérente, attribut HLA hors plage</td>
+                    <td>TTCN-3, fuzzer applicatif</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="instruction">
+            <strong>Lien avec VISTAS :</strong> le Failures Controller et le Pollution Controller du §4 sont les équivalents applicatifs de netem pour un banc de test avionique — ils injectent respectivement des défaillances logiques et des perturbations de bus au niveau du Simulation Bus, sans toucher à l'infrastructure réseau physique.
+        </div>
+
+        <h3>9. FMI / FMU — Functional Mock-up Interface</h3>
+        <p>Le <strong>FMI</strong> (initialement développé par Modelica Association, Dassault Systèmes, etc.) est un standard d'échange de modèles entre outils de simulation hétérogènes. L'objectif est de permettre l'export d'un modèle depuis un outil (ex. MATLAB/Simulink) et son import dans un autre (ex. OpenModelica, SCADE) sans exposer le code source.</p>
+
+        <h4>Le FMU (Functional Mock-up Unit)</h4>
+        <p>Un <strong>FMU</strong> est une archive (.fmu, format ZIP) contenant :</p>
+        <ul>
+            <li><strong>modelDescription.xml :</strong> déclaration de toutes les variables (entrées, sorties, paramètres, états internes), leur typage, leurs unités, et les métadonnées du modèle.</li>
+            <li><strong>Bibliothèque compilée (.so / .dll) :</strong> le modèle compilé, exposant une interface C normalisée (<code>fmi2SetReal</code>, <code>fmi2GetReal</code>, <code>fmi2DoStep</code>…).</li>
+            <li><strong>Ressources optionnelles :</strong> tables de données, documentation, code source (si le fournisseur accepte de le partager).</li>
+        </ul>
+
+        <h4>Deux modes de co-simulation</h4>
+        <ul>
+            <li><strong>FMI for Model Exchange :</strong> le FMU expose ses équations différentielles ; l'outil hôte est responsable de l'intégration numérique. Adapté quand l'outil hôte dispose d'un solveur performant.</li>
+            <li><strong>FMI for Co-Simulation :</strong> le FMU intègre son propre solveur ; l'outil hôte n'échange que les entrées/sorties à des instants de communication discrets. Plus simple à intégrer, mais le couplage est moins fin.</li>
+        </ul>
+
+        <!-- Diagramme : co-simulation FMI -->
+        <div class="timeline-diagram-container">
+            <h4 style="text-align:center; margin-top:0; margin-bottom:1.2rem; color:#0f172a; font-size:1.05rem;">Co-simulation FMI — échange aux points de communication</h4>
+            <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" style="min-width:560px;max-width:100%;height:auto;">
+                <defs>
+                    <marker id="fmi-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#a855f7"/>
+                    </marker>
+                    <marker id="fmi-arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316"/>
+                    </marker>
+                </defs>
+
+                <!-- Master (outil hôte) -->
+                <rect x="20" y="30" width="180" height="160" rx="10" fill="#1e1b4b" stroke="#a855f7" stroke-width="2"/>
+                <text x="110" y="58" fill="#e9d5ff" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Master</text>
+                <text x="110" y="76" fill="#c4b5fd" font-family="sans-serif" font-size="10" text-anchor="middle">(outil hôte)</text>
+                <rect x="40" y="88" width="140" height="30" rx="5" fill="#312e81" stroke="#818cf8" stroke-width="1"/>
+                <text x="110" y="108" fill="#a5b4fc" font-family="sans-serif" font-size="10" text-anchor="middle">Ordonnancement</text>
+                <rect x="40" y="128" width="140" height="30" rx="5" fill="#312e81" stroke="#818cf8" stroke-width="1"/>
+                <text x="110" y="148" fill="#a5b4fc" font-family="sans-serif" font-size="10" text-anchor="middle">Gestion du temps</text>
+
+                <!-- FMU 1 -->
+                <rect x="290" y="20" width="160" height="80" rx="8" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+                <text x="370" y="50" fill="#bfdbfe" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">FMU 1</text>
+                <text x="370" y="68" fill="#93c5fd" font-family="sans-serif" font-size="10" text-anchor="middle">Modèle mécanique</text>
+                <text x="370" y="84" fill="#64748b" font-family="sans-serif" font-size="9" text-anchor="middle">+ solveur interne</text>
+
+                <!-- FMU 2 -->
+                <rect x="290" y="120" width="160" height="80" rx="8" fill="#14532d" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="370" y="150" fill="#bbf7d0" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">FMU 2</text>
+                <text x="370" y="168" fill="#86efac" font-family="sans-serif" font-size="10" text-anchor="middle">Modèle thermique</text>
+                <text x="370" y="184" fill="#64748b" font-family="sans-serif" font-size="9" text-anchor="middle">+ solveur interne</text>
+
+                <!-- FMU 3 -->
+                <rect x="540" y="60" width="190" height="100" rx="8" fill="#4a1942" stroke="#e879f9" stroke-width="1.5"/>
+                <text x="635" y="92" fill="#f5d0fe" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">FMU 3</text>
+                <text x="635" y="110" fill="#e879f9" font-family="sans-serif" font-size="10" text-anchor="middle">Contrôleur embarqué</text>
+                <text x="635" y="126" fill="#64748b" font-family="sans-serif" font-size="9" text-anchor="middle">(depuis Simulink)</text>
+                <text x="635" y="142" fill="#64748b" font-family="sans-serif" font-size="9" text-anchor="middle">+ solveur interne</text>
+
+                <!-- Flèches Master ↔ FMU -->
+                <line x1="200" y1="80" x2="288" y2="60" stroke="#a855f7" stroke-width="1.8" marker-end="url(#fmi-arr)"/>
+                <line x1="200" y1="110" x2="288" y2="155" stroke="#a855f7" stroke-width="1.8" marker-end="url(#fmi-arr)"/>
+                <!-- Flèche FMU1 → FMU3 -->
+                <line x1="450" y1="70" x2="538" y2="100" stroke="#f97316" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#fmi-arr2)"/>
+                <!-- Flèche FMU2 → FMU3 -->
+                <line x1="450" y1="155" x2="538" y2="130" stroke="#f97316" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#fmi-arr2)"/>
+
+                <!-- Labels échanges -->
+                <text x="240" y="62" fill="#a855f7" font-family="sans-serif" font-size="9" text-anchor="middle">setInput</text>
+                <text x="240" y="130" fill="#a855f7" font-family="sans-serif" font-size="9" text-anchor="middle">getOutput</text>
+                <text x="498" y="78" fill="#f97316" font-family="sans-serif" font-size="9" text-anchor="middle">couplage</text>
+
+                <!-- Points de communication sur axe temps -->
+                <line x1="20" y1="210" x2="740" y2="210" stroke="#e2e8f0" stroke-width="1.5"/>
+                <text x="20" y="210" fill="#64748b" font-family="sans-serif" font-size="10">t₀</text>
+                <circle cx="150" cy="210" r="4" fill="#a855f7"/>
+                <text x="145" y="208" fill="#a855f7" font-family="sans-serif" font-size="8">hc</text>
+                <circle cx="300" cy="210" r="4" fill="#a855f7"/>
+                <text x="295" y="208" fill="#a855f7" font-family="sans-serif" font-size="8">hc</text>
+                <circle cx="450" cy="210" r="4" fill="#a855f7"/>
+                <text x="445" y="208" fill="#a855f7" font-family="sans-serif" font-size="8">hc</text>
+                <circle cx="600" cy="210" r="4" fill="#a855f7"/>
+                <text x="595" y="208" fill="#a855f7" font-family="sans-serif" font-size="8">hc</text>
+                <text x="400" y="195" fill="#64748b" font-family="sans-serif" font-size="9" text-anchor="middle">hc = pas de communication (communication step)</text>
+            </svg>
+        </div>
+
+        <h4>Avantages du FMI pour l'architecture modulaire</h4>
+        <ul>
+            <li><strong>Protection de la propriété intellectuelle :</strong> un équipementier livre un FMU compilé sans exposer son code source ou son savoir-faire.</li>
+            <li><strong>Indépendance de l'outil :</strong> le même FMU s'importe dans Simulink, Dymola, Amesim, OpenModelica, SCADE ou tout outil certifié FMI.</li>
+            <li><strong>Versionning et traçabilité :</strong> le modelDescription.xml documente explicitement les interfaces, facilitant la gestion de configuration.</li>
+        </ul>
+
+        <h3>10. Interopérabilité des simulations</h3>
+        <p>L'interopérabilité est la capacité de simulateurs hétérogènes à échanger des données de manière cohérente et à se synchroniser dans le temps. Elle s'articule autour de trois niveaux :</p>
+        <ul>
+            <li><strong>Interopérabilité syntaxique :</strong> les données sont transmises dans un format compris par tous (protocole réseau, encodage, structure du message). HLA/RTI et DIS/PDU garantissent ce niveau.</li>
+            <li><strong>Interopérabilité sémantique :</strong> les données ont la même signification pour tous — même unité (mètres vs pieds), même référentiel (NED vs ECEF), même convention de signe. C'est le rôle du <strong>FOM</strong> en HLA ou du <strong>modelDescription.xml</strong> en FMI.</li>
+            <li><strong>Interopérabilité temporelle :</strong> les fédérés progressent de manière causalement cohérente. Un fédéré ne peut agir sur la base d'un événement futur qu'un autre fédéré n'a pas encore émis. Géré par le Time Management de la RTI en HLA.</li>
+        </ul>
+
+        <h4>Défis récurrents</h4>
+        <ul>
+            <li><strong>Gestion des unités et référentiels :</strong> une erreur de conversion (mètres/pieds, degrés/radians) peut invalider toute la fédération. Le FOM doit être exhaustif.</li>
+            <li><strong>Latence de communication :</strong> chaque échange via RTI ou réseau introduit un délai. Le lookahead HLA doit absorber ce délai pour garantir la causalité.</li>
+            <li><strong>Couplage fort vs lâche :</strong> un couplage fort (échange à chaque pas de simulation) est fidèle mais lent ; un couplage lâche (échange à intervalles) est plus rapide mais peut introduire des instabilités numériques si des boucles algébriques traversent la frontière entre fédérés.</li>
+            <li><strong>Hétérogénéité des outils :</strong> intégrer un modèle MATLAB, un simulateur temps-réel (dSPACE, ETAS), et un FMU externe dans la même fédération requiert des adaptateurs (wrappers) conformes aux interfaces normalisées.</li>
+        </ul>
+
+        <h3>11. Synthèse comparative</h3>
+        <div class="timeline-diagram-container" style="padding: 1rem;">
+            <svg viewBox="0 0 820 200" xmlns="http://www.w3.org/2000/svg" style="min-width:560px;max-width:100%;height:auto;">
+                <!-- En-têtes -->
+                <rect x="0" y="0" width="820" height="32" rx="6" fill="#1e293b"/>
+                <text x="140" y="21" fill="#e2e8f0" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Standard</text>
+                <text x="310" y="21" fill="#e2e8f0" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Norme</text>
+                <text x="460" y="21" fill="#e2e8f0" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Usage principal</text>
+                <text x="630" y="21" fill="#e2e8f0" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Gestion du temps</text>
+                <text x="760" y="21" fill="#e2e8f0" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Complexité</text>
+
+                <!-- Ligne HLA -->
+                <rect x="0" y="32" width="820" height="52" rx="0" fill="#172554" opacity="0.6"/>
+                <text x="140" y="63" fill="#60a5fa" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">HLA</text>
+                <text x="310" y="58" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">IEEE 1516</text>
+                <text x="310" y="74" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">(OTAN STANAG)</text>
+                <text x="460" y="58" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">Fédérations complexes,</text>
+                <text x="460" y="74" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">défense, aéronautique</text>
+                <text x="630" y="63" fill="#4ade80" font-family="sans-serif" font-size="10" text-anchor="middle">Avancée (LBTS, lookahead)</text>
+                <text x="760" y="63" fill="#fbbf24" font-family="sans-serif" font-size="10" text-anchor="middle">Élevée</text>
+
+                <!-- Ligne DIS -->
+                <rect x="0" y="84" width="820" height="52" rx="0" fill="#1e293b" opacity="0.6"/>
+                <text x="140" y="115" fill="#f97316" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">DIS</text>
+                <text x="310" y="110" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">IEEE 1278</text>
+                <text x="460" y="110" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">Simulation militaire,</text>
+                <text x="460" y="126" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">entraînement temps-réel</text>
+                <text x="630" y="115" fill="#f97316" font-family="sans-serif" font-size="10" text-anchor="middle">Dead reckoning (simple)</text>
+                <text x="760" y="115" fill="#4ade80" font-family="sans-serif" font-size="10" text-anchor="middle">Faible</text>
+
+                <!-- Ligne FMI -->
+                <rect x="0" y="136" width="820" height="52" rx="0" fill="#14532d" opacity="0.4"/>
+                <text x="140" y="167" fill="#4ade80" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">FMI / FMU</text>
+                <text x="310" y="162" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">Modelica v2 / v3</text>
+                <text x="310" y="178" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">(MAP standard)</text>
+                <text x="460" y="162" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">Échange de modèles</text>
+                <text x="460" y="178" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">multi-outils (co-sim)</text>
+                <text x="630" y="167" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">Via master (pas de comm.)</text>
+                <text x="760" y="167" fill="#4ade80" font-family="sans-serif" font-size="10" text-anchor="middle">Moyenne</text>
+
+                <!-- Séparateurs verticaux -->
+                <line x1="230" y1="0" x2="230" y2="200" stroke="#334155" stroke-width="1"/>
+                <line x1="390" y1="0" x2="390" y2="200" stroke="#334155" stroke-width="1"/>
+                <line x1="540" y1="0" x2="540" y2="200" stroke="#334155" stroke-width="1"/>
+                <line x1="710" y1="0" x2="710" y2="200" stroke="#334155" stroke-width="1"/>
+            </svg>
+        </div>
+
+        <div class="instruction">
+            <strong>En résumé :</strong> la simulation distribuée répond aux besoins des systèmes complexes en décomposant la simulation globale en modules indépendants. <em>HLA</em> est le standard de référence pour les fédérations complexes avec gestion avancée du temps. <em>DIS</em> offre une interopérabilité simple et immédiate pour la simulation temps-réel. <em>FMI/FMU</em> permet l'échange de modèles entre outils hétérogènes en protégeant la propriété intellectuelle. Les trois sont complémentaires et peuvent coexister dans une architecture modulaire industrielle.
+        </div>
+    </div>
+
+    <style>
+        .proto-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+            margin: 1.5rem 0;
+        }
+        .proto-table thead tr {
+            background: #1e293b;
+            color: #e2e8f0;
+        }
+        .proto-table th {
+            padding: 0.6rem 0.9rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.03em;
+            border-bottom: 2px solid #334155;
+        }
+        .proto-table td {
+            padding: 0.65rem 0.9rem;
+            vertical-align: top;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+            line-height: 1.5;
+        }
+        .proto-table tbody tr:last-child td { border-bottom: none; }
+        .proto-table tbody tr:nth-child(odd)  { background: #f8fafc; }
+        .proto-table tbody tr:nth-child(even) { background: #f1f5f9; }
+        .proto-sub { font-size: 0.75rem; color: #64748b; }
+        .tag-ok  { display:inline-block; background:#dcfce7; color:#166534; border-radius:4px; padding:1px 6px; font-size:0.75rem; font-weight:600; }
+        .tag-ko  { display:inline-block; background:#fee2e2; color:#991b1b; border-radius:4px; padding:1px 6px; font-size:0.75rem; font-weight:600; }
+        .tag-warn{ display:inline-block; background:#ffedd5; color:#9a3412; border-radius:4px; padding:1px 6px; font-size:0.75rem; font-weight:600; }
+        .tag-mid { display:inline-block; background:#fef9c3; color:#854d0e; border-radius:4px; padding:1px 6px; font-size:0.75rem; font-weight:600; }
+
+        .timeline-diagram-container {
+            margin: 2rem 0;
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            padding: 1.5rem 1rem;
+            overflow-x: auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+        }
+    </style>
 </body>
 </html>

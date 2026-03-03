@@ -14,7 +14,7 @@ Le dossier [`compte_rendu/`](compte_rendu/) contient une application web statiqu
 | Définitions | Complété | Système, modèle, simulation, cycle en V, M&S, jumeau numérique |
 | Classifications | Complété | Simulation opérationnelle, simulation scientifique, SIL/PIL/HIL |
 | Contexte | À compléter | Domaines d'application (avionique, automobile, médical) |
-| Représentation du temps | À compléter | Temps discret, continu, événementiel |
+| Représentation du temps | Complété | Temps absolu, temps logique, temps événementiel |
 | Simulation distribuée | À compléter | HLA, fédérations, interopérabilité |
 | Modélisation | À compléter | Formalisme DEVS, automates, Bond Graphs |
 | Représentativité | À compléter | Validation, vérification, fidélité de simulation |
