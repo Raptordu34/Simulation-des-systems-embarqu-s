@@ -4,8 +4,51 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="content.css">
 </head>
-<body>
+<body class="mode-detailed">
     <h2>Modélisation</h2>
-    <p>Le contenu de cette section sera généré une fois vos notes fournies.</p>
+    
+    <!-- Mode Résumé -->
+    <div class="compact-content">
+        <h3 style="margin-top: 0;">📌 Synthèse</h3>
+        <ul>
+            <li>La <strong>modélisation</strong> dépend de deux facteurs clés : la <strong>représentativité demandée</strong> et l'<strong>architecture de simulation</strong>.</li>
+            <li><strong>Représentativité :</strong> Plus on se rapproche du système réel (<em>Real system</em>), plus le modèle doit être fin (temporellement et physiquement).</li>
+            <li><strong>Architecture :</strong> Une simulation temps-réel (HIL) impose des modèles déterministes et rapides (simplifiés), tandis qu'une simulation purement logicielle (MIL/SIL) permet des modèles très détaillés (ex: thermodynamique, <em>Fuel model</em>).</li>
+            <li><strong>Le compromis M&S :</strong> Il n'existe pas de modèle universel ; chaque modèle est développé pour répondre à un besoin spécifique de test et d'intégration au cours du cycle en V.</li>
+        </ul>
+    </div>
+
+    <!-- Mode Détaillé (Défaut) -->
+    <div class="detailed-content">
+        <p>La modélisation est l'étape fondatrice de la simulation des systèmes embarqués. Un modèle n'est pas une copie conforme du système réel, mais une abstraction conçue pour répondre à un besoin d'ingénierie spécifique.</p>
+
+        <h3>1. L'influence de la représentativité demandée</h3>
+        <p>Selon la nature de la représentativité attendue (comportementale, temporelle, physique), l'approche de modélisation sera radicalement différente :</p>
+        <ul>
+            <li><strong>Modèles fonctionnels (basse représentativité temporelle) :</strong> Utilisés en début de cycle (MIL - <em>Model-in-the-Loop</em>) pour valider des algorithmes ou des lois de commande. Ils ignorent souvent les temps de calcul ou l'architecture matérielle sous-jacente.</li>
+            <li><strong>Modèles physiques de l'environnement :</strong> Pour valider le logiciel, il faut souvent simuler le monde physique qui l'entoure. Dans notre cas d'étude, le système réel (<em>Real System</em>) est le <strong>système de mesure de la quantité de carburant dans les réservoirs</strong> (jaugeage). Le <strong>Fuel model</strong> associé va modéliser la géométrie complexe des réservoirs, la dynamique des fluides, la densité du carburant selon la température et les phénomènes de ballottement (<em>sloshing</em>) pour tester les algorithmes du calculateur.</li>
+            <li><strong>Modèles d'architecture (haute représentativité temporelle) :</strong> Intègrent les caractéristiques fines du matériel (processeur, bus de communication, OS) pour évaluer les performances, les pires temps d'exécution (WCET) et les temps de réponse réseau.</li>
+        </ul>
+
+        <h3>2. L'influence de l'architecture de simulation</h3>
+        <p>L'architecture matérielle et logicielle choisie pour exécuter la simulation impose des contraintes fortes sur la façon de concevoir le modèle :</p>
+        <ul>
+            <li><strong>Simulation temps-réel (Hardware-in-the-Loop - HIL) :</strong> Le modèle de l'environnement physique doit impérativement s'exécuter dans un pas de temps fixe et garanti (déterminisme). Un modèle physique trop lourd (comme une simulation 3D complète d'écoulement de carburant) devra être simplifié (modèles 1D) ou pré-calculé (tables de consultation/Lookup tables) pour respecter ces échéances strictes.</li>
+            <li><strong>Co-simulation distribuée (FMI/FMU, HLA) :</strong> Le système global est découpé en sous-modèles développés par différentes équipes avec différents outils. La modélisation doit alors intégrer des interfaces standardisées (ex: FMI/FMU) pour garantir l'interopérabilité sémantique (unités, repères) et temporelle (synchronisation des pas de temps) entre les différents composants (FUE/FMU).</li>
+        </ul>
+
+        <h3>3. Du système réel au modèle</h3>
+        <p>Le passage du <strong>système réel (Real system)</strong> au modèle nécessite toujours un compromis technico-économique. Un modèle parfait serait aussi complexe, coûteux et long à s'exécuter que le système réel lui-même.</p>
+        
+        <p>C'est pourquoi l'industrie utilise des "familles de modèles". Si l'on reprend l'exemple de la mesure de carburant :</p>
+        <ul>
+            <li><strong>Real System :</strong> Le système physique complet (réservoirs réels, sondes capacitives, câblage, calculateur embarqué et le carburant lui-même). C'est la référence ultime. Les données issues des essais physiques servent à recaler, affiner et valider les modèles virtuels.</li>
+            <li><strong>Modèles spécialisés :</strong> On isole certains phénomènes pour étudier des scénarios extrêmes (pannes de sondes de niveau, fuites dans un <em>fuel model</em>, conditions de vol extrêmes) qui seraient trop coûteux, longs ou dangereux à reproduire physiquement sur le <em>Real system</em>.</li>
+        </ul>
+
+        <div class="instruction">
+            <strong>En résumé :</strong> Il n'y a pas un seul modèle global pour un système réel, mais une multitude de modèles. Le niveau de fidélité et le formalisme choisis dépendent directement de la question posée (représentativité) et du banc de test utilisé (architecture).
+        </div>
+    </div>
 </body>
 </html>

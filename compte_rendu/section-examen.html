@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="content.css">
+    <style>
+        /* ── Surcharge : l'examen est toujours en vue "détaillée" ── */
+        body.mode-compact .detailed-content { display: block !important; }
+        body.mode-compact .compact-content  { display: none  !important; }
+
+        /* ── Barre de mode examen ── */
+        .exam-mode-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .exam-mode-btn {
+            padding: 10px 22px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(249, 115, 22, 0.35);
+            background: rgba(28, 25, 23, 0.6);
+            color: #94a3b8;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .exam-mode-btn:hover {
+            border-color: rgba(249, 115, 22, 0.6);
+            color: #e2e8f0;
+        }
+
+        .exam-mode-btn.active {
+            background: rgba(249, 115, 22, 0.15);
+            border-color: #f97316;
+            color: #fff7ed;
+        }
+
+        .exam-mode-btn.btn-reset {
+            margin-left: auto;
+            border-color: rgba(107, 114, 128, 0.4);
+            color: #6b7280;
+            padding: 10px 18px;
+        }
+
+        .exam-mode-btn.btn-reset:hover {
+            border-color: #6b7280;
+            color: #94a3b8;
+        }
+
+        /* ── Bandeau score ── */
+        .score-banner {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 28px;
+            border-radius: 14px;
+            margin-bottom: 2.5rem;
+            background: rgba(249, 115, 22, 0.10);
+            border: 1px solid rgba(249, 115, 22, 0.30);
+            border-left: 5px solid #f97316;
+            backdrop-filter: blur(12px);
+        }
+
+        .score-banner.hidden { display: none; }
+
+        .score-value {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #f97316;
+            line-height: 1;
+        }
+
+        .score-label {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        .score-detail {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        /* ── Carte de question ── */
+        .question-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(8px);
+            transition: border-color 0.2s ease;
+        }
+
+        .question-card:hover {
+            border-color: rgba(249, 115, 22, 0.25);
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .question-number {
+            background: rgba(249, 115, 22, 0.18);
+            color: #f97316;
+            border: 1px solid rgba(249, 115, 22, 0.35);
+            border-radius: 8px;
+            padding: 4px 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .question-badge {
+            font-size: 1rem;
+            font-weight: 700;
+            display: none;
+        }
+
+        .question-badge.correct { color: #f97316; }
+        .question-badge.wrong   { color: #6b7280; }
+
+        .question-text {
+            color: #f1f5f9;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin: 0 0 20px 0;
+            line-height: 1.65;
+        }
+
+        /* ── Choix ── */
+        .choices-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .choice-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(255, 255, 255, 0.08);
+            background: rgba(28, 25, 23, 0.45);
+            cursor: pointer;
+            transition: all 0.18s ease;
+            user-select: none;
+        }
+
+        .choice-item:hover {
+            border-color: rgba(249, 115, 22, 0.35);
+            background: rgba(249, 115, 22, 0.06);
+        }
+
+        .choice-item input[type="radio"], .choice-item input[type="checkbox"] { display: none; }
+        .choice-item input[type="checkbox"] + .choice-indicator {
+            border-radius: 4px;
+        }
+        .choice-item.selected input[type="checkbox"] + .choice-indicator::after {
+            border-radius: 2px;
+        }
+
+
+        .choice-indicator {
+            width: 18px;
+            height: 18px;
+            min-width: 18px;
+            border-radius: 50%;
+            border: 2px solid #6b7280;
+            margin-top: 2px;
+            position: relative;
+            transition: all 0.18s ease;
+        }
+
+        .choice-item.selected .choice-indicator {
+            border-color: #f97316;
+            background: rgba(249, 115, 22, 0.2);
+        }
+
+        .choice-item.selected .choice-indicator::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #f97316;
+        }
+
+        .choice-item.selected {
+            border-color: #f97316;
+            background: rgba(249, 115, 22, 0.08);
+        }
+
+        .choice-letter {
+            font-weight: 700;
+            color: #f97316;
+            font-size: 0.9rem;
+            min-width: 16px;
+            padding-top: 1px;
+        }
+
+        .choice-text {
+            color: #cbd5e1;
+            font-size: 1rem;
+            line-height: 1.55;
+        }
+
+        /* ── États de correction ── */
+        .choice-item.result-correct {
+            border-color: #f97316;
+            background: rgba(249, 115, 22, 0.12);
+        }
+
+        .choice-item.result-correct .choice-indicator {
+            border-color: #f97316;
+            background: #f97316;
+        }
+
+        .choice-item.result-correct .choice-indicator::after {
+            content: '✓';
+            width: auto;
+            height: auto;
+            background: none;
+            color: #fff7ed;
+            font-size: 11px;
+            font-weight: 900;
+            border-radius: 0;
+            transform: translate(-50%, -50%);
+        }
+
+        .choice-item.result-wrong-selected {
+            border-color: #374151;
+            background: rgba(55, 65, 81, 0.25);
+            opacity: 0.75;
+        }
+
+        .choice-item.result-wrong-selected .choice-indicator {
+            border-color: #6b7280;
+            background: rgba(107, 114, 128, 0.15);
+        }
+
+        .choice-item.result-wrong-selected .choice-indicator::after {
+            content: '✗';
+            width: auto;
+            height: auto;
+            background: none;
+            color: #6b7280;
+            font-size: 11px;
+            font-weight: 900;
+            border-radius: 0;
+            transform: translate(-50%, -50%);
+        }
+
+        .choice-item.result-wrong-selected .choice-text {
+            color: #6b7280;
+        }
+
+        .choice-item.result-missed-correct {
+            border-color: rgba(249, 115, 22, 0.45);
+            background: rgba(249, 115, 22, 0.06);
+        }
+
+        .choice-item.result-missed-correct .choice-indicator {
+            border-color: #f97316;
+        }
+
+        .choice-item.result-missed-correct .choice-indicator::after {
+            content: '✓';
+            width: auto;
+            height: auto;
+            background: none;
+            color: #f97316;
+            font-size: 11px;
+            font-weight: 900;
+            border-radius: 0;
+            transform: translate(-50%, -50%);
+        }
+
+        /* ── Explication correction ── */
+        .correction-explanation {
+            margin-top: 18px;
+            padding: 14px 18px;
+            border-radius: 10px;
+            background: rgba(249, 115, 22, 0.07);
+            border-left: 3px solid rgba(249, 115, 22, 0.5);
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .correction-explanation.hidden { display: none; }
+
+        .correction-explanation strong { color: #f97316; }
+
+        /* ── Question correcte/fausse (bordure carte) ── */
+        .question-card.card-correct { border-color: rgba(249, 115, 22, 0.40); }
+        .question-card.card-wrong   { border-color: rgba(107, 114, 128, 0.40); }
+
+        /* ── Bouton soumettre ── */
+        .exam-footer {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-submit {
+            padding: 14px 36px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            color: #fff7ed;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 0.02em;
+            box-shadow: 0 4px 16px rgba(249, 115, 22, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            box-shadow: 0 6px 24px rgba(249, 115, 22, 0.55);
+            transform: translateY(-1px);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ── Mode correction : désactiver les interactions ── */
+        body.mode-correction .choice-item {
+            cursor: default;
+            pointer-events: none;
+        }
+
+        body.mode-correction .exam-footer { display: none; }
+    </style>
+</head>
+<body class="mode-detailed">
+    <h2>Examen Blanc</h2>
+
+    <!-- Mode compact : renvoi simple -->
+    <div class="compact-content">
+        <p style="color: #94a3b8; margin: 0;">Ouvrez la vue détaillée pour accéder à l'examen blanc et au mode correction.</p>
+    </div>
+
+    <!-- Contenu principal -->
+    <div class="detailed-content">
+
+        <!-- Barre de contrôle -->
+        <div class="exam-mode-bar">
+            <button id="btn-mode-exam"       class="exam-mode-btn active" onclick="setMode('exam')">Mode Examen</button>
+            <button id="btn-mode-correction" class="exam-mode-btn"        onclick="setMode('correction')">Mode Correction</button>
+            <button class="exam-mode-btn btn-reset" onclick="resetExam()">Recommencer</button>
+        </div>
+
+        <!-- Bandeau score -->
+        <div id="score-banner" class="score-banner hidden">
+            <div>
+                <div class="score-value" id="score-fraction"></div>
+            </div>
+            <div>
+                <div class="score-label" id="score-percent"></div>
+                <div class="score-detail" id="score-detail"></div>
+            </div>
+        </div>
+
+        <!-- Q1 -->
+        <div class="question-card" data-question="1" data-correct="d">
+            <div class="question-header">
+                <span class="question-number">Q1</span>
+                <span class="question-badge" id="badge-1"></span>
+            </div>
+            <p class="question-text">
+                Parmi les propositions suivantes, laquelle est un exemple représentatif de la <strong>simulation de systèmes embarqués</strong> ?
+            </p>
+            <div class="choices-list">
+                <label class="choice-item">
+                    <input type="radio" name="q1" value="a">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">a</span>
+                    <span class="choice-text">La modélisation de l'écoulement d'un fluide dans une conduite industrielle</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q1" value="b">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">b</span>
+                    <span class="choice-text">Le rendu graphique réaliste de l'intérieur d'un habitacle en 3D</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q1" value="c">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">c</span>
+                    <span class="choice-text">Les modèles épidémiologiques de prédiction de la propagation du Covid-19</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q1" value="d">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">d</span>
+                    <span class="choice-text">Le moteur physique d'un jeu comme Mario Kart : calcul en temps réel des trajectoires, frictions et collisions sur un processeur embarqué contraint</span>
+                </label>
+            </div>
+            <div class="correction-explanation hidden" id="expl-1">
+                <strong>Réponse correcte : d.</strong> Mario Kart exécute en temps réel une simulation physique complète sur un processeur embarqué aux ressources limitées. C'est un exemple de <em>simulation s'exécutant sur un système embarqué temps-réel</em>.
+            </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question-card" data-question="2" data-correct="d">
+            <div class="question-header">
+                <span class="question-number">Q2</span>
+                <span class="question-badge" id="badge-2"></span>
+            </div>
+            <p class="question-text">
+                Un calculateur embarqué temps-réel reçoit des <strong>entrées</strong>, exécute des <strong>calculs</strong> et produit des <strong>sorties</strong>. Quelle abstraction utilise-t-on pour le modéliser et l'intégrer dans une simulation ?
+            </p>
+            <div class="choices-list">
+                <label class="choice-item">
+                    <input type="radio" name="q2" value="a">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">a</span>
+                    <span class="choice-text">Un objet logiciel avec des ports d'entrée et de sortie</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q2" value="b">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">b</span>
+                    <span class="choice-text">Une fonction mathématique simple liant entrées et sorties</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q2" value="c">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">c</span>
+                    <span class="choice-text">Une carte électronique physique reproduite en 3D dans l'environnement de simulation</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q2" value="d">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">d</span>
+                    <span class="choice-text">Un modèle boîte noire entrées/sorties dont le comportement interne est spécifié par une norme (ex. DEVS, ARINC 653)</span>
+                </label>
+            </div>
+            <div class="correction-explanation hidden" id="expl-2">
+                <strong>Réponse correcte : d.</strong> Dans le cadre de la M&amp;S, un calculateur embarqué est modélisé comme un composant à entrées/sorties dont l'interface et le comportement sont définis formellement par une norme, garantissant l'interopérabilité.
+            </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question-card" data-question="3" data-correct="c">
+            <div class="question-header">
+                <span class="question-number">Q3</span>
+                <span class="question-badge" id="badge-3"></span>
+            </div>
+            <p class="question-text">
+                Le recours à la <strong>simulation de systèmes embarqués</strong> permet principalement de :
+            </p>
+            <div class="choices-list">
+                <label class="choice-item">
+                    <input type="radio" name="q3" value="a">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">a</span>
+                    <span class="choice-text">Nécessiter l'utilisation d'un supercalculateur ("Big computer") pour tout valider</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q3" value="b">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">b</span>
+                    <span class="choice-text">Garantir à 100% que le système final aura le comportement attendu en toutes circonstances</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q3" value="c">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">c</span>
+                    <span class="choice-text">Faciliter la validation et l'intégration précoce des sous-systèmes sans avoir besoin du matériel physique</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q3" value="d">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">d</span>
+                    <span class="choice-text">Je ne sais pas</span>
+                </label>
+            </div>
+            <div class="correction-explanation hidden" id="expl-3">
+                <strong>Réponse correcte : c.</strong> La simulation ne "garantit" pas le comportement (car ce n'est qu'un modèle), mais elle est essentielle pour <em>faciliter la validation</em> (tests V&amp;V) des sous-systèmes tôt dans le cycle en V, bien avant d'avoir le matériel réel.
+            </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question-card" data-question="4" data-correct="b">
+            <div class="question-header">
+                <span class="question-number">Q4</span>
+                <span class="question-badge" id="badge-4"></span>
+            </div>
+            <p class="question-text">
+                Un réseau de capteurs automobiles (type CAN) transmet des données <strong>uniquement lorsqu'un seuil critique est franchi</strong>. Quel paradigme de simulation est le plus adapté pour modéliser ce comportement efficacement ?
+            </p>
+            <div class="choices-list">
+                <label class="choice-item">
+                    <input type="radio" name="q4" value="a">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">a</span>
+                    <span class="choice-text">Simulation synchrone (à pas de temps fixe continu)</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q4" value="b">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">b</span>
+                    <span class="choice-text">Simulation événementielle (Discrete Event)</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q4" value="c">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">c</span>
+                    <span class="choice-text">Simulation séquentielle pure (sans horloge)</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q4" value="d">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">d</span>
+                    <span class="choice-text">Simulation asynchrone non-contrainte</span>
+                </label>
+            </div>
+            <div class="correction-explanation hidden" id="expl-4">
+                <strong>Réponse correcte : b.</strong> L'approche événementielle est parfaite ici : le simulateur avance son horloge directement au moment du prochain événement (le franchissement de seuil), évitant de simuler toutes les périodes d'inactivité, ce qui économise des ressources de calcul par rapport à un pas fixe.
+            </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="question-card" data-question="5" data-correct="d">
+            <div class="question-header">
+                <span class="question-number">Q5</span>
+                <span class="question-badge" id="badge-5"></span>
+            </div>
+            <p class="question-text">
+                Vous gérez une application critique conçue pour PalmOS. Le matériel d'origine n'est plus fabriqué. Quelle est la solution la plus pérenne pour continuer à valider le système ?
+            </p>
+            <div class="choices-list">
+                <label class="choice-item">
+                    <input type="radio" name="q5" value="a">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">a</span>
+                    <span class="choice-text">Embaucher un expert pour réécrire tout le code de zéro</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q5" value="b">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">b</span>
+                    <span class="choice-text">Racheter des vieux appareils Palm d'occasion en ligne</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q5" value="c">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">c</span>
+                    <span class="choice-text">Demander à un stagiaire de coder un portage complet pendant l'été et partir en vacances</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q5" value="d">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">d</span>
+                    <span class="choice-text">Utiliser une plateforme matérielle récente (ex: Motorola) émulant l'architecture CPU d'origine</span>
+                </label>
+            </div>
+            <div class="correction-explanation hidden" id="expl-5">
+                <strong>Réponse correcte : d.</strong> L'émulation matérielle (faire tourner l'ancien binaire sur une architecture CPU émulée par un processeur moderne) permet de préserver le logiciel tel quel sans avoir à le redévelopper ni dépendre de matériel obsolète introuvable.
+            </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="question-card" data-question="6" data-correct="d">
+            <div class="question-header">
+                <span class="question-number">Q6</span>
+                <span class="question-badge" id="badge-6"></span>
+            </div>
+            <p class="question-text">
+                Parmi ces situations, laquelle illustre le mieux le concept de <strong>simulation distribuée</strong> ?
+            </p>
+            <div class="choices-list">
+                <label class="choice-item">
+                    <input type="radio" name="q6" value="a">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">a</span>
+                    <span class="choice-text">Un algorithme de Recherche Opérationnelle codé en Fortran 77 monothread</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q6" value="b">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">b</span>
+                    <span class="choice-text">Un banc d'essai isolé (Hardware-In-the-Loop) avec un seul équipement</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q6" value="c">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">c</span>
+                    <span class="choice-text">Une course de F1 multijoueur en écran scindé tournant sur une seule et même console</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q6" value="d">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">d</span>
+                    <span class="choice-text">Une course de F1 multijoueur où chaque joueur interagit via sa propre console reliée aux autres en réseau</span>
+                </label>
+            </div>
+            <div class="correction-explanation hidden" id="expl-6">
+                <strong>Réponse correcte : d.</strong> La simulation distribuée implique l'exécution de modèles sur des nœuds de calcul distincts (ici, plusieurs consoles) communicant via un réseau (similaire au standard HLA dans l'industrie).
+            </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="question-card" data-question="7" data-correct="d">
+            <div class="question-header">
+                <span class="question-number">Q7</span>
+                <span class="question-badge" id="badge-7"></span>
+            </div>
+            <p class="question-text">
+                Quelle est la méthode la plus sûre pour s'assurer de la <strong>représentativité</strong> d'un modèle de simulation ?
+            </p>
+            <div class="choices-list">
+                <label class="choice-item">
+                    <input type="radio" name="q7" value="a">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">a</span>
+                    <span class="choice-text">Imposer des contraintes temps-réel dur, même si le modèle ne peut pas réagir à temps</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q7" value="b">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">b</span>
+                    <span class="choice-text">Faire tourner le calcul plus vite que l'équipement pour garantir un traitement précis du signal</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q7" value="c">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">c</span>
+                    <span class="choice-text">Distribuer le calcul sur un tas de machines pour utiliser des équations toujours plus complexes</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q7" value="d">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">d</span>
+                    <span class="choice-text">Confronter les résultats du modèle aux mesures du système réel, puis recaler le modèle sur ce domaine de validation</span>
+                </label>
+            </div>
+            <div class="correction-explanation hidden" id="expl-7">
+                <strong>Réponse correcte : d.</strong> Un modèle n'est représentatif que dans son domaine de validation. Il faut impérativement recaler (calibrer) le modèle en comparant ses sorties avec des campagnes de mesures issues du monde réel.
+            </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="question-card" data-question="8" data-correct="b">
+            <div class="question-header">
+                <span class="question-number">Q8</span>
+                <span class="question-badge" id="badge-8"></span>
+            </div>
+            <p class="question-text">
+                La précision des résultats fournis par une simulation dépend avant tout de :
+            </p>
+            <div class="choices-list">
+                <label class="choice-item">
+                    <input type="radio" name="q8" value="a">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">a</span>
+                    <span class="choice-text">L'outil logiciel de simulation utilisé</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q8" value="b">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">b</span>
+                    <span class="choice-text">La représentativité et la fidélité des modèles implémentés</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q8" value="c">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">c</span>
+                    <span class="choice-text">Les connexions réseau entre les modèles</span>
+                </label>
+                <label class="choice-item">
+                    <input type="radio" name="q8" value="d">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">d</span>
+                    <span class="choice-text">La répartition des modèles dans les tâches de l'OS</span>
+                </label>
+            </div>
+            <div class="correction-explanation hidden" id="expl-8">
+                <strong>Réponse correcte : b.</strong> "Garbage in, garbage out" (GIGO). Même avec le meilleur simulateur du monde, si vos modèles (équations, comportements logiques) ne sont pas représentatifs de la physique ou de la cible, les résultats seront faux.
+            </div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="question-card" data-question="9" data-correct="a,d">
+            <div class="question-header">
+                <span class="question-number">Q9</span>
+                <span class="question-badge" id="badge-9"></span>
+            </div>
+            <p class="question-text">
+                Dans un banc d'intégration complet type "Iron Bird" (Oiseau de Fer) en aéronautique, quels sont les <strong>deux</strong> domaines qui ne font généralement <strong>pas</strong> l'objet d'une garantie de représentativité ? <br><small style="color: #94a3b8;">(Plusieurs réponses possibles)</small>
+            </p>
+            <div class="choices-list">
+                <label class="choice-item">
+                    <input type="checkbox" name="q9" value="a">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">a</span>
+                    <span class="choice-text">Les opérations de pilotage et le ressenti dynamique exact du cockpit</span>
+                </label>
+                <label class="choice-item">
+                    <input type="checkbox" name="q9" value="b">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">b</span>
+                    <span class="choice-text">Les communications informatiques entre les équipements</span>
+                </label>
+                <label class="choice-item">
+                    <input type="checkbox" name="q9" value="c">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">c</span>
+                    <span class="choice-text">Les asservissements et la puissance des gouvernes</span>
+                </label>
+                <label class="choice-item">
+                    <input type="checkbox" name="q9" value="d">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">d</span>
+                    <span class="choice-text">Le vieillissement matériel à long terme des équipements avioniques</span>
+                </label>
+            </div>
+            <div class="correction-explanation hidden" id="expl-9">
+                <strong>Réponses correctes : a, d.</strong> L'Iron Bird valide en temps réel l'intégration matérielle et logicielle. Il n'est pas conçu pour simuler la dégradation des matériaux sur la durée (vieillissement), ni le ressenti exact du pilotage (qui relève des simulateurs avec plateforme mobile).
+            </div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="question-card" data-question="10" data-correct="a,b">
+            <div class="question-header">
+                <span class="question-number">Q10</span>
+                <span class="question-badge" id="badge-10"></span>
+            </div>
+            <p class="question-text">
+                Dans le cadre d'un simulateur d'entraînement au pilotage (Full Flight Simulator), quels sont les <strong>deux</strong> éléments les plus critiques pour assurer la formation et éviter le "mal des simulateurs" ? <br><small style="color: #94a3b8;">(Plusieurs réponses possibles)</small>
+            </p>
+            <div class="choices-list">
+                <label class="choice-item">
+                    <input type="checkbox" name="q10" value="a">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">a</span>
+                    <span class="choice-text">Un calcul de la mécanique du vol extrêmement fidèle à la réalité</span>
+                </label>
+                <label class="choice-item">
+                    <input type="checkbox" name="q10" value="b">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">b</span>
+                    <span class="choice-text">Une très forte réactivité de l'affichage (faible latence temps-réel)</span>
+                </label>
+                <label class="choice-item">
+                    <input type="checkbox" name="q10" value="c">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">c</span>
+                    <span class="choice-text">L'accélération du temps perçu pour simuler de longues croisières</span>
+                </label>
+                <label class="choice-item">
+                    <input type="checkbox" name="q10" value="d">
+                    <span class="choice-indicator"></span>
+                    <span class="choice-letter">d</span>
+                    <span class="choice-text">Simuler différentes conditions météorologiques de manière probabiliste</span>
+                </label>
+            </div>
+            <div class="correction-explanation hidden" id="expl-10">
+                <strong>Réponses correctes : a, b.</strong> Un simulateur d'entraînement nécessite un modèle de vol ultra-réaliste couplé à une latence minimale (temps-réel dur) entre les commandes du pilote et le retour visuel. Tout décalage (latence) ou comportement irréaliste provoquerait la cinétose ("mal de mer").
+            </div>
+        </div>
+
+        <!-- Bouton de validation -->
+        <div class="exam-footer">
+            <button id="btn-submit" class="btn-submit" onclick="submitExam()">Terminer et corriger</button>
+        </div>
+
+    </div><!-- /.detailed-content -->
+
+    <script>
+        const STORAGE_KEY = 'examen_blanc_v4';
+
+        // ── Données des questions ──────────────────────────────────────
+        const QUESTIONS = [
+            { id: 1, name: 'q1' },
+            { id: 2, name: 'q2' },
+            { id: 3, name: 'q3' },
+            { id: 4, name: 'q4' },
+            { id: 5, name: 'q5' },
+            { id: 6, name: 'q6' },
+            { id: 7, name: 'q7' },
+            { id: 8, name: 'q8' },
+            { id: 9, name: 'q9' },
+            { id: 10, name: 'q10' }
+        ];
+
+        // ── État ──────────────────────────────────────────────────────
+        let answers = {};
+        let submitted = false;
+
+        // ── Init ──────────────────────────────────────────────────────
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            renderAnswers();
+            if (submitted) {
+                applyCorrection();
+                setModeUI('correction');
+            }
+        });
+
+        // ── Persistence ───────────────────────────────────────────────
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers, submitted }));
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                answers   = data.answers   || {};
+                submitted = data.submitted || false;
+            } catch (e) { /* ignoré */ }
+        }
+
+        // ── Événement de sélection (Délégation) ───────────────────────
+        document.querySelector('.detailed-content').addEventListener('change', (e) => {
+            if (submitted) {
+                e.preventDefault();
+                return;
+            }
+            if (e.target.tagName === 'INPUT') {
+                const name = e.target.name;
+                const value = e.target.value;
+                const card = e.target.closest('.question-card');
+                const label = e.target.closest('.choice-item');
+
+                if (!answers[name]) answers[name] = [];
+
+                if (e.target.type === 'radio') {
+                    card.querySelectorAll('.choice-item').forEach(l => l.classList.remove('selected'));
+                    label.classList.add('selected');
+                    answers[name] = [value];
+                } else if (e.target.type === 'checkbox') {
+                    if (e.target.checked) {
+                        label.classList.add('selected');
+                        if (!answers[name].includes(value)) answers[name].push(value);
+                    } else {
+                        label.classList.remove('selected');
+                        answers[name] = answers[name].filter(v => v !== value);
+                    }
+                }
+                saveState();
+            }
+        });
+
+        // ── Restaurer les choix visuellement ─────────────────────────
+        function renderAnswers() {
+            QUESTIONS.forEach(q => {
+                const vals = answers[q.name];
+                if (!vals || !Array.isArray(vals)) return;
+                vals.forEach(val => {
+                    const input = document.querySelector(`input[name="${q.name}"][value="${val}"]`);
+                    if (input) {
+                        input.checked = true;
+                        input.closest('.choice-item').classList.add('selected');
+                    }
+                });
+            });
+        }
+
+        // ── Soumettre l'examen ────────────────────────────────────────
+        function submitExam() {
+            submitted = true;
+            saveState();
+            applyCorrection();
+            setModeUI('correction');
+        }
+
+        // ── Appliquer la correction visuelle ─────────────────────────
+        function applyCorrection() {
+            let correct = 0;
+            let answered = 0;
+
+            document.querySelectorAll('.question-card').forEach(card => {
+                const qNum     = card.dataset.question;
+                const qName    = 'q' + qNum;
+                const rightVals = card.dataset.correct.split(',');
+                const userVals  = answers[qName] || [];
+
+                if (userVals.length > 0) answered++;
+
+                const isCorrect = rightVals.length === userVals.length && rightVals.every(v => userVals.includes(v));
+                if (isCorrect) correct++;
+
+                card.querySelectorAll('.choice-item').forEach(item => {
+                    item.classList.remove('selected');
+                    const val = item.querySelector('input').value;
+                    const isRightVal = rightVals.includes(val);
+                    const isUserVal = userVals.includes(val);
+
+                    if (isRightVal && isUserVal) {
+                        item.classList.add('result-correct');
+                    } else if (isRightVal && !isUserVal) {
+                        item.classList.add('result-missed-correct');
+                    } else if (!isRightVal && isUserVal) {
+                        item.classList.add('result-wrong-selected');
+                    }
+                });
+
+                // Badge de la question
+                const badge = document.getElementById('badge-' + qNum);
+                if (badge) {
+                    if (userVals.length === 0) {
+                        badge.textContent = 'Non répondu';
+                        badge.className   = 'question-badge wrong';
+                    } else {
+                        badge.textContent = isCorrect ? '✓ Correct' : (userVals.some(v => rightVals.includes(v)) ? '✗ Partiel / Faux' : '✗ Incorrect');
+                        badge.className   = 'question-badge ' + (isCorrect ? 'correct' : 'wrong');
+                    }
+                    badge.style.display = 'inline';
+                    card.classList.add(isCorrect ? 'card-correct' : 'card-wrong');
+                }
+
+                // Explication
+                const expl = document.getElementById('expl-' + qNum);
+                if (expl) expl.classList.remove('hidden');
+            });
+
+            // Score
+            const total    = QUESTIONS.length;
+            const pct      = Math.round((correct / total) * 100);
+            const banner   = document.getElementById('score-banner');
+            banner.classList.remove('hidden');
+            document.getElementById('score-fraction').textContent = correct + ' / ' + total;
+            document.getElementById('score-percent').textContent  = pct + ' %';
+            document.getElementById('score-detail').textContent   =
+                answered < total
+                    ? (total - answered) + ' question(s) sans réponse'
+                    : 'Toutes les questions répondues';
+        }
+
+        // ── Changer de mode (UI uniquement) ───────────────────────────
+        function setMode(mode) {
+            if (mode === 'correction' && !submitted) {
+                submitExam();
+                return;
+            }
+            setModeUI(mode);
+        }
+
+        function setModeUI(mode) {
+            document.body.classList.toggle('mode-correction', mode === 'correction');
+            document.getElementById('btn-mode-exam').classList.toggle('active',       mode === 'exam');
+            document.getElementById('btn-mode-correction').classList.toggle('active', mode === 'correction');
+
+            // En mode examen (post-soumission) : re-afficher le bouton submit désactivé
+            const btnSubmit = document.getElementById('btn-submit');
+            if (mode === 'exam' && submitted) {
+                btnSubmit.disabled = true;
+                btnSubmit.textContent = 'Examen terminé';
+            }
+        }
+
+        // ── Recommencer ───────────────────────────────────────────────
+        function resetExam() {
+            answers   = {};
+            submitted = false;
+            localStorage.removeItem(STORAGE_KEY);
+
+            // Nettoyer le DOM
+            document.querySelectorAll('.choice-item').forEach(item => {
+                item.classList.remove('selected','result-correct','result-wrong-selected','result-missed-correct');
+                item.querySelector('input').checked = false;
+            });
+            document.querySelectorAll('.correction-explanation').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.question-badge').forEach(b => { b.style.display = 'none'; b.className = 'question-badge'; });
+            document.querySelectorAll('.question-card').forEach(c => c.classList.remove('card-correct','card-wrong'));
+
+            const banner = document.getElementById('score-banner');
+            banner.classList.add('hidden');
+
+            const btnSubmit = document.getElementById('btn-submit');
+            btnSubmit.disabled = false;
+            btnSubmit.textContent = 'Terminer et corriger';
+
+            setModeUI('exam');
+        }
+    </script>
+</body>
+</html>

@@ -4,8 +4,284 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="content.css">
 </head>
-<body>
+<body class="mode-detailed">
     <h2>Représentativité</h2>
-    <p>Le contenu de cette section sera généré une fois vos notes fournies.</p>
+
+    <!-- Mode Résumé -->
+    <div class="compact-content">
+        <h3 style="margin-top: 0;">📌 Synthèse</h3>
+        <ul>
+            <li><strong>Notion difficilement quantifiable :</strong> La représentativité mesure l'écart entre un modèle et le système réel. Elle ne se réduit pas à un seul chiffre — elle est multidimensionnelle (temporelle, physique, comportementale).</li>
+            <li><strong>Tout composant contribue :</strong> Chaque élément du banc de simulation — modèle physique, OS temps-réel, bus de communication, interface E/S — introduit sa propre part d'erreur. La représentativité globale est le produit de toutes ces contributions.</li>
+            <li><strong>Un modèle est faux par nature :</strong> Un modèle est une abstraction volontaire du réel. L'objectif n'est pas l'exactitude absolue, mais d'être <em>suffisamment représentatif</em> pour le besoin ciblé.</li>
+            <li><strong>Sources d'écarts :</strong> simplifications de modélisation, méconnaissance du système réel, approximations numériques, conditions environnementales non modélisées, variabilité des composants, effets de couplage non pris en compte.</li>
+            <li><strong>Exemple — FFS :</strong> Le Full Flight Simulator est qualifié via un QTG (Qualification Test Guide) combinant des critères objectifs (comparaison de courbes avion réel vs. simulateur) et subjectifs (évaluation par un pilote d'essai). Les deux axes sont nécessaires : les courbes ne capturent pas tout le ressenti.</li>
+        </ul>
+    </div>
+
+    <!-- Mode Détaillé (Défaut) -->
+    <div class="detailed-content">
+        <p>La représentativité est une notion centrale en simulation de systèmes embarqués : elle désigne la capacité d'un modèle à reproduire fidèlement le comportement du système réel. C'est une notion multidimensionnelle et difficilement quantifiable de manière globale.</p>
+
+        <h3>1. Une notion difficilement quantifiable</h3>
+        <p>Contrairement à une métrique classique (latence, débit), la représentativité ne s'exprime pas par un unique indicateur. Elle dépend du <em>point de vue</em> adopté :</p>
+        <ul>
+            <li><strong>Représentativité temporelle :</strong> Le modèle respecte-t-il les contraintes de temps réel ? Les délais de traitement, les jitters, les WCET sont-ils cohérents avec le système cible ?</li>
+            <li><strong>Représentativité physique :</strong> Les grandeurs physiques simulées (pression, température, forces) correspondent-elles aux valeurs mesurées sur le banc réel ?</li>
+            <li><strong>Représentativité comportementale :</strong> Les réponses aux entrées de test (rampe, échelon, sinusoïde) suivent-elles les mêmes dynamiques que le système réel (fréquence de coupure, amortissement, retard) ?</li>
+            <li><strong>Représentativité des fautes :</strong> Les modes de défaillance injectés dans la simulation correspondent-ils aux défaillances réellement observables sur le système ?</li>
+        </ul>
+        <p>On évalue souvent la représentativité de façon relative : est-elle <em>suffisante</em> pour le niveau du cycle en V visé (MIL, SIL, HIL) ?</p>
+
+        <!-- Diagramme : niveaux de représentativité -->
+        <div style="overflow-x: auto; padding: 1.5rem 0;">
+            <svg viewBox="0 0 820 220" xmlns="http://www.w3.org/2000/svg" style="min-width: 620px; max-width: 820px; display: block; margin: auto;">
+                <defs>
+                    <marker id="r-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316"/>
+                    </marker>
+                    <marker id="r-arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
+                    </marker>
+                </defs>
+
+                <!-- Axe représentativité croissante -->
+                <line x1="40" y1="110" x2="780" y2="110" stroke="#f97316" stroke-width="2" marker-end="url(#r-arrow)"/>
+                <text x="40" y="104" fill="#6b7280" font-family="sans-serif" font-size="12">Représentativité croissante →</text>
+
+                <!-- MIL -->
+                <rect x="50" y="60" width="140" height="40" rx="6" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="120" y="84" fill="#374151" font-family="sans-serif" font-size="13" text-anchor="middle" font-weight="bold">MIL</text>
+                <text x="120" y="145" fill="#6b7280" font-family="sans-serif" font-size="11" text-anchor="middle">Algorithmique</text>
+
+                <!-- SIL -->
+                <rect x="230" y="50" width="140" height="40" rx="6" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="300" y="74" fill="#374151" font-family="sans-serif" font-size="13" text-anchor="middle" font-weight="bold">SIL</text>
+                <text x="300" y="145" fill="#6b7280" font-family="sans-serif" font-size="11" text-anchor="middle">Logiciel cible</text>
+
+                <!-- PIL -->
+                <rect x="410" y="40" width="140" height="40" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+                <text x="480" y="64" fill="#7c2d12" font-family="sans-serif" font-size="13" text-anchor="middle" font-weight="bold">PIL</text>
+                <text x="480" y="145" fill="#6b7280" font-family="sans-serif" font-size="11" text-anchor="middle">Processeur cible</text>
+
+                <!-- HIL -->
+                <rect x="590" y="28" width="160" height="40" rx="6" fill="#1c1917" stroke="#f97316" stroke-width="2"/>
+                <text x="670" y="52" fill="#fff7ed" font-family="sans-serif" font-size="13" text-anchor="middle" font-weight="bold">HIL</text>
+                <text x="670" y="145" fill="#6b7280" font-family="sans-serif" font-size="11" text-anchor="middle">Matériel réel</text>
+
+                <!-- Flèches vers axe -->
+                <line x1="120" y1="100" x2="120" y2="110" stroke="#6b7280" stroke-width="1.5"/>
+                <line x1="300" y1="90" x2="300" y2="110" stroke="#6b7280" stroke-width="1.5"/>
+                <line x1="480" y1="80" x2="480" y2="110" stroke="#f97316" stroke-width="1.5"/>
+                <line x1="670" y1="68" x2="670" y2="110" stroke="#f97316" stroke-width="2"/>
+
+                <!-- Légende coût -->
+                <text x="40" y="185" fill="#6b7280" font-family="sans-serif" font-size="11">Coût &amp; complexité croissants →</text>
+                <line x1="40" y1="195" x2="780" y2="195" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#r-arrow-gray)"/>
+            </svg>
+        </div>
+
+        <h3>2. Tout composant contribue à la représentativité</h3>
+        <p>Un banc de simulation n'est pas un monolithe : il est composé de nombreux sous-systèmes en interaction. Chacun d'eux contribue — positivement ou négativement — à la représentativité globale.</p>
+
+        <!-- Diagramme : chaîne de contributions -->
+        <div style="overflow-x: auto; padding: 1.5rem 0;">
+            <svg viewBox="0 0 860 200" xmlns="http://www.w3.org/2000/svg" style="min-width: 700px; max-width: 860px; display: block; margin: auto;">
+                <defs>
+                    <marker id="rc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316"/>
+                    </marker>
+                </defs>
+
+                <!-- Système réel -->
+                <rect x="20" y="70" width="110" height="50" rx="6" fill="#1c1917" stroke="#f97316" stroke-width="2"/>
+                <text x="75" y="91" fill="#fff7ed" font-family="sans-serif" font-size="12" text-anchor="middle" font-weight="bold">Système</text>
+                <text x="75" y="107" fill="#fff7ed" font-family="sans-serif" font-size="12" text-anchor="middle">réel</text>
+
+                <line x1="130" y1="95" x2="155" y2="95" stroke="#f97316" stroke-width="2" marker-end="url(#rc-arrow)"/>
+
+                <!-- Modèle physique -->
+                <rect x="155" y="70" width="110" height="50" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+                <text x="210" y="91" fill="#7c2d12" font-family="sans-serif" font-size="11" text-anchor="middle" font-weight="bold">Modèle</text>
+                <text x="210" y="107" fill="#7c2d12" font-family="sans-serif" font-size="11" text-anchor="middle">physique</text>
+
+                <line x1="265" y1="95" x2="290" y2="95" stroke="#f97316" stroke-width="2" marker-end="url(#rc-arrow)"/>
+
+                <!-- Solveur numérique -->
+                <rect x="290" y="70" width="110" height="50" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+                <text x="345" y="91" fill="#7c2d12" font-family="sans-serif" font-size="11" text-anchor="middle" font-weight="bold">Solveur</text>
+                <text x="345" y="107" fill="#7c2d12" font-family="sans-serif" font-size="11" text-anchor="middle">numérique</text>
+
+                <line x1="400" y1="95" x2="425" y2="95" stroke="#f97316" stroke-width="2" marker-end="url(#rc-arrow)"/>
+
+                <!-- OS / Scheduler -->
+                <rect x="425" y="70" width="110" height="50" rx="6" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="480" y="91" fill="#374151" font-family="sans-serif" font-size="11" text-anchor="middle" font-weight="bold">OS / RTOS</text>
+                <text x="480" y="107" fill="#374151" font-family="sans-serif" font-size="11" text-anchor="middle">Scheduler</text>
+
+                <line x1="535" y1="95" x2="560" y2="95" stroke="#f97316" stroke-width="2" marker-end="url(#rc-arrow)"/>
+
+                <!-- Bus / Interfaces -->
+                <rect x="560" y="70" width="110" height="50" rx="6" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="615" y="91" fill="#374151" font-family="sans-serif" font-size="11" text-anchor="middle" font-weight="bold">Bus / I/O</text>
+                <text x="615" y="107" fill="#374151" font-family="sans-serif" font-size="11" text-anchor="middle">Interfaces</text>
+
+                <line x1="670" y1="95" x2="695" y2="95" stroke="#f97316" stroke-width="2" marker-end="url(#rc-arrow)"/>
+
+                <!-- Résultat simulé -->
+                <rect x="695" y="70" width="130" height="50" rx="6" fill="#1c1917" stroke="#f97316" stroke-width="2"/>
+                <text x="760" y="91" fill="#fff7ed" font-family="sans-serif" font-size="12" text-anchor="middle" font-weight="bold">Résultat</text>
+                <text x="760" y="107" fill="#fff7ed" font-family="sans-serif" font-size="12" text-anchor="middle">simulé</text>
+
+                <!-- Ecarts indicatifs -->
+                <text x="210" y="145" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle">ε₁</text>
+                <text x="345" y="145" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle">ε₂</text>
+                <text x="480" y="145" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle">ε₃</text>
+                <text x="615" y="145" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle">ε₄</text>
+                <text x="400" y="170" fill="#6b7280" font-family="sans-serif" font-size="11" text-anchor="middle">Écart total ≈ ε₁ + ε₂ + ε₃ + ε₄ + ...</text>
+            </svg>
+        </div>
+
+        <p>L'écart global entre le système réel et le résultat simulé est la <strong>somme des contributions de chaque maillon</strong> de la chaîne. Il est donc impossible d'isoler un seul responsable de la représentativité.</p>
+
+        <h3>3. Un modèle est faux par nature</h3>
+        <p>Cette affirmation, héritée de la maxime de George Box (<em>"All models are wrong, but some are useful"</em>), est fondamentale en M&S :</p>
+        <ul>
+            <li>Un modèle est une <strong>abstraction volontaire</strong> : il omet des phénomènes jugés non pertinents pour le besoin ciblé.</li>
+            <li>La fidélité absolue est <strong>physiquement impossible</strong> (complexité infinie du monde réel) et <strong>opérationnellement inutile</strong> (un modèle trop détaillé est trop lent pour tourner en temps réel).</li>
+            <li>L'objectif est d'être <strong>suffisamment représentatif</strong> : le modèle doit reproduire les comportements utiles pour la validation visée, sans chercher l'exhaustivité.</li>
+        </ul>
+        <div class="info-box" style="background: #1c1917; border-left: 4px solid #f97316; padding: 1rem 1.5rem; border-radius: 6px; margin: 1rem 0;">
+            <p style="margin: 0; color: #fff7ed; font-style: italic;">"Un modèle n'est jamais vrai. Un modèle est utile — ou il ne l'est pas."</p>
+            <p style="margin: 0.5rem 0 0; color: #f97316; font-size: 0.9rem;">— Principe fondateur du M&S</p>
+        </div>
+
+        <h3>4. Sources des écarts de représentativité</h3>
+        <p>Les écarts entre le comportement simulé et le comportement réel proviennent de plusieurs familles de causes :</p>
+
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+            <thead>
+                <tr style="background: #1c1917; color: #fff7ed;">
+                    <th style="padding: 0.6rem 1rem; text-align: left; border-bottom: 2px solid #f97316;">Source d'écart</th>
+                    <th style="padding: 0.6rem 1rem; text-align: left; border-bottom: 2px solid #f97316;">Description</th>
+                    <th style="padding: 0.6rem 1rem; text-align: left; border-bottom: 2px solid #f97316;">Exemple</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background: #fafaf9; border-bottom: 1px solid #d1d5db;">
+                    <td style="padding: 0.6rem 1rem; font-weight: bold; color: #7c2d12;">Simplifications de modélisation</td>
+                    <td style="padding: 0.6rem 1rem; color: #374151;">Phénomènes physiques volontairement omis ou linéarisés</td>
+                    <td style="padding: 0.6rem 1rem; color: #6b7280;">Frottements, non-linéarités, saturation magnétique</td>
+                </tr>
+                <tr style="background: #fff7ed; border-bottom: 1px solid #d1d5db;">
+                    <td style="padding: 0.6rem 1rem; font-weight: bold; color: #7c2d12;">Méconnaissance du système réel</td>
+                    <td style="padding: 0.6rem 1rem; color: #374151;">Paramètres inconnus ou mesurés avec imprécision</td>
+                    <td style="padding: 0.6rem 1rem; color: #6b7280;">Masse exacte d'un réservoir, coefficient d'amortissement</td>
+                </tr>
+                <tr style="background: #fafaf9; border-bottom: 1px solid #d1d5db;">
+                    <td style="padding: 0.6rem 1rem; font-weight: bold; color: #7c2d12;">Approximations numériques</td>
+                    <td style="padding: 0.6rem 1rem; color: #374151;">Discrétisation temporelle, troncatures, arrondi flottant</td>
+                    <td style="padding: 0.6rem 1rem; color: #6b7280;">Erreur d'intégration d'Euler, pas de temps trop grand</td>
+                </tr>
+                <tr style="background: #fff7ed; border-bottom: 1px solid #d1d5db;">
+                    <td style="padding: 0.6rem 1rem; font-weight: bold; color: #7c2d12;">Conditions environnementales</td>
+                    <td style="padding: 0.6rem 1rem; color: #374151;">Facteurs externes non modélisés (température ambiante, vibrations…)</td>
+                    <td style="padding: 0.6rem 1rem; color: #6b7280;">Variation de résistance d'un capteur avec la température</td>
+                </tr>
+                <tr style="background: #fafaf9; border-bottom: 1px solid #d1d5db;">
+                    <td style="padding: 0.6rem 1rem; font-weight: bold; color: #7c2d12;">Variabilité des composants</td>
+                    <td style="padding: 0.6rem 1rem; color: #374151;">Dispersions de fabrication, vieillissement, tolérance</td>
+                    <td style="padding: 0.6rem 1rem; color: #6b7280;">±5% sur la valeur d'une résistance ou d'un capteur</td>
+                </tr>
+                <tr style="background: #fff7ed;">
+                    <td style="padding: 0.6rem 1rem; font-weight: bold; color: #7c2d12;">Effets de couplage</td>
+                    <td style="padding: 0.6rem 1rem; color: #374151;">Interactions entre sous-systèmes ignorées lors du découpage</td>
+                    <td style="padding: 0.6rem 1rem; color: #6b7280;">Couplage thermique-mécanique, perturbations électromagnétiques</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>5. Exemple concret : le Full Flight Simulator (FFS)</h3>
+        <p>Le simulateur de vol complet est l'un des exemples les plus élaborés de la problématique de représentativité. Son niveau de fidélité est certifié par les autorités aériennes (EASA, FAA) selon un processus rigoureux.</p>
+
+        <!-- Diagramme FFS -->
+        <div style="overflow-x: auto; padding: 1.5rem 0;">
+            <svg viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg" style="min-width: 660px; max-width: 820px; display: block; margin: auto;">
+                <defs>
+                    <marker id="ffs-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316"/>
+                    </marker>
+                    <marker id="ffs-arrow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
+                    </marker>
+                </defs>
+
+                <!-- Avion réel -->
+                <rect x="20" y="95" width="130" height="55" rx="8" fill="#1c1917" stroke="#f97316" stroke-width="2"/>
+                <text x="85" y="118" fill="#fff7ed" font-family="sans-serif" font-size="13" text-anchor="middle" font-weight="bold">Avion réel</text>
+                <text x="85" y="136" fill="#f97316" font-family="sans-serif" font-size="11" text-anchor="middle">(référence)</text>
+
+                <!-- Flèche vers QTG -->
+                <line x1="150" y1="122" x2="185" y2="122" stroke="#f97316" stroke-width="2" marker-end="url(#ffs-arrow)"/>
+                <text x="167" y="114" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle">Données vol</text>
+
+                <!-- QTG -->
+                <rect x="185" y="80" width="130" height="85" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+                <text x="250" y="103" fill="#7c2d12" font-family="sans-serif" font-size="12" text-anchor="middle" font-weight="bold">QTG</text>
+                <text x="250" y="120" fill="#374151" font-family="sans-serif" font-size="10" text-anchor="middle">Qualification</text>
+                <text x="250" y="134" fill="#374151" font-family="sans-serif" font-size="10" text-anchor="middle">Test Guide</text>
+                <text x="250" y="152" fill="#6b7280" font-family="sans-serif" font-size="9" text-anchor="middle">Cahier des tests</text>
+
+                <!-- Flèche vers critères -->
+                <line x1="315" y1="122" x2="350" y2="100" stroke="#f97316" stroke-width="1.5" marker-end="url(#ffs-arrow)"/>
+                <line x1="315" y1="122" x2="350" y2="155" stroke="#6b7280" stroke-width="1.5" marker-end="url(#ffs-arrow-g)"/>
+
+                <!-- Critères objectifs -->
+                <rect x="350" y="60" width="150" height="65" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+                <text x="425" y="83" fill="#7c2d12" font-family="sans-serif" font-size="12" text-anchor="middle" font-weight="bold">Objectifs</text>
+                <text x="425" y="100" fill="#374151" font-family="sans-serif" font-size="10" text-anchor="middle">Mesures comparées</text>
+                <text x="425" y="115" fill="#6b7280" font-family="sans-serif" font-size="9" text-anchor="middle">courbes réel vs. simulé</text>
+
+                <!-- Critères subjectifs -->
+                <rect x="350" y="140" width="150" height="65" rx="8" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="425" y="163" fill="#374151" font-family="sans-serif" font-size="12" text-anchor="middle" font-weight="bold">Subjectifs</text>
+                <text x="425" y="180" fill="#374151" font-family="sans-serif" font-size="10" text-anchor="middle">Évaluation pilote</text>
+                <text x="425" y="195" fill="#6b7280" font-family="sans-serif" font-size="9" text-anchor="middle">ressenti, maniabilité</text>
+
+                <!-- Flèches vers résultat -->
+                <line x1="500" y1="90" x2="560" y2="122" stroke="#f97316" stroke-width="1.5" marker-end="url(#ffs-arrow)"/>
+                <line x1="500" y1="173" x2="560" y2="140" stroke="#6b7280" stroke-width="1.5" marker-end="url(#ffs-arrow-g)"/>
+
+                <!-- FFS certifié -->
+                <rect x="560" y="88" width="230" height="70" rx="8" fill="#1c1917" stroke="#f97316" stroke-width="2"/>
+                <text x="675" y="111" fill="#fff7ed" font-family="sans-serif" font-size="13" text-anchor="middle" font-weight="bold">FFS Certifié</text>
+                <text x="675" y="128" fill="#f97316" font-family="sans-serif" font-size="11" text-anchor="middle">Level A / B / C / D</text>
+                <text x="675" y="145" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle">(EASA CS-FSTD / FAA AC 120-40)</text>
+
+                <!-- Pilote d'essai -->
+                <rect x="350" y="225" width="150" height="30" rx="6" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="425" y="244" fill="#374151" font-family="sans-serif" font-size="11" text-anchor="middle" font-weight="bold">Pilote d'essai</text>
+                <line x1="425" y1="225" x2="425" y2="205" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#ffs-arrow-g)"/>
+            </svg>
+        </div>
+
+        <ul>
+            <li><strong>FFS (Full Flight Simulator) :</strong> Simulateur de vol complet avec cockpit physique, vérins de mouvement (6 DDL), projection visuelle et simulation sonore. Représentatif jusqu'au niveau D (le plus haut).</li>
+            <li><strong>QTG (Qualification Test Guide) :</strong> Document définissant l'ensemble des tests à effectuer pour qualifier le simulateur. Il liste les manœuvres à reproduire et les tolérances acceptables entre le simulateur et l'avion réel.</li>
+            <li><strong>Critères objectifs :</strong> Comparaison quantitative de courbes enregistrées sur l'avion réel (lors de vols d'essai) et sur le simulateur, pour les mêmes manœuvres (roulis, tangage, vitesse, etc.). L'écart doit rester dans des bandes de tolérance définies.</li>
+            <li><strong>Critères subjectifs :</strong> Évaluation qualitative par un pilote d'essai habilité, qui note le ressenti global du simulateur : comportement aux commandes, retours tactiles, réalisme des pannes. Ces critères capturent ce que les courbes ne peuvent pas mesurer.</li>
+            <li><strong>Pilote d'essai :</strong> Acteur clé de la qualification. Il vole sur l'avion réel <em>et</em> sur le simulateur pour comparer directement les sensations et valider la représentativité subjective.</li>
+        </ul>
+        <p>Ce processus illustre bien que la représentativité est toujours évaluée selon <strong>deux axes complémentaires</strong> : des métriques objectives mesurables et un jugement humain expert — les deux étant nécessaires.</p>
+
+        <h3>6. Gérer la représentativité en pratique</h3>
+        <p>Face à l'impossibilité d'éliminer tous les écarts, la démarche industrielle consiste à :</p>
+        <ul>
+            <li><strong>Définir le besoin de représentativité</strong> avant de construire le modèle : quels comportements doit-il reproduire fidèlement ? Quels phénomènes peut-on négliger ?</li>
+            <li><strong>Valider le modèle</strong> (V&V — Verification &amp; Validation) par comparaison avec des données réelles mesurées sur le banc ou le système cible.</li>
+            <li><strong>Quantifier les incertitudes</strong> par analyse de sensibilité : quels paramètres ont le plus d'impact sur la fidélité ?</li>
+            <li><strong>Documenter les hypothèses</strong> et les limites de validité du modèle, pour éviter toute utilisation hors domaine.</li>
+        </ul>
+    </div>
 </body>
 </html>

@@ -23,6 +23,10 @@
             <li><strong>Shannon-Nyquist :</strong> f<sub>e</sub> ≥ 2·f<sub>max</sub> — le pas de temps doit être au moins deux fois plus fin que la dynamique la plus rapide du signal. En dessous : aliasing (signal fantôme). <em>Analogie : photographier un ventilateur trop lentement — il semble immobile.</em></li>
             <li><strong>Statique vs. dynamique :</strong> statique = pas de mémoire (sortie = f(entrée) instantanée) ; dynamique = état qui évolue dans le temps (équations différentielles, automates).</li>
             <li><strong>Monolithique vs. distribuée :</strong> monolithique = un seul programme sur une machine ; distribuée = plusieurs fédérés synchronisés via middleware (HLA, DIS, FMI). <em>Ex distribué : simulation de mission militaire multi-site.</em></li>
+            <li><strong>Architecture séquentielle :</strong> une tâche à la fois, ordre fixe. Simple, déterministe, mais bloquant. <em>Ex : super-loop bare-metal, automate PLC.</em></li>
+            <li><strong>Architecture synchrone :</strong> horloge commune, toutes les tâches se mettent à jour au même tick. Hypothèse de synchronie : calcul instantané par rapport à la période. <em>Ex : SCADE, LUSTRE, Simulink pas fixe.</em></li>
+            <li><strong>Architecture asynchrone :</strong> tâches indépendantes, communication par files de messages. Risques : race conditions, deadlock → analyse d'ordonnancement (RMA). <em>Ex : RTOS FreeRTOS, CAN multi-ECU.</em></li>
+            <li><strong>Architecture événementielle :</strong> exécution déclenchée par des événements (ISR, messages). Dormant entre deux événements → efficace. Lien direct avec la simulation DES. <em>Ex : interruptions matérielles, FSM, protocoles réseau.</em></li>
         </ul>
     </div>
 
@@ -43,36 +47,36 @@
             <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" class="hil-svg">
                 <defs>
                     <marker id="cls-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
                     </marker>
                 </defs>
 
                 <!-- SIL -->
-                <rect x="20" y="60" width="200" height="100" rx="12" fill="#3b82f6"/>
-                <text x="120" y="100" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="15" font-weight="bold">SIL</text>
-                <text x="120" y="120" text-anchor="middle" fill="#bfdbfe" font-family="sans-serif" font-size="12">Software-in-the-Loop</text>
-                <text x="120" y="140" text-anchor="middle" fill="#bfdbfe" font-family="sans-serif" font-size="11">Code + modèles sur PC</text>
+                <rect x="20" y="60" width="200" height="100" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="1.8"/>
+                <text x="120" y="100" text-anchor="middle" fill="#111827" font-family="sans-serif" font-size="15" font-weight="bold">SIL</text>
+                <text x="120" y="120" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="12">Software-in-the-Loop</text>
+                <text x="120" y="140" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="11">Code + modèles sur PC</text>
 
-                <line x1="230" y1="110" x2="295" y2="110" stroke="#64748b" stroke-width="2" marker-end="url(#cls-arrow)"/>
-                <text x="262" y="103" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="11">+CPU réel</text>
+                <line x1="230" y1="110" x2="295" y2="110" stroke="#6b7280" stroke-width="2" marker-end="url(#cls-arrow)"/>
+                <text x="262" y="103" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="11">+CPU réel</text>
 
                 <!-- PIL -->
-                <rect x="305" y="60" width="200" height="100" rx="12" fill="#f97316"/>
-                <text x="405" y="100" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="15" font-weight="bold">PIL</text>
-                <text x="405" y="120" text-anchor="middle" fill="#fed7aa" font-family="sans-serif" font-size="12">Processor-in-the-Loop</text>
-                <text x="405" y="140" text-anchor="middle" fill="#fed7aa" font-family="sans-serif" font-size="11">Code sur cible réelle</text>
+                <rect x="305" y="60" width="200" height="100" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="1.8"/>
+                <text x="405" y="100" text-anchor="middle" fill="#111827" font-family="sans-serif" font-size="15" font-weight="bold">PIL</text>
+                <text x="405" y="120" text-anchor="middle" fill="#fff7ed" font-family="sans-serif" font-size="12">Processor-in-the-Loop</text>
+                <text x="405" y="140" text-anchor="middle" fill="#fff7ed" font-family="sans-serif" font-size="11">Code sur cible réelle</text>
 
-                <line x1="515" y1="110" x2="580" y2="110" stroke="#64748b" stroke-width="2" marker-end="url(#cls-arrow)"/>
-                <text x="547" y="103" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="11">+HW réel</text>
+                <line x1="515" y1="110" x2="580" y2="110" stroke="#6b7280" stroke-width="2" marker-end="url(#cls-arrow)"/>
+                <text x="547" y="103" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="11">+HW réel</text>
 
                 <!-- HIL -->
-                <rect x="590" y="60" width="200" height="100" rx="12" fill="#10b981"/>
-                <text x="690" y="100" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="15" font-weight="bold">HIL</text>
-                <text x="690" y="120" text-anchor="middle" fill="#a7f3d0" font-family="sans-serif" font-size="12">Hardware-in-the-Loop</text>
-                <text x="690" y="140" text-anchor="middle" fill="#a7f3d0" font-family="sans-serif" font-size="11">Calculateur réel + stimulateurs</text>
+                <rect x="590" y="60" width="200" height="100" rx="12" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="690" y="100" text-anchor="middle" fill="#111827" font-family="sans-serif" font-size="15" font-weight="bold">HIL</text>
+                <text x="690" y="120" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="12">Hardware-in-the-Loop</text>
+                <text x="690" y="140" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="11">Calculateur réel + stimulateurs</text>
 
                 <!-- Légende fidélité -->
-                <text x="450" y="195" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="13">Fidélité et coût croissants →</text>
+                <text x="450" y="195" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="13">Fidélité et coût croissants →</text>
             </svg>
         </div>
 
@@ -123,69 +127,69 @@
             <svg viewBox="0 0 860 240" xmlns="http://www.w3.org/2000/svg" class="schema-svg">
                 <defs>
                     <marker id="sh-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
                     </marker>
                 </defs>
 
-                <text x="430" y="22" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="bold">Critère de Shannon — Bon échantillonnage vs. Aliasing</text>
+                <text x="430" y="22" text-anchor="middle" fill="#111827" font-family="sans-serif" font-size="14" font-weight="bold">Critère de Shannon — Bon échantillonnage vs. Aliasing</text>
 
                 <!-- ===== GAUCHE : bon échantillonnage ===== -->
-                <text x="215" y="45" text-anchor="middle" fill="#15803d" font-family="sans-serif" font-size="12" font-weight="bold">f_e = 4 · f_signal  ✓  (Shannon respecté)</text>
+                <text x="215" y="45" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="12" font-weight="bold">f_e = 4 · f_signal  ✓  (Shannon respecté)</text>
                 <!-- axe -->
-                <line x1="30" y1="140" x2="400" y2="140" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#sh-arrow)"/>
-                <text x="405" y="144" fill="#94a3b8" font-family="sans-serif" font-size="10">t</text>
+                <line x1="30" y1="140" x2="400" y2="140" stroke="#d1d5db" stroke-width="1.5" marker-end="url(#sh-arrow)"/>
+                <text x="405" y="144" fill="#6b7280" font-family="sans-serif" font-size="10">t</text>
                 <!-- signal sinusoïdal original -->
                 <path d="M 40 140 C 60 90, 80 90, 100 140 C 120 190, 140 190, 160 140 C 180 90, 200 90, 220 140 C 240 190, 260 190, 280 140 C 300 90, 320 90, 340 140 C 360 190, 380 190, 395 148"
-                      fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3"/>
+                      fill="none" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5,3"/>
                 <!-- points d'échantillonnage (fe = 4*f, donc 4 points par période) -->
-                <circle cx="40"  cy="140" r="5" fill="#15803d"/>
-                <circle cx="70"  cy="100" r="5" fill="#15803d"/>
-                <circle cx="100" cy="140" r="5" fill="#15803d"/>
-                <circle cx="130" cy="180" r="5" fill="#15803d"/>
-                <circle cx="160" cy="140" r="5" fill="#15803d"/>
-                <circle cx="190" cy="100" r="5" fill="#15803d"/>
-                <circle cx="220" cy="140" r="5" fill="#15803d"/>
-                <circle cx="250" cy="180" r="5" fill="#15803d"/>
-                <circle cx="280" cy="140" r="5" fill="#15803d"/>
-                <circle cx="310" cy="100" r="5" fill="#15803d"/>
-                <circle cx="340" cy="140" r="5" fill="#15803d"/>
-                <circle cx="370" cy="180" r="5" fill="#15803d"/>
+                <circle cx="40"  cy="140" r="5" fill="#374151"/>
+                <circle cx="70"  cy="100" r="5" fill="#374151"/>
+                <circle cx="100" cy="140" r="5" fill="#374151"/>
+                <circle cx="130" cy="180" r="5" fill="#374151"/>
+                <circle cx="160" cy="140" r="5" fill="#374151"/>
+                <circle cx="190" cy="100" r="5" fill="#374151"/>
+                <circle cx="220" cy="140" r="5" fill="#374151"/>
+                <circle cx="250" cy="180" r="5" fill="#374151"/>
+                <circle cx="280" cy="140" r="5" fill="#374151"/>
+                <circle cx="310" cy="100" r="5" fill="#374151"/>
+                <circle cx="340" cy="140" r="5" fill="#374151"/>
+                <circle cx="370" cy="180" r="5" fill="#374151"/>
                 <!-- signal reconstruit (colle au signal) -->
                 <path d="M 40 140 C 55 105, 85 105, 100 140 C 115 175, 145 175, 160 140 C 175 105, 205 105, 220 140 C 235 175, 265 175, 280 140 C 295 105, 325 105, 340 140 C 355 175, 370 175, 375 165"
-                      fill="none" stroke="#15803d" stroke-width="2.5"/>
-                <text x="215" y="215" text-anchor="middle" fill="#15803d" font-family="sans-serif" font-size="11">Signal reconstruit = signal original</text>
+                      fill="none" stroke="#374151" stroke-width="2.5"/>
+                <text x="215" y="215" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="11">Signal reconstruit = signal original</text>
 
                 <!-- séparateur -->
-                <line x1="430" y1="35" x2="430" y2="225" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="430" y1="35" x2="430" y2="225" stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="4,3"/>
 
                 <!-- ===== DROITE : aliasing ===== -->
-                <text x="645" y="45" text-anchor="middle" fill="#dc2626" font-family="sans-serif" font-size="12" font-weight="bold">f_e = 0,8 · f_signal  ✗  (Shannon violé)</text>
+                <text x="645" y="45" text-anchor="middle" fill="#ea580c" font-family="sans-serif" font-size="12" font-weight="bold">f_e = 0,8 · f_signal  ✗  (Shannon violé)</text>
                 <!-- axe -->
-                <line x1="450" y1="140" x2="820" y2="140" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#sh-arrow)"/>
-                <text x="825" y="144" fill="#94a3b8" font-family="sans-serif" font-size="10">t</text>
+                <line x1="450" y1="140" x2="820" y2="140" stroke="#d1d5db" stroke-width="1.5" marker-end="url(#sh-arrow)"/>
+                <text x="825" y="144" fill="#6b7280" font-family="sans-serif" font-size="10">t</text>
                 <!-- signal original -->
                 <path d="M 460 140 C 480 90, 500 90, 520 140 C 540 190, 560 190, 580 140 C 600 90, 620 90, 640 140 C 660 190, 680 190, 700 140 C 720 90, 740 90, 760 140 C 780 190, 800 190, 815 148"
-                      fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3"/>
+                      fill="none" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5,3"/>
                 <!-- points d'échantillonnage (fe < f, sous-échantillonnage) -->
-                <circle cx="460"  cy="140" r="5" fill="#dc2626"/>
-                <circle cx="510"  cy="127" r="5" fill="#dc2626"/>
-                <circle cx="560"  cy="190" r="5" fill="#dc2626"/>
-                <circle cx="610"  cy="110" r="5" fill="#dc2626"/>
-                <circle cx="660"  cy="140" r="5" fill="#dc2626"/>
-                <circle cx="710"  cy="175" r="5" fill="#dc2626"/>
-                <circle cx="760"  cy="140" r="5" fill="#dc2626"/>
-                <circle cx="808"  cy="100" r="5" fill="#dc2626"/>
+                <circle cx="460"  cy="140" r="5" fill="#ea580c"/>
+                <circle cx="510"  cy="127" r="5" fill="#ea580c"/>
+                <circle cx="560"  cy="190" r="5" fill="#ea580c"/>
+                <circle cx="610"  cy="110" r="5" fill="#ea580c"/>
+                <circle cx="660"  cy="140" r="5" fill="#ea580c"/>
+                <circle cx="710"  cy="175" r="5" fill="#ea580c"/>
+                <circle cx="760"  cy="140" r="5" fill="#ea580c"/>
+                <circle cx="808"  cy="100" r="5" fill="#ea580c"/>
                 <!-- signal reconstruit (basse fréquence fantôme = aliasing) -->
                 <path d="M 460 140 C 490 132, 535 195, 560 190 C 585 185, 635 105, 660 140 C 685 175, 730 178, 760 140 C 775 120, 800 100, 808 100"
-                      fill="none" stroke="#dc2626" stroke-width="2.5"/>
-                <text x="645" y="215" text-anchor="middle" fill="#dc2626" font-family="sans-serif" font-size="11">Signal reconstruit ≠ original (fréquence fantôme)</text>
+                      fill="none" stroke="#ea580c" stroke-width="2.5"/>
+                <text x="645" y="215" text-anchor="middle" fill="#ea580c" font-family="sans-serif" font-size="11">Signal reconstruit ≠ original (fréquence fantôme)</text>
 
                 <!-- légende -->
-                <line x1="30" y1="228" x2="60" y2="228" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3"/>
-                <text x="65" y="232" fill="#94a3b8" font-family="sans-serif" font-size="10">Signal original</text>
-                <line x1="150" y1="228" x2="180" y2="228" stroke="#0f172a" stroke-width="2"/>
-                <circle cx="165" cy="228" r="4" fill="#15803d"/>
-                <text x="185" y="232" fill="#0f172a" font-family="sans-serif" font-size="10">Signal reconstruit / points d'échantillonnage</text>
+                <line x1="30" y1="228" x2="60" y2="228" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5,3"/>
+                <text x="65" y="232" fill="#6b7280" font-family="sans-serif" font-size="10">Signal original</text>
+                <line x1="150" y1="228" x2="180" y2="228" stroke="#111827" stroke-width="2"/>
+                <circle cx="165" cy="228" r="4" fill="#374151"/>
+                <text x="185" y="232" fill="#111827" font-family="sans-serif" font-size="10">Signal reconstruit / points d'échantillonnage</text>
             </svg>
         </div>
 
@@ -197,36 +201,36 @@
             <svg viewBox="0 0 960 260" xmlns="http://www.w3.org/2000/svg" class="time-paradigms-svg">
                 <defs>
                     <marker id="tp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
                     </marker>
                 </defs>
 
                 <!-- Axe du temps partagé -->
-                <text x="480" y="30" text-anchor="middle" fill="#334155" font-family="sans-serif" font-size="14" font-weight="600">Représentation du temps simulé</text>
+                <text x="480" y="30" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="14" font-weight="600">Représentation du temps simulé</text>
 
                 <!-- === Événements discrets === -->
-                <text x="160" y="60" text-anchor="middle" fill="#3b82f6" font-family="sans-serif" font-size="13" font-weight="bold">Événements discrets</text>
+                <text x="160" y="60" text-anchor="middle" fill="#fff7ed" stroke="#f97316" stroke-width="1.8" font-family="sans-serif" font-size="13" font-weight="bold">Événements discrets</text>
                 <!-- axe -->
-                <line x1="20" y1="110" x2="300" y2="110" stroke="#cbd5e1" stroke-width="2" marker-end="url(#tp-arrow)"/>
-                <text x="305" y="114" fill="#94a3b8" font-family="sans-serif" font-size="11">t</text>
+                <line x1="20" y1="110" x2="300" y2="110" stroke="#d1d5db" stroke-width="2" marker-end="url(#tp-arrow)"/>
+                <text x="305" y="114" fill="#6b7280" font-family="sans-serif" font-size="11">t</text>
                 <!-- événements -->
-                <line x1="60"  y1="110" x2="60"  y2="80" stroke="#3b82f6" stroke-width="2.5"/>
-                <circle cx="60"  cy="78" r="5" fill="#3b82f6"/>
-                <line x1="120" y1="110" x2="120" y2="80" stroke="#3b82f6" stroke-width="2.5"/>
-                <circle cx="120" cy="78" r="5" fill="#3b82f6"/>
-                <line x1="200" y1="110" x2="200" y2="80" stroke="#3b82f6" stroke-width="2.5"/>
-                <circle cx="200" cy="78" r="5" fill="#3b82f6"/>
-                <line x1="260" y1="110" x2="260" y2="80" stroke="#3b82f6" stroke-width="2.5"/>
-                <circle cx="260" cy="78" r="5" fill="#3b82f6"/>
+                <line x1="60"  y1="110" x2="60"  y2="80" stroke="#f97316" stroke-width="2.5"/>
+                <circle cx="60"  cy="78" r="5" fill="#fff7ed" stroke="#f97316" stroke-width="1.8"/>
+                <line x1="120" y1="110" x2="120" y2="80" stroke="#f97316" stroke-width="2.5"/>
+                <circle cx="120" cy="78" r="5" fill="#fff7ed" stroke="#f97316" stroke-width="1.8"/>
+                <line x1="200" y1="110" x2="200" y2="80" stroke="#f97316" stroke-width="2.5"/>
+                <circle cx="200" cy="78" r="5" fill="#fff7ed" stroke="#f97316" stroke-width="1.8"/>
+                <line x1="260" y1="110" x2="260" y2="80" stroke="#f97316" stroke-width="2.5"/>
+                <circle cx="260" cy="78" r="5" fill="#fff7ed" stroke="#f97316" stroke-width="1.8"/>
                 <!-- légende -->
-                <text x="160" y="145" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="11">t avance par sauts irréguliers</text>
-                <text x="160" y="160" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="11">CAN, AFDX, RTOS</text>
+                <text x="160" y="145" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="11">t avance par sauts irréguliers</text>
+                <text x="160" y="160" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="11">CAN, AFDX, RTOS</text>
 
                 <!-- === Périodique === -->
                 <text x="480" y="60" text-anchor="middle" fill="#f97316" font-family="sans-serif" font-size="13" font-weight="bold">Périodique (pas fixe)</text>
                 <!-- axe -->
-                <line x1="340" y1="110" x2="620" y2="110" stroke="#cbd5e1" stroke-width="2" marker-end="url(#tp-arrow)"/>
-                <text x="625" y="114" fill="#94a3b8" font-family="sans-serif" font-size="11">t</text>
+                <line x1="340" y1="110" x2="620" y2="110" stroke="#d1d5db" stroke-width="2" marker-end="url(#tp-arrow)"/>
+                <text x="625" y="114" fill="#6b7280" font-family="sans-serif" font-size="11">t</text>
                 <!-- ticks uniformes -->
                 <line x1="370" y1="110" x2="370" y2="85" stroke="#f97316" stroke-width="2"/>
                 <line x1="410" y1="110" x2="410" y2="85" stroke="#f97316" stroke-width="2"/>
@@ -238,31 +242,31 @@
                 <line x1="370" y1="75" x2="410" y2="75" stroke="#f97316" stroke-width="1.5"/>
                 <text x="390" y="70" text-anchor="middle" fill="#f97316" font-family="sans-serif" font-size="10">Δt</text>
                 <!-- légende -->
-                <text x="480" y="145" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="11">t avance par pas constants Δt</text>
-                <text x="480" y="160" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="11">HIL, Simulink pas fixe, loi de commande</text>
+                <text x="480" y="145" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="11">t avance par pas constants Δt</text>
+                <text x="480" y="160" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="11">HIL, Simulink pas fixe, loi de commande</text>
 
                 <!-- === Continu === -->
-                <text x="800" y="60" text-anchor="middle" fill="#10b981" font-family="sans-serif" font-size="13" font-weight="bold">Continu (ODE/DAE)</text>
+                <text x="800" y="60" text-anchor="middle" fill="#f1f5f9" stroke="#374151" stroke-width="1.5" font-family="sans-serif" font-size="13" font-weight="bold">Continu (ODE/DAE)</text>
                 <!-- axe -->
-                <line x1="660" y1="110" x2="940" y2="110" stroke="#cbd5e1" stroke-width="2" marker-end="url(#tp-arrow)"/>
-                <text x="945" y="114" fill="#94a3b8" font-family="sans-serif" font-size="11">t</text>
+                <line x1="660" y1="110" x2="940" y2="110" stroke="#d1d5db" stroke-width="2" marker-end="url(#tp-arrow)"/>
+                <text x="945" y="114" fill="#6b7280" font-family="sans-serif" font-size="11">t</text>
                 <!-- courbe continue -->
-                <path d="M 680 105 Q 710 70 750 95 Q 790 120 830 80 Q 860 50 900 90" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M 680 105 Q 710 70 750 95 Q 790 120 830 80 Q 860 50 900 90" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
                 <!-- petits points de solveur (pas variable) -->
-                <circle cx="680" cy="105" r="3.5" fill="#10b981"/>
-                <circle cx="710" cy="80"  r="3.5" fill="#10b981"/>
-                <circle cx="740" cy="92"  r="3.5" fill="#10b981"/>
-                <circle cx="770" cy="108" r="3.5" fill="#10b981"/>
-                <circle cx="800" cy="90"  r="3.5" fill="#10b981"/>
-                <circle cx="840" cy="70"  r="3.5" fill="#10b981"/>
-                <circle cx="900" cy="90"  r="3.5" fill="#10b981"/>
+                <circle cx="680" cy="105" r="3.5" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <circle cx="710" cy="80"  r="3.5" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <circle cx="740" cy="92"  r="3.5" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <circle cx="770" cy="108" r="3.5" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <circle cx="800" cy="90"  r="3.5" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <circle cx="840" cy="70"  r="3.5" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <circle cx="900" cy="90"  r="3.5" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
                 <!-- légende -->
-                <text x="800" y="145" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="11">t continu, pas adaptatif (solveur ODE)</text>
-                <text x="800" y="160" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="11">CFD, dynamique de vol, thermique</text>
+                <text x="800" y="145" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="11">t continu, pas adaptatif (solveur ODE)</text>
+                <text x="800" y="160" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="11">CFD, dynamique de vol, thermique</text>
 
                 <!-- Ligne de séparation visuelle -->
-                <line x1="325" y1="50" x2="325" y2="175" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4,3"/>
-                <line x1="645" y1="50" x2="645" y2="175" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="325" y1="50" x2="325" y2="175" stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="645" y1="50" x2="645" y2="175" stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="4,3"/>
             </svg>
         </div>
 
@@ -289,54 +293,54 @@
             <svg viewBox="0 0 740 200" xmlns="http://www.w3.org/2000/svg" class="schema-svg">
                 <defs>
                     <marker id="sd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
                     </marker>
                 </defs>
-                <text x="370" y="22" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="bold">Simulation statique vs. dynamique</text>
+                <text x="370" y="22" text-anchor="middle" fill="#111827" font-family="sans-serif" font-size="14" font-weight="bold">Simulation statique vs. dynamique</text>
 
                 <!-- STATIQUE -->
-                <text x="185" y="50" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="12" font-weight="bold">STATIQUE</text>
+                <text x="185" y="50" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="12" font-weight="bold">STATIQUE</text>
                 <!-- Entrée -->
-                <rect x="20" y="80" width="90" height="40" rx="8" fill="#e2e8f0"/>
-                <text x="65" y="105" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="11">Entrées</text>
+                <rect x="20" y="80" width="90" height="40" rx="8" fill="#d1d5db"/>
+                <text x="65" y="105" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="11">Entrées</text>
                 <!-- flèche -->
-                <line x1="110" y1="100" x2="145" y2="100" stroke="#64748b" stroke-width="2" marker-end="url(#sd-arrow)"/>
+                <line x1="110" y1="100" x2="145" y2="100" stroke="#6b7280" stroke-width="2" marker-end="url(#sd-arrow)"/>
                 <!-- Modèle -->
-                <rect x="150" y="70" width="110" height="60" rx="8" fill="#475569"/>
-                <text x="205" y="98" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="11" font-weight="bold">Modèle f(x)</text>
-                <text x="205" y="115" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="10">pas de mémoire</text>
+                <rect x="150" y="70" width="110" height="60" rx="8" fill="#374151"/>
+                <text x="205" y="98" text-anchor="middle" fill="#111827" font-family="sans-serif" font-size="11" font-weight="bold">Modèle f(x)</text>
+                <text x="205" y="115" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">pas de mémoire</text>
                 <!-- flèche -->
-                <line x1="260" y1="100" x2="295" y2="100" stroke="#64748b" stroke-width="2" marker-end="url(#sd-arrow)"/>
+                <line x1="260" y1="100" x2="295" y2="100" stroke="#6b7280" stroke-width="2" marker-end="url(#sd-arrow)"/>
                 <!-- Sortie -->
-                <rect x="300" y="80" width="90" height="40" rx="8" fill="#e2e8f0"/>
-                <text x="345" y="105" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="11">Sorties</text>
+                <rect x="300" y="80" width="90" height="40" rx="8" fill="#d1d5db"/>
+                <text x="345" y="105" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="11">Sorties</text>
                 <!-- légende -->
-                <text x="185" y="165" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="11">Sortie = f(Entrées)</text>
-                <text x="185" y="182" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="10">Ex : bilan stationnaire, table de vérité</text>
+                <text x="185" y="165" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="11">Sortie = f(Entrées)</text>
+                <text x="185" y="182" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="10">Ex : bilan stationnaire, table de vérité</text>
 
                 <!-- séparateur -->
-                <line x1="400" y1="40" x2="400" y2="190" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="400" y1="40" x2="400" y2="190" stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="4,3"/>
 
                 <!-- DYNAMIQUE -->
-                <text x="570" y="50" text-anchor="middle" fill="#1d4ed8" font-family="sans-serif" font-size="12" font-weight="bold">DYNAMIQUE</text>
+                <text x="570" y="50" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="12" font-weight="bold">DYNAMIQUE</text>
                 <!-- Entrée -->
-                <rect x="420" y="80" width="80" height="40" rx="8" fill="#dbeafe"/>
-                <text x="460" y="105" text-anchor="middle" fill="#1d4ed8" font-family="sans-serif" font-size="11">Entrées</text>
+                <rect x="420" y="80" width="80" height="40" rx="8" fill="#f1f5f9"/>
+                <text x="460" y="105" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="11">Entrées</text>
                 <!-- flèche vers modèle -->
-                <line x1="500" y1="100" x2="530" y2="100" stroke="#64748b" stroke-width="2" marker-end="url(#sd-arrow)"/>
+                <line x1="500" y1="100" x2="530" y2="100" stroke="#6b7280" stroke-width="2" marker-end="url(#sd-arrow)"/>
                 <!-- Modèle (avec état) -->
-                <rect x="535" y="65" width="110" height="70" rx="8" fill="#1d4ed8"/>
-                <text x="590" y="92" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="11" font-weight="bold">Modèle + État</text>
-                <text x="590" y="108" text-anchor="middle" fill="#bfdbfe" font-family="sans-serif" font-size="10">dx/dt = f(x, u)</text>
-                <text x="590" y="123" text-anchor="middle" fill="#bfdbfe" font-family="sans-serif" font-size="10">mémoire interne</text>
+                <rect x="535" y="65" width="110" height="70" rx="8" fill="#374151"/>
+                <text x="590" y="92" text-anchor="middle" fill="#111827" font-family="sans-serif" font-size="11" font-weight="bold">Modèle + État</text>
+                <text x="590" y="108" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="10">dx/dt = f(x, u)</text>
+                <text x="590" y="123" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="10">mémoire interne</text>
                 <!-- boucle retour état -->
-                <path d="M 590 135 Q 590 158 560 158 Q 535 158 535 145" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#sd-arrow)"/>
-                <text x="570" y="173" text-anchor="middle" fill="#60a5fa" font-family="sans-serif" font-size="10">état(t) → état(t+Δt)</text>
+                <path d="M 590 135 Q 590 158 560 158 Q 535 158 535 145" fill="none" stroke="#f97316" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#sd-arrow)"/>
+                <text x="570" y="173" text-anchor="middle" fill="#f97316" font-family="sans-serif" font-size="10">état(t) → état(t+Δt)</text>
                 <!-- flèche sortie -->
-                <line x1="645" y1="100" x2="675" y2="100" stroke="#64748b" stroke-width="2" marker-end="url(#sd-arrow)"/>
+                <line x1="645" y1="100" x2="675" y2="100" stroke="#6b7280" stroke-width="2" marker-end="url(#sd-arrow)"/>
                 <!-- Sortie -->
-                <rect x="678" y="80" width="50" height="40" rx="8" fill="#dbeafe"/>
-                <text x="703" y="105" text-anchor="middle" fill="#1d4ed8" font-family="sans-serif" font-size="11">Sorties</text>
+                <rect x="678" y="80" width="50" height="40" rx="8" fill="#f1f5f9"/>
+                <text x="703" y="105" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="11">Sorties</text>
             </svg>
         </div>
 
@@ -364,70 +368,264 @@
             <svg viewBox="0 0 820 230" xmlns="http://www.w3.org/2000/svg" class="schema-svg">
                 <defs>
                     <marker id="md-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
                     </marker>
                     <marker id="md-arrow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#15803d"/>
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#374151"/>
                     </marker>
                 </defs>
-                <text x="410" y="22" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="bold">Simulation monolithique vs. distribuée</text>
+                <text x="410" y="22" text-anchor="middle" fill="#111827" font-family="sans-serif" font-size="14" font-weight="bold">Simulation monolithique vs. distribuée</text>
 
                 <!-- ===== MONOLITHIQUE ===== -->
-                <text x="175" y="48" text-anchor="middle" fill="#92400e" font-family="sans-serif" font-size="12" font-weight="bold">MONOLITHIQUE</text>
+                <text x="175" y="48" text-anchor="middle" fill="#7c2d12" font-family="sans-serif" font-size="12" font-weight="bold">MONOLITHIQUE</text>
                 <!-- Gros bloc unique -->
-                <rect x="30" y="60" width="290" height="130" rx="12" fill="#fef9c3" stroke="#fde68a" stroke-width="2"/>
-                <text x="175" y="85" text-anchor="middle" fill="#92400e" font-family="sans-serif" font-size="11" font-weight="bold">Simulateur unique</text>
+                <rect x="30" y="60" width="290" height="130" rx="12" fill="#ffffff" stroke="#fff7ed" stroke-width="2"/>
+                <text x="175" y="85" text-anchor="middle" fill="#7c2d12" font-family="sans-serif" font-size="11" font-weight="bold">Simulateur unique</text>
                 <!-- sous-modèles internes -->
-                <rect x="50"  y="95" width="70" height="40" rx="6" fill="#fde68a"/>
-                <text x="85"  y="119" text-anchor="middle" fill="#78350f" font-family="sans-serif" font-size="10">Mécanique</text>
-                <rect x="140" y="95" width="70" height="40" rx="6" fill="#fde68a"/>
-                <text x="175" y="119" text-anchor="middle" fill="#78350f" font-family="sans-serif" font-size="10">Commande</text>
-                <rect x="230" y="95" width="70" height="40" rx="6" fill="#fde68a"/>
-                <text x="265" y="119" text-anchor="middle" fill="#78350f" font-family="sans-serif" font-size="10">Capteurs</text>
+                <rect x="50"  y="95" width="70" height="40" rx="6" fill="#fff7ed"/>
+                <text x="85"  y="119" text-anchor="middle" fill="#7c2d12" font-family="sans-serif" font-size="10">Mécanique</text>
+                <rect x="140" y="95" width="70" height="40" rx="6" fill="#fff7ed"/>
+                <text x="175" y="119" text-anchor="middle" fill="#7c2d12" font-family="sans-serif" font-size="10">Commande</text>
+                <rect x="230" y="95" width="70" height="40" rx="6" fill="#fff7ed"/>
+                <text x="265" y="119" text-anchor="middle" fill="#7c2d12" font-family="sans-serif" font-size="10">Capteurs</text>
                 <!-- flèches internes -->
-                <line x1="120" y1="115" x2="138" y2="115" stroke="#92400e" stroke-width="1.5" marker-end="url(#md-arrow)"/>
-                <line x1="210" y1="115" x2="228" y2="115" stroke="#92400e" stroke-width="1.5" marker-end="url(#md-arrow)"/>
-                <text x="175" y="160" text-anchor="middle" fill="#92400e" font-family="sans-serif" font-size="10">Mémoire partagée — pas de réseau</text>
-                <text x="175" y="178" text-anchor="middle" fill="#a16207" font-family="sans-serif" font-size="10">✓ Simple  ✓ Déterministe  ✗ Limité en taille</text>
+                <line x1="120" y1="115" x2="138" y2="115" stroke="#7c2d12" stroke-width="1.5" marker-end="url(#md-arrow)"/>
+                <line x1="210" y1="115" x2="228" y2="115" stroke="#7c2d12" stroke-width="1.5" marker-end="url(#md-arrow)"/>
+                <text x="175" y="160" text-anchor="middle" fill="#7c2d12" font-family="sans-serif" font-size="10">Mémoire partagée — pas de réseau</text>
+                <text x="175" y="178" text-anchor="middle" fill="#ea580c" font-family="sans-serif" font-size="10">✓ Simple  ✓ Déterministe  ✗ Limité en taille</text>
 
                 <!-- séparateur -->
-                <line x1="410" y1="40" x2="410" y2="210" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="410" y1="40" x2="410" y2="210" stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="4,3"/>
 
                 <!-- ===== DISTRIBUÉE ===== -->
-                <text x="615" y="48" text-anchor="middle" fill="#15803d" font-family="sans-serif" font-size="12" font-weight="bold">DISTRIBUÉE (ex: HLA)</text>
+                <text x="615" y="48" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="12" font-weight="bold">DISTRIBUÉE (ex: HLA)</text>
                 <!-- Fédéré 1 -->
-                <rect x="430" y="65" width="100" height="50" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
-                <text x="480" y="87" text-anchor="middle" fill="#15803d" font-family="sans-serif" font-size="10" font-weight="bold">Fédéré 1</text>
-                <text x="480" y="104" text-anchor="middle" fill="#166534" font-family="sans-serif" font-size="9">Radar (Machine A)</text>
+                <rect x="430" y="65" width="100" height="50" rx="8" fill="#f1f5f9" stroke="#f1f5f9" stroke-width="1.5"/>
+                <text x="480" y="87" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="10" font-weight="bold">Fédéré 1</text>
+                <text x="480" y="104" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="9">Radar (Machine A)</text>
 
                 <!-- Fédéré 2 -->
-                <rect x="660" y="65" width="100" height="50" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
-                <text x="710" y="87" text-anchor="middle" fill="#15803d" font-family="sans-serif" font-size="10" font-weight="bold">Fédéré 2</text>
-                <text x="710" y="104" text-anchor="middle" fill="#166534" font-family="sans-serif" font-size="9">Avion (Machine B)</text>
+                <rect x="660" y="65" width="100" height="50" rx="8" fill="#f1f5f9" stroke="#f1f5f9" stroke-width="1.5"/>
+                <text x="710" y="87" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="10" font-weight="bold">Fédéré 2</text>
+                <text x="710" y="104" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="9">Avion (Machine B)</text>
 
                 <!-- Fédéré 3 -->
-                <rect x="545" y="155" width="110" height="50" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
-                <text x="600" y="177" text-anchor="middle" fill="#15803d" font-family="sans-serif" font-size="10" font-weight="bold">Fédéré 3</text>
-                <text x="600" y="193" text-anchor="middle" fill="#166534" font-family="sans-serif" font-size="9">Base sol (Machine C)</text>
+                <rect x="545" y="155" width="110" height="50" rx="8" fill="#f1f5f9" stroke="#f1f5f9" stroke-width="1.5"/>
+                <text x="600" y="177" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="10" font-weight="bold">Fédéré 3</text>
+                <text x="600" y="193" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="9">Base sol (Machine C)</text>
 
                 <!-- RTI/Middleware au centre -->
-                <ellipse cx="600" cy="110" rx="50" ry="30" fill="#15803d" opacity="0.15" stroke="#15803d" stroke-width="1.5"/>
-                <text x="600" y="107" text-anchor="middle" fill="#14532d" font-family="sans-serif" font-size="10" font-weight="bold">RTI</text>
-                <text x="600" y="121" text-anchor="middle" fill="#14532d" font-family="sans-serif" font-size="9">HLA Middleware</text>
+                <ellipse cx="600" cy="110" rx="50" ry="30" fill="#374151" opacity="0.15" stroke="#374151" stroke-width="1.5"/>
+                <text x="600" y="107" text-anchor="middle" fill="#fff7ed" font-family="sans-serif" font-size="10" font-weight="bold">RTI</text>
+                <text x="600" y="121" text-anchor="middle" fill="#fff7ed" font-family="sans-serif" font-size="9">HLA Middleware</text>
 
                 <!-- flèches fédérés ↔ RTI -->
-                <line x1="530" y1="103" x2="552" y2="108" stroke="#15803d" stroke-width="1.5" marker-end="url(#md-arrow-g)"/>
-                <line x1="552" y1="112" x2="530" y2="117" stroke="#15803d" stroke-width="1.5" marker-end="url(#md-arrow-g)"/>
-                <line x1="648" y1="108" x2="670" y2="103" stroke="#15803d" stroke-width="1.5" marker-end="url(#md-arrow-g)"/>
-                <line x1="670" y1="117" x2="648" y2="112" stroke="#15803d" stroke-width="1.5" marker-end="url(#md-arrow-g)"/>
-                <line x1="600" y1="140" x2="600" y2="153" stroke="#15803d" stroke-width="1.5" marker-end="url(#md-arrow-g)"/>
-                <line x1="590" y1="153" x2="590" y2="140" stroke="#15803d" stroke-width="1.5" marker-end="url(#md-arrow-g)"/>
+                <line x1="530" y1="103" x2="552" y2="108" stroke="#374151" stroke-width="1.5" marker-end="url(#md-arrow-g)"/>
+                <line x1="552" y1="112" x2="530" y2="117" stroke="#374151" stroke-width="1.5" marker-end="url(#md-arrow-g)"/>
+                <line x1="648" y1="108" x2="670" y2="103" stroke="#374151" stroke-width="1.5" marker-end="url(#md-arrow-g)"/>
+                <line x1="670" y1="117" x2="648" y2="112" stroke="#374151" stroke-width="1.5" marker-end="url(#md-arrow-g)"/>
+                <line x1="600" y1="140" x2="600" y2="153" stroke="#374151" stroke-width="1.5" marker-end="url(#md-arrow-g)"/>
+                <line x1="590" y1="153" x2="590" y2="140" stroke="#374151" stroke-width="1.5" marker-end="url(#md-arrow-g)"/>
 
-                <text x="600" y="220" text-anchor="middle" fill="#166534" font-family="sans-serif" font-size="10">✓ Scalable  ✓ Multi-équipe  ✗ Synchronisation complexe</text>
+                <text x="600" y="220" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="10">✓ Scalable  ✓ Multi-équipe  ✗ Synchronisation complexe</text>
             </svg>
         </div>
 
-        <h3>7. Vue d'ensemble et complémentarité</h3>
+        <h3>7. Architectures d'exécution : séquentielle, synchrone, asynchrone, événementielle</h3>
+        <p>Un troisième axe orthogonal décrit <strong>comment les traitements sont ordonnés et déclenchés</strong> dans le système embarqué — et donc ce que le simulateur doit reproduire fidèlement pour valider le comportement réel.</p>
+
+        <div class="exec-arch-grid">
+
+            <div class="arch-card arch-seq">
+                <h4>Séquentielle</h4>
+                <p>Les tâches s'exécutent <strong>l'une après l'autre</strong>, dans un ordre déterministe et fixe. Aucune exécution parallèle. Simple à analyser, sans risque de concurrence.</p>
+                <p><strong>Structure typique :</strong> super-loop sur microcontrôleur — <code>while(1) { lire(); calculer(); écrire(); }</code></p>
+                <p><strong>Limite :</strong> si une tâche est lente, tout le système est bloqué. Inadapté aux systèmes avec des dynamiques très différentes.</p>
+                <p><em>Ex : capteur de température simple, API PLC, firmware bare-metal.</em></p>
+            </div>
+
+            <div class="arch-card arch-sync">
+                <h4>Synchrone</h4>
+                <p>L'exécution est cadencée par une <strong>horloge commune</strong>. À chaque tick, tous les composants se mettent à jour simultanément. C'est le modèle réactif synchrone.</p>
+                <p><strong>Hypothèse de synchronie :</strong> les calculs sont considérés instantanés par rapport à la période — une approximation valide si la WCET est bien inférieure à la période.</p>
+                <p><strong>Langages synchrones :</strong> LUSTRE, SCADE (avionique), Esterel — garantissent le déterminisme et permettent la preuve formelle.</p>
+                <p><em>Ex : loi de commande de vol à 100 Hz, filtre de Kalman périodique, génération de code Simulink.</em></p>
+            </div>
+
+            <div class="arch-card arch-async">
+                <h4>Asynchrone</h4>
+                <p>Les composants s'exécutent <strong>indépendamment</strong>, sans horloge commune. Ils communiquent via des files de messages (mailbox, FIFO, queues) — le producteur n'attend pas le consommateur.</p>
+                <p><strong>Avantage :</strong> découplage temporel, meilleure utilisation du CPU via un RTOS préemptif. Permet des priorités différentes par tâche.</p>
+                <p><strong>Risques :</strong> conditions de course (<em>race conditions</em>), interblocage (<em>deadlock</em>), gigue sur les latences → nécessite une analyse d'ordonnancement (RMA, EDF).</p>
+                <p><em>Ex : RTOS FreeRTOS multi-tâches, communication CAN entre ECUs, partitions ARINC 653.</em></p>
+            </div>
+
+            <div class="arch-card arch-event">
+                <h4>Événementielle</h4>
+                <p>L'exécution est <strong>déclenchée par des événements</strong> — interruptions matérielles, messages, signaux, changements d'état — plutôt que par une horloge. La tâche est dormante jusqu'à l'occurrence.</p>
+                <p><strong>Avantages :</strong> très efficace énergétiquement (pas de polling), réactif, s'adapte naturellement aux systèmes à taux d'événements variable.</p>
+                <p><strong>Lien avec DES :</strong> la simulation à événements discrets est la transposition formelle de ce paradigme — le temps avance de front d'événement en front d'événement.</p>
+                <p><em>Ex : ISR (Interrupt Service Routine), protocole CAN (arbitrage par événement), automate FSM, ReactiveX.</em></p>
+            </div>
+
+        </div>
+
+        <!-- Schéma comparatif des 4 architectures -->
+        <div class="schema-container">
+            <svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" class="schema-svg" style="min-width:780px">
+                <defs>
+                    <marker id="ea-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
+                    </marker>
+                    <marker id="ea-arr-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316"/>
+                    </marker>
+                </defs>
+
+                <text x="480" y="22" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="14" font-weight="600">Architectures d'exécution — comparaison temporelle</text>
+
+                <!-- ===== SÉQUENTIELLE ===== -->
+                <text x="120" y="50" text-anchor="middle" fill="#f97316" font-family="sans-serif" font-size="12" font-weight="bold">Séquentielle</text>
+                <!-- axe temps -->
+                <line x1="20" y1="110" x2="220" y2="110" stroke="#374151" stroke-width="1.5" marker-end="url(#ea-arr)"/>
+                <text x="225" y="114" fill="#6b7280" font-family="sans-serif" font-size="10">t</text>
+                <!-- T1 -->
+                <rect x="25" y="75" width="45" height="30" rx="4" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+                <text x="47" y="95" text-anchor="middle" fill="#7c2d12" font-family="sans-serif" font-size="10" font-weight="bold">T1</text>
+                <!-- T2 -->
+                <rect x="72" y="75" width="45" height="30" rx="4" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+                <text x="94" y="95" text-anchor="middle" fill="#7c2d12" font-family="sans-serif" font-size="10" font-weight="bold">T2</text>
+                <!-- T3 -->
+                <rect x="119" y="75" width="45" height="30" rx="4" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+                <text x="141" y="95" text-anchor="middle" fill="#7c2d12" font-family="sans-serif" font-size="10" font-weight="bold">T3</text>
+                <!-- T1 again -->
+                <rect x="166" y="75" width="45" height="30" rx="4" fill="#fff7ed" stroke="#f97316" stroke-width="1.5" opacity="0.5"/>
+                <text x="188" y="95" text-anchor="middle" fill="#7c2d12" font-family="sans-serif" font-size="10">T1…</text>
+                <text x="120" y="145" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="11">Une tâche à la fois</text>
+                <text x="120" y="160" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="10">ordre fixe, déterministe</text>
+
+                <!-- ===== SYNCHRONE ===== -->
+                <text x="360" y="50" text-anchor="middle" fill="#f97316" font-family="sans-serif" font-size="12" font-weight="bold">Synchrone</text>
+                <!-- horloge -->
+                <line x1="260" y1="110" x2="460" y2="110" stroke="#374151" stroke-width="1.5" marker-end="url(#ea-arr)"/>
+                <text x="465" y="114" fill="#6b7280" font-family="sans-serif" font-size="10">t</text>
+                <!-- ticks horloge -->
+                <line x1="290" y1="110" x2="290" y2="65" stroke="#f97316" stroke-width="1.5" stroke-dasharray="3,2"/>
+                <line x1="340" y1="110" x2="340" y2="65" stroke="#f97316" stroke-width="1.5" stroke-dasharray="3,2"/>
+                <line x1="390" y1="110" x2="390" y2="65" stroke="#f97316" stroke-width="1.5" stroke-dasharray="3,2"/>
+                <line x1="440" y1="110" x2="440" y2="65" stroke="#f97316" stroke-width="1.5" stroke-dasharray="3,2"/>
+                <!-- tâches au tick (toutes ensemble) -->
+                <rect x="292" y="68" width="44" height="14" rx="3" fill="#fff7ed" stroke="#f97316" stroke-width="1.2"/>
+                <text x="314" y="79" text-anchor="middle" fill="#7c2d12" font-family="sans-serif" font-size="9">T1 T2 T3</text>
+                <rect x="342" y="68" width="44" height="14" rx="3" fill="#fff7ed" stroke="#f97316" stroke-width="1.2"/>
+                <text x="364" y="79" text-anchor="middle" fill="#7c2d12" font-family="sans-serif" font-size="9">T1 T2 T3</text>
+                <rect x="392" y="68" width="44" height="14" rx="3" fill="#fff7ed" stroke="#f97316" stroke-width="1.2"/>
+                <text x="414" y="79" text-anchor="middle" fill="#7c2d12" font-family="sans-serif" font-size="9">T1 T2 T3</text>
+                <!-- label Δt -->
+                <line x1="290" y1="57" x2="340" y2="57" stroke="#f97316" stroke-width="1"/>
+                <text x="315" y="52" text-anchor="middle" fill="#f97316" font-family="sans-serif" font-size="10">Δt</text>
+                <text x="360" y="145" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="11">Horloge commune</text>
+                <text x="360" y="160" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="10">tous au même rythme (SCADE, Simulink)</text>
+
+                <!-- séparateurs verticaux -->
+                <line x1="240" y1="40" x2="240" y2="180" stroke="#374151" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+                <line x1="480" y1="40" x2="480" y2="180" stroke="#374151" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+                <line x1="720" y1="40" x2="720" y2="180" stroke="#374151" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+
+                <!-- ===== ASYNCHRONE ===== -->
+                <text x="600" y="50" text-anchor="middle" fill="#f97316" font-family="sans-serif" font-size="12" font-weight="bold">Asynchrone</text>
+                <!-- axe -->
+                <line x1="490" y1="110" x2="710" y2="110" stroke="#374151" stroke-width="1.5" marker-end="url(#ea-arr)"/>
+                <text x="715" y="114" fill="#6b7280" font-family="sans-serif" font-size="10">t</text>
+                <!-- Tâche A -->
+                <line x1="490" y1="80" x2="710" y2="80" stroke="#374151" stroke-width="0.8" stroke-dasharray="2,2" opacity="0.4"/>
+                <rect x="495" y="68" width="50" height="18" rx="3" fill="#f1f5f9" stroke="#374151" stroke-width="1.2"/>
+                <text x="520" y="81" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="9" font-weight="bold">T-A</text>
+                <rect x="590" y="68" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#374151" stroke-width="1.2"/>
+                <text x="607" y="81" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="9" font-weight="bold">T-A</text>
+                <rect x="655" y="68" width="45" height="18" rx="3" fill="#f1f5f9" stroke="#374151" stroke-width="1.2"/>
+                <text x="677" y="81" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="9" font-weight="bold">T-A</text>
+                <!-- Tâche B -->
+                <line x1="490" y1="100" x2="710" y2="100" stroke="#374151" stroke-width="0.8" stroke-dasharray="2,2" opacity="0.4"/>
+                <rect x="548" y="88" width="38" height="18" rx="3" fill="#fff7ed" stroke="#f97316" stroke-width="1.2"/>
+                <text x="567" y="101" text-anchor="middle" fill="#7c2d12" font-family="sans-serif" font-size="9" font-weight="bold">T-B</text>
+                <rect x="630" y="88" width="20" height="18" rx="3" fill="#fff7ed" stroke="#f97316" stroke-width="1.2"/>
+                <text x="640" y="101" text-anchor="middle" fill="#7c2d12" font-family="sans-serif" font-size="9" font-weight="bold">T-B</text>
+                <!-- file de message -->
+                <line x1="545" y1="77" x2="548" y2="91" stroke="#6b7280" stroke-width="1.2" marker-end="url(#ea-arr)" stroke-dasharray="3,2"/>
+                <text x="600" y="145" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="11">Tâches indépendantes</text>
+                <text x="600" y="160" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="10">communication par files (RTOS, CAN)</text>
+
+                <!-- ===== ÉVÉNEMENTIELLE ===== -->
+                <text x="840" y="50" text-anchor="middle" fill="#f97316" font-family="sans-serif" font-size="12" font-weight="bold">Événementielle</text>
+                <!-- axe -->
+                <line x1="730" y1="110" x2="950" y2="110" stroke="#374151" stroke-width="1.5" marker-end="url(#ea-arr)"/>
+                <text x="955" y="114" fill="#6b7280" font-family="sans-serif" font-size="10">t</text>
+                <!-- Tâche dormante -->
+                <line x1="730" y1="95" x2="950" y2="95" stroke="#374151" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.3"/>
+                <text x="780" y="91" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="9">dormant…</text>
+                <!-- Événements -->
+                <line x1="780" y1="110" x2="780" y2="68" stroke="#f97316" stroke-width="2"/>
+                <polygon points="780,63 775,72 785,72" fill="#f97316"/>
+                <text x="780" y="58" text-anchor="middle" fill="#f97316" font-family="sans-serif" font-size="9">evt</text>
+                <rect x="755" y="68" width="50" height="24" rx="4" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+                <text x="780" y="84" text-anchor="middle" fill="#7c2d12" font-family="sans-serif" font-size="9" font-weight="bold">handler</text>
+
+                <line x1="870" y1="110" x2="870" y2="68" stroke="#f97316" stroke-width="2"/>
+                <polygon points="870,63 865,72 875,72" fill="#f97316"/>
+                <text x="870" y="58" text-anchor="middle" fill="#f97316" font-family="sans-serif" font-size="9">evt</text>
+                <rect x="845" y="68" width="50" height="24" rx="4" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+                <text x="870" y="84" text-anchor="middle" fill="#7c2d12" font-family="sans-serif" font-size="9" font-weight="bold">handler</text>
+
+                <text x="840" y="145" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="11">Déclenchement par événement</text>
+                <text x="840" y="160" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="10">ISR, FSM, simulation DES</text>
+
+                <!-- Tableau récap en bas -->
+                <rect x="20" y="185" width="920" height="100" rx="8" fill="rgba(28,25,23,0.6)" stroke="#374151" stroke-width="1"/>
+                <text x="480" y="207" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="12" font-weight="600">Tableau comparatif</text>
+
+                <!-- En-têtes -->
+                <text x="100" y="226" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="10" font-weight="bold">Paradigme</text>
+                <text x="290" y="226" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="10" font-weight="bold">Déterminisme</text>
+                <text x="460" y="226" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="10" font-weight="bold">Concurrence</text>
+                <text x="630" y="226" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="10" font-weight="bold">Modèle de temps simulé</text>
+                <text x="840" y="226" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="10" font-weight="bold">Outils typiques</text>
+
+                <line x1="30" y1="231" x2="930" y2="231" stroke="#374151" stroke-width="0.8"/>
+
+                <!-- Séquentielle -->
+                <text x="100" y="248" text-anchor="middle" fill="#fb923c" font-family="sans-serif" font-size="10">Séquentielle</text>
+                <text x="290" y="248" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="10">Total</text>
+                <text x="460" y="248" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="10">Aucune</text>
+                <text x="630" y="248" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="10">Périodique (pas fixe)</text>
+                <text x="840" y="248" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="10">Bare-metal, PLC</text>
+
+                <!-- Synchrone -->
+                <text x="100" y="264" text-anchor="middle" fill="#fb923c" font-family="sans-serif" font-size="10">Synchrone</text>
+                <text x="290" y="264" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="10">Total</text>
+                <text x="460" y="264" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="10">Simultanée (logique)</text>
+                <text x="630" y="264" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="10">Périodique (horloge unique)</text>
+                <text x="840" y="264" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="10">SCADE, LUSTRE, Simulink</text>
+
+                <!-- Asynchrone -->
+                <text x="100" y="280" text-anchor="middle" fill="#fb923c" font-family="sans-serif" font-size="10">Asynchrone</text>
+                <text x="290" y="280" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="10">Partiel (analyse RTOS)</text>
+                <text x="460" y="280" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="10">Réelle (préemption)</text>
+                <text x="630" y="280" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="10">Multi-taux, files de msg</text>
+                <text x="840" y="280" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="10">FreeRTOS, VxWorks, HLA</text>
+
+                <!-- Événementielle -->
+                <text x="100" y="270" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="9">↓ voir aussi DES ↓</text>
+            </svg>
+        </div>
+
+        <div class="arch-summary-box">
+            <strong>Lien avec la simulation :</strong> le simulateur doit reproduire le même paradigme d'exécution que le système réel.
+            Simuler un système synchrone en mode événementiel introduit des désynchronisations ; simuler un système asynchrone en mode séquentiel masque les conditions de course.
+            En pratique, les systèmes embarqués complexes combinent plusieurs paradigmes : un RTOS asynchrone peut héberger des tâches synchrones périodiques, elles-mêmes interruptibles par des handlers événementiels.
+        </div>
+
+        <h3>8. Vue d'ensemble et complémentarité</h3>
         <p>Ces catégories se combinent librement : un simulateur de vol (opérationnel) peut utiliser un moteur à pas fixe (périodique) pour sa dynamique et un moteur à événements discrets pour ses communications avioniques. Voici un aperçu comparatif des quatre grandes familles :</p>
 
         <div class="comparison-table-container">
@@ -498,9 +696,6 @@
     <style>
         .hil-diagram-container {
             margin: 1.5rem 0;
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
             padding: 1rem;
             overflow-x: auto;
         }
@@ -514,9 +709,6 @@
         .comparison-table-container {
             margin: 1.5rem 0;
             overflow-x: auto;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
         }
 
         .comparison-table {
@@ -527,8 +719,8 @@
         }
 
         .comparison-table thead tr {
-            background: #0f172a;
-            color: #ffffff;
+            background: rgba(17, 24, 39, 0.9);
+            color: #fff7ed;
         }
 
         .comparison-table th {
@@ -536,6 +728,7 @@
             text-align: left;
             font-weight: 600;
             font-size: 1rem;
+            color: #fff7ed;
         }
 
         .comparison-table th:first-child {
@@ -548,17 +741,17 @@
         }
 
         .comparison-table tbody tr:nth-child(even) {
-            background: #f8fafc;
+            background: rgba(249, 115, 22, 0.05);
         }
 
         .comparison-table tbody tr:nth-child(odd) {
-            background: #ffffff;
+            background: rgba(255, 255, 255, 0.03);
         }
 
         .comparison-table td {
             padding: 12px 20px;
-            color: #475569;
-            border-bottom: 1px solid #f1f5f9;
+            color: #cbd5e1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
             vertical-align: top;
         }
 
@@ -567,19 +760,17 @@
         }
 
         .comparison-table td:first-child {
-            color: #0f172a;
+            color: #f1f5f9;
+            font-weight: 600;
         }
 
         .comparison-table tbody tr:hover {
-            background: #fff8f1;
+            background: rgba(249, 115, 22, 0.08);
         }
 
         /* Schémas SVG génériques */
         .schema-container {
             margin: 1.2rem 0;
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
             padding: 0.8rem 1rem;
             overflow-x: auto;
         }
@@ -589,25 +780,37 @@
             height: auto;
         }
 
+        /* Conteneur temps paradigmes */
+        .time-paradigms-container {
+            margin: 1.2rem 0;
+            padding: 0.8rem 1rem;
+            overflow-x: auto;
+        }
+        .time-paradigms-svg {
+            min-width: 700px;
+            max-width: 100%;
+            height: auto;
+        }
+
         /* Shannon box */
         .shannon-box {
-            background: #f0f9ff;
-            border-left: 4px solid #0ea5e9;
+            background: rgba(255, 255, 255, 0.04);
+            border-left: 4px solid #f97316;
             border-radius: 0 10px 10px 0;
             padding: 1rem 1.2rem;
             margin: 1rem 0;
             font-size: 0.97rem;
-            color: #0f172a;
+            color: #e2e8f0;
         }
-        .shannon-box p { margin: 0.5rem 0 0; }
+        .shannon-box p { margin: 0.5rem 0 0; color: #cbd5e1; }
         .shannon-formula {
             font-family: 'Courier New', monospace;
             font-size: 1.05rem;
             font-weight: bold;
-            color: #0369a1;
+            color: #fb923c;
             margin: 0.6rem 0;
             padding: 0.4rem 0.8rem;
-            background: #e0f2fe;
+            background: rgba(249, 115, 22, 0.1);
             border-radius: 6px;
             display: inline-block;
         }
@@ -627,16 +830,78 @@
             font-size: 0.95rem;
         }
         .two-col-cards h4 { margin: 0 0 0.6rem; font-size: 1rem; }
-        .two-col-cards p { margin: 0.4rem 0; color: #374151; }
+        .two-col-cards p { margin: 0.4rem 0; color: #cbd5e1; }
 
-        .card-static  { background: #f1f5f9; border: 1px solid #cbd5e1; }
-        .card-static h4 { color: #475569; }
-        .card-dynamic { background: #eff6ff; border: 1px solid #93c5fd; }
-        .card-dynamic h4 { color: #1d4ed8; }
-        .card-mono    { background: #fefce8; border: 1px solid #fde68a; }
-        .card-mono h4 { color: #92400e; }
-        .card-distrib { background: #f0fdf4; border: 1px solid #86efac; }
-        .card-distrib h4 { color: #15803d; }
+        .card-static  { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
+        .card-static h4 { color: #e2e8f0; }
+        .card-dynamic { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
+        .card-dynamic h4 { color: #e2e8f0; }
+        .card-mono    { background: rgba(255,255,255,0.05); border: 1px solid rgba(249,115,22,0.2); }
+        .card-mono h4 { color: #fb923c; }
+        .card-distrib { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
+        .card-distrib h4 { color: #e2e8f0; }
+
+        /* Architectures d'exécution */
+        .exec-arch-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0 1.5rem;
+        }
+        @media (max-width: 700px) { .exec-arch-grid { grid-template-columns: 1fr; } }
+
+        .arch-card {
+            border-radius: 10px;
+            padding: 1rem 1.2rem;
+            font-size: 0.93rem;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .arch-card h4 { margin: 0 0 0.5rem; font-size: 1rem; }
+        .arch-card p  { margin: 0.35rem 0; color: #cbd5e1; }
+        .arch-card code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #fb923c;
+            background: rgba(249,115,22,0.1);
+            padding: 0.1rem 0.35rem;
+            border-radius: 4px;
+        }
+
+        .arch-seq {
+            background: rgba(249,115,22,0.08);
+            border: 1px solid rgba(249,115,22,0.3);
+        }
+        .arch-seq h4 { color: #fb923c; }
+
+        .arch-sync {
+            background: rgba(255,247,237,0.05);
+            border: 1px solid rgba(249,115,22,0.2);
+        }
+        .arch-sync h4 { color: #f97316; }
+
+        .arch-async {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .arch-async h4 { color: #e2e8f0; }
+
+        .arch-event {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .arch-event h4 { color: #e2e8f0; }
+
+        .arch-summary-box {
+            background: rgba(255,255,255,0.04);
+            border-left: 4px solid #f97316;
+            border-radius: 0 10px 10px 0;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0 1.8rem;
+            font-size: 0.95rem;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
     </style>
 </body>
 </html>

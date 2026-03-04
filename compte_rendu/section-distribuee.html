@@ -54,34 +54,34 @@
 
         <!-- Diagramme comparatif P2P vs data-centrique -->
         <div class="timeline-diagram-container">
-            <h4 style="text-align:center; margin-top:0; margin-bottom:1.5rem; color:#0f172a; font-size:1.1rem;">Point à point vs. Architecture data-centrique</h4>
+            <h4 style="text-align:center; margin-top:0; margin-bottom:1.5rem; color:#111827; font-size:1.1rem;">Point à point vs. Architecture data-centrique</h4>
             <svg viewBox="0 0 820 310" xmlns="http://www.w3.org/2000/svg" style="min-width:600px;max-width:100%;height:auto;">
                 <defs>
                     <marker id="p2p-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                         <path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316"/>
                     </marker>
                     <marker id="dc-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6"/>
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
                     </marker>
                 </defs>
 
                 <!-- ─── Colonne gauche : Point à point ─── -->
                 <text x="185" y="22" fill="#f97316" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Point à point</text>
-                <text x="185" y="40" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">N modules → N·(N−1)/2 liens directs</text>
+                <text x="185" y="40" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle">N modules → N·(N−1)/2 liens directs</text>
 
                 <!-- 4 nœuds en losange -->
                 <!-- Haut -->
-                <rect x="155" y="58" width="60" height="36" rx="7" fill="#431407" stroke="#f97316" stroke-width="1.8"/>
-                <text x="185" y="81" fill="#fed7aa" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim A</text>
+                <rect x="155" y="58" width="60" height="36" rx="7" fill="#fff7ed" stroke="#f97316" stroke-width="1.8"/>
+                <text x="185" y="81" fill="#7c2d12" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim A</text>
                 <!-- Gauche -->
-                <rect x="60" y="148" width="60" height="36" rx="7" fill="#431407" stroke="#f97316" stroke-width="1.8"/>
-                <text x="90" y="171" fill="#fed7aa" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim B</text>
+                <rect x="60" y="148" width="60" height="36" rx="7" fill="#fff7ed" stroke="#f97316" stroke-width="1.8"/>
+                <text x="90" y="171" fill="#7c2d12" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim B</text>
                 <!-- Droite -->
-                <rect x="250" y="148" width="60" height="36" rx="7" fill="#431407" stroke="#f97316" stroke-width="1.8"/>
-                <text x="280" y="171" fill="#fed7aa" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim C</text>
+                <rect x="250" y="148" width="60" height="36" rx="7" fill="#fff7ed" stroke="#f97316" stroke-width="1.8"/>
+                <text x="280" y="171" fill="#7c2d12" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim C</text>
                 <!-- Bas -->
-                <rect x="155" y="238" width="60" height="36" rx="7" fill="#431407" stroke="#f97316" stroke-width="1.8"/>
-                <text x="185" y="261" fill="#fed7aa" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim D</text>
+                <rect x="155" y="238" width="60" height="36" rx="7" fill="#fff7ed" stroke="#f97316" stroke-width="1.8"/>
+                <text x="185" y="261" fill="#7c2d12" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim D</text>
 
                 <!-- 6 liens bidirectionnels -->
                 <line x1="185" y1="94"  x2="90"  y2="148" stroke="#f97316" stroke-width="1.5" marker-end="url(#p2p-arr)"/>
@@ -103,54 +103,54 @@
 
                 <!-- Annotations P2P -->
                 <text x="185" y="295" fill="#f97316" font-family="sans-serif" font-size="10" text-anchor="middle">Couplé, ne scale pas</text>
-                <text x="185" y="308" fill="#94a3b8" font-family="sans-serif" font-size="9" text-anchor="middle">Chaque module connaît les autres</text>
+                <text x="185" y="308" fill="#6b7280" font-family="sans-serif" font-size="9" text-anchor="middle">Chaque module connaît les autres</text>
 
                 <!-- Séparateur vertical -->
-                <line x1="410" y1="10" x2="410" y2="300" stroke="#334155" stroke-width="1" stroke-dasharray="6,4"/>
+                <line x1="410" y1="10" x2="410" y2="300" stroke="#d1d5db" stroke-width="1" stroke-dasharray="6,4"/>
 
                 <!-- ─── Colonne droite : Data-centrique ─── -->
-                <text x="615" y="22" fill="#3b82f6" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Data-centrique (pub/sub)</text>
-                <text x="615" y="40" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">N modules → N liens vers le bus central</text>
+                <text x="615" y="22" fill="#6b7280" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Data-centrique (pub/sub)</text>
+                <text x="615" y="40" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle">N modules → N liens vers le bus central</text>
 
                 <!-- Bus central / RTI -->
-                <rect x="515" y="138" width="200" height="50" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="2.5"/>
-                <text x="615" y="158" fill="#e2e8f0" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Bus de données central</text>
-                <text x="615" y="175" fill="#3b82f6" font-family="sans-serif" font-size="10" text-anchor="middle">RTI / DDS / middleware</text>
+                <rect x="515" y="138" width="200" height="50" rx="10" fill="#1c1917" stroke="#f97316" stroke-width="2.5"/>
+                <text x="615" y="158" fill="#fff7ed" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Bus de données central</text>
+                <text x="615" y="175" fill="#f97316" font-family="sans-serif" font-size="10" text-anchor="middle">RTI / DDS / middleware</text>
 
                 <!-- 4 nœuds -->
                 <!-- Haut gauche -->
-                <rect x="430" y="58" width="60" height="36" rx="7" fill="#172554" stroke="#60a5fa" stroke-width="1.8"/>
-                <text x="460" y="81" fill="#bfdbfe" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim A</text>
+                <rect x="430" y="58" width="60" height="36" rx="7" fill="#f1f5f9" stroke="#374151" stroke-width="1.8"/>
+                <text x="460" y="81" fill="#374151" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim A</text>
                 <!-- Haut droite -->
-                <rect x="720" y="58" width="60" height="36" rx="7" fill="#172554" stroke="#60a5fa" stroke-width="1.8"/>
-                <text x="750" y="81" fill="#bfdbfe" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim B</text>
+                <rect x="720" y="58" width="60" height="36" rx="7" fill="#f1f5f9" stroke="#374151" stroke-width="1.8"/>
+                <text x="750" y="81" fill="#374151" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim B</text>
                 <!-- Bas gauche -->
-                <rect x="430" y="238" width="60" height="36" rx="7" fill="#172554" stroke="#60a5fa" stroke-width="1.8"/>
-                <text x="460" y="261" fill="#bfdbfe" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim C</text>
+                <rect x="430" y="238" width="60" height="36" rx="7" fill="#f1f5f9" stroke="#374151" stroke-width="1.8"/>
+                <text x="460" y="261" fill="#374151" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim C</text>
                 <!-- Bas droite -->
-                <rect x="720" y="238" width="60" height="36" rx="7" fill="#172554" stroke="#60a5fa" stroke-width="1.8"/>
-                <text x="750" y="261" fill="#bfdbfe" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim D</text>
+                <rect x="720" y="238" width="60" height="36" rx="7" fill="#f1f5f9" stroke="#374151" stroke-width="1.8"/>
+                <text x="750" y="261" fill="#374151" font-family="sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Sim D</text>
 
                 <!-- Liens vers bus uniquement -->
-                <line x1="490" y1="94"  x2="555" y2="138" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#dc-arr)"/>
-                <line x1="555" y1="138" x2="490" y2="94"  stroke="#60a5fa" stroke-width="1.8" marker-end="url(#dc-arr)"/>
+                <line x1="490" y1="94"  x2="555" y2="138" stroke="#6b7280" stroke-width="1.8" marker-end="url(#dc-arr)"/>
+                <line x1="555" y1="138" x2="490" y2="94"  stroke="#6b7280" stroke-width="1.8" marker-end="url(#dc-arr)"/>
 
-                <line x1="720" y1="94"  x2="675" y2="138" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#dc-arr)"/>
-                <line x1="675" y1="138" x2="720" y2="94"  stroke="#60a5fa" stroke-width="1.8" marker-end="url(#dc-arr)"/>
+                <line x1="720" y1="94"  x2="675" y2="138" stroke="#6b7280" stroke-width="1.8" marker-end="url(#dc-arr)"/>
+                <line x1="675" y1="138" x2="720" y2="94"  stroke="#6b7280" stroke-width="1.8" marker-end="url(#dc-arr)"/>
 
-                <line x1="490" y1="238" x2="555" y2="188" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#dc-arr)"/>
-                <line x1="555" y1="188" x2="490" y2="238" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#dc-arr)"/>
+                <line x1="490" y1="238" x2="555" y2="188" stroke="#6b7280" stroke-width="1.8" marker-end="url(#dc-arr)"/>
+                <line x1="555" y1="188" x2="490" y2="238" stroke="#6b7280" stroke-width="1.8" marker-end="url(#dc-arr)"/>
 
-                <line x1="720" y1="238" x2="675" y2="188" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#dc-arr)"/>
-                <line x1="675" y1="188" x2="720" y2="238" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#dc-arr)"/>
+                <line x1="720" y1="238" x2="675" y2="188" stroke="#6b7280" stroke-width="1.8" marker-end="url(#dc-arr)"/>
+                <line x1="675" y1="188" x2="720" y2="238" stroke="#6b7280" stroke-width="1.8" marker-end="url(#dc-arr)"/>
 
                 <!-- Labels pub/sub -->
-                <text x="510" y="118" fill="#60a5fa" font-family="sans-serif" font-size="8" text-anchor="middle">publish</text>
-                <text x="510" y="128" fill="#60a5fa" font-family="sans-serif" font-size="8" text-anchor="middle">subscribe</text>
+                <text x="510" y="118" fill="#6b7280" font-family="sans-serif" font-size="8" text-anchor="middle">publish</text>
+                <text x="510" y="128" fill="#6b7280" font-family="sans-serif" font-size="8" text-anchor="middle">subscribe</text>
 
                 <!-- Annotations data-centrique -->
-                <text x="615" y="295" fill="#3b82f6" font-family="sans-serif" font-size="10" text-anchor="middle">Découplé, scalable</text>
-                <text x="615" y="308" fill="#94a3b8" font-family="sans-serif" font-size="9" text-anchor="middle">Les modules ne se connaissent pas</text>
+                <text x="615" y="295" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle">Découplé, scalable</text>
+                <text x="615" y="308" fill="#6b7280" font-family="sans-serif" font-size="9" text-anchor="middle">Les modules ne se connaissent pas</text>
             </svg>
         </div>
 
@@ -176,78 +176,78 @@
 
         <!-- Diagramme : architecture d'une fédération HLA -->
         <div class="timeline-diagram-container">
-            <h4 style="text-align:center; margin-top:0; margin-bottom:1.5rem; color:#0f172a; font-size:1.15rem;">Architecture d'une fédération HLA</h4>
+            <h4 style="text-align:center; margin-top:0; margin-bottom:1.5rem; color:#111827; font-size:1.15rem;">Architecture d'une fédération HLA</h4>
             <svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg" style="min-width:640px;max-width:100%;height:auto;" role="img" aria-label="Architecture HLA : fédérés connectés à la RTI centrale">
                 <defs>
                     <marker id="d-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
                     </marker>
-                    <marker id="d-arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6"/>
+                    <marker id="d-arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316"/>
                     </marker>
                 </defs>
 
                 <!-- RTI centrale -->
-                <rect x="310" y="130" width="240" height="80" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
-                <text x="430" y="162" fill="#e2e8f0" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">RTI</text>
-                <text x="430" y="180" fill="#94a3b8" font-family="sans-serif" font-size="11" text-anchor="middle">Run-Time Infrastructure</text>
-                <text x="430" y="196" fill="#3b82f6" font-family="sans-serif" font-size="10" text-anchor="middle">IEEE 1516</text>
+                <rect x="310" y="130" width="240" height="80" rx="10" fill="#1c1917" stroke="#f97316" stroke-width="2"/>
+                <text x="430" y="162" fill="#fff7ed" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">RTI</text>
+                <text x="430" y="180" fill="#fff7ed" font-family="sans-serif" font-size="11" text-anchor="middle">Run-Time Infrastructure</text>
+                <text x="430" y="196" fill="#f97316" font-family="sans-serif" font-size="10" text-anchor="middle">IEEE 1516</text>
 
                 <!-- FOM label sous RTI -->
-                <rect x="370" y="220" width="120" height="28" rx="6" fill="#0f172a" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4,3"/>
-                <text x="430" y="238" fill="#3b82f6" font-family="sans-serif" font-size="11" text-anchor="middle" font-weight="bold">FOM partagé</text>
+                <rect x="370" y="220" width="120" height="28" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <text x="430" y="238" fill="#f97316" font-family="sans-serif" font-size="11" text-anchor="middle" font-weight="bold">FOM partagé</text>
 
                 <!-- Fédéré 1 : Modèle de vol -->
-                <rect x="20" y="40" width="175" height="70" rx="8" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
-                <text x="107" y="67" fill="#bfdbfe" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Fédéré 1</text>
-                <text x="107" y="84" fill="#93c5fd" font-family="sans-serif" font-size="10" text-anchor="middle">Modèle de vol</text>
-                <text x="107" y="98" fill="#64748b" font-family="sans-serif" font-size="9" text-anchor="middle">(interne)</text>
+                <rect x="20" y="40" width="175" height="70" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+                <text x="107" y="67" fill="#7c2d12" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Fédéré 1</text>
+                <text x="107" y="84" fill="#7c2d12" font-family="sans-serif" font-size="10" text-anchor="middle">Modèle de vol</text>
+                <text x="107" y="98" fill="#6b7280" font-family="sans-serif" font-size="9" text-anchor="middle">(interne)</text>
                 <!-- Lien F1 → RTI -->
-                <line x1="195" y1="75" x2="308" y2="155" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#d-arr-blue)"/>
+                <line x1="195" y1="75" x2="308" y2="155" stroke="#f97316" stroke-width="1.8" marker-end="url(#d-arr-orange)"/>
 
                 <!-- Fédéré 2 : Moteur -->
-                <rect x="20" y="160" width="175" height="70" rx="8" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
-                <text x="107" y="187" fill="#bfdbfe" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Fédéré 2</text>
-                <text x="107" y="204" fill="#93c5fd" font-family="sans-serif" font-size="10" text-anchor="middle">Modèle moteur</text>
-                <text x="107" y="218" fill="#64748b" font-family="sans-serif" font-size="9" text-anchor="middle">(externe — sous-traitant)</text>
+                <rect x="20" y="160" width="175" height="70" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+                <text x="107" y="187" fill="#7c2d12" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Fédéré 2</text>
+                <text x="107" y="204" fill="#7c2d12" font-family="sans-serif" font-size="10" text-anchor="middle">Modèle moteur</text>
+                <text x="107" y="218" fill="#6b7280" font-family="sans-serif" font-size="9" text-anchor="middle">(externe — sous-traitant)</text>
                 <!-- Lien F2 → RTI -->
-                <line x1="195" y1="195" x2="308" y2="180" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#d-arr-blue)"/>
+                <line x1="195" y1="195" x2="308" y2="180" stroke="#f97316" stroke-width="1.8" marker-end="url(#d-arr-orange)"/>
 
                 <!-- Fédéré 3 : HIL -->
-                <rect x="20" y="270" width="175" height="55" rx="8" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
-                <text x="107" y="295" fill="#bfdbfe" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Fédéré 3</text>
-                <text x="107" y="312" fill="#93c5fd" font-family="sans-serif" font-size="10" text-anchor="middle">Cockpit HIL</text>
+                <rect x="20" y="270" width="175" height="55" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+                <text x="107" y="295" fill="#7c2d12" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Fédéré 3</text>
+                <text x="107" y="312" fill="#7c2d12" font-family="sans-serif" font-size="10" text-anchor="middle">Cockpit HIL</text>
                 <!-- Lien F3 → RTI -->
-                <line x1="195" y1="285" x2="308" y2="200" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#d-arr-blue)"/>
+                <line x1="195" y1="285" x2="308" y2="200" stroke="#f97316" stroke-width="1.8" marker-end="url(#d-arr-orange)"/>
 
                 <!-- Fédéré 4 : Environnement -->
-                <rect x="665" y="40" width="175" height="70" rx="8" fill="#14532d" stroke="#4ade80" stroke-width="1.5"/>
-                <text x="752" y="67" fill="#bbf7d0" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Fédéré 4</text>
-                <text x="752" y="84" fill="#86efac" font-family="sans-serif" font-size="10" text-anchor="middle">Environnement</text>
-                <text x="752" y="98" fill="#64748b" font-family="sans-serif" font-size="9" text-anchor="middle">(météo, terrain)</text>
+                <rect x="665" y="40" width="175" height="70" rx="8" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="752" y="67" fill="#374151" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Fédéré 4</text>
+                <text x="752" y="84" fill="#374151" font-family="sans-serif" font-size="10" text-anchor="middle">Environnement</text>
+                <text x="752" y="98" fill="#6b7280" font-family="sans-serif" font-size="9" text-anchor="middle">(météo, terrain)</text>
                 <!-- Lien F4 → RTI -->
-                <line x1="665" y1="75" x2="552" y2="155" stroke="#4ade80" stroke-width="1.8" marker-end="url(#d-arr)"/>
+                <line x1="665" y1="75" x2="552" y2="155" stroke="#6b7280" stroke-width="1.8" marker-end="url(#d-arr)"/>
 
                 <!-- Fédéré 5 : Avionique -->
-                <rect x="665" y="160" width="175" height="70" rx="8" fill="#14532d" stroke="#4ade80" stroke-width="1.5"/>
-                <text x="752" y="187" fill="#bbf7d0" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Fédéré 5</text>
-                <text x="752" y="204" fill="#86efac" font-family="sans-serif" font-size="10" text-anchor="middle">Avionique SIL</text>
-                <text x="752" y="218" fill="#64748b" font-family="sans-serif" font-size="9" text-anchor="middle">(partenaire)</text>
+                <rect x="665" y="160" width="175" height="70" rx="8" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="752" y="187" fill="#374151" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Fédéré 5</text>
+                <text x="752" y="204" fill="#374151" font-family="sans-serif" font-size="10" text-anchor="middle">Avionique SIL</text>
+                <text x="752" y="218" fill="#6b7280" font-family="sans-serif" font-size="9" text-anchor="middle">(partenaire)</text>
                 <!-- Lien F5 → RTI -->
-                <line x1="665" y1="195" x2="552" y2="180" stroke="#4ade80" stroke-width="1.8" marker-end="url(#d-arr)"/>
+                <line x1="665" y1="195" x2="552" y2="180" stroke="#6b7280" stroke-width="1.8" marker-end="url(#d-arr)"/>
 
                 <!-- Fédéré 6 : Logger -->
-                <rect x="665" y="270" width="175" height="55" rx="8" fill="#14532d" stroke="#4ade80" stroke-width="1.5"/>
-                <text x="752" y="295" fill="#bbf7d0" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Fédéré 6</text>
-                <text x="752" y="312" fill="#86efac" font-family="sans-serif" font-size="10" text-anchor="middle">Logger / Visualisation</text>
+                <rect x="665" y="270" width="175" height="55" rx="8" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="752" y="295" fill="#374151" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Fédéré 6</text>
+                <text x="752" y="312" fill="#374151" font-family="sans-serif" font-size="10" text-anchor="middle">Logger / Visualisation</text>
                 <!-- Lien F6 → RTI -->
-                <line x1="665" y1="285" x2="552" y2="200" stroke="#4ade80" stroke-width="1.8" marker-end="url(#d-arr)"/>
+                <line x1="665" y1="285" x2="552" y2="200" stroke="#6b7280" stroke-width="1.8" marker-end="url(#d-arr)"/>
 
                 <!-- Légende -->
-                <rect x="285" y="280" width="14" height="14" rx="3" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
-                <text x="303" y="292" fill="#64748b" font-family="sans-serif" font-size="10">Modules internes / sous-traitants</text>
-                <rect x="285" y="300" width="14" height="14" rx="3" fill="#14532d" stroke="#4ade80" stroke-width="1.5"/>
-                <text x="303" y="312" fill="#64748b" font-family="sans-serif" font-size="10">Modules partenaires / externes</text>
+                <rect x="285" y="280" width="14" height="14" rx="3" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+                <text x="303" y="292" fill="#6b7280" font-family="sans-serif" font-size="10">Modules internes / sous-traitants</text>
+                <rect x="285" y="300" width="14" height="14" rx="3" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="303" y="312" fill="#6b7280" font-family="sans-serif" font-size="10">Modules partenaires / externes</text>
             </svg>
         </div>
 
@@ -266,134 +266,134 @@
 
         <!-- Schéma vertical VISTAS -->
         <div class="timeline-diagram-container">
-            <h4 style="text-align:center;margin-top:0;margin-bottom:1.2rem;color:#0f172a;font-size:1.05rem;">Architecture générique VISTAS</h4>
+            <h4 style="text-align:center;margin-top:0;margin-bottom:1.2rem;color:#111827;font-size:1.05rem;">Architecture générique VISTAS</h4>
             <svg viewBox="0 0 620 640" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%;height:auto;display:block;margin:0 auto;">
                 <defs>
                     <marker id="v-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
                     </marker>
                     <marker id="v-arr-up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
                     </marker>
                 </defs>
 
                 <!-- ══ COUCHE 1 : Contrôle et opération ══ -->
-                <text x="310" y="18" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle" font-style="italic">Couche contrôle &amp; opération</text>
+                <text x="310" y="18" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle" font-style="italic">Couche contrôle &amp; opération</text>
                 <!-- Test Bench -->
-                <rect x="30" y="24" width="170" height="44" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.8"/>
-                <text x="115" y="44" fill="#e0e7ff" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Test Bench</text>
-                <text x="115" y="59" fill="#a5b4fc" font-family="sans-serif" font-size="10" text-anchor="middle">Banc de test / scénarios</text>
+                <rect x="30" y="24" width="170" height="44" rx="8" fill="#f1f5f9" stroke="#374151" stroke-width="1.8"/>
+                <text x="115" y="44" fill="#374151" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Test Bench</text>
+                <text x="115" y="59" fill="#374151" font-family="sans-serif" font-size="10" text-anchor="middle">Banc de test / scénarios</text>
                 <!-- Operator Station -->
-                <rect x="420" y="24" width="170" height="44" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.8"/>
-                <text x="505" y="44" fill="#e0e7ff" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Operator Station</text>
-                <text x="505" y="59" fill="#a5b4fc" font-family="sans-serif" font-size="10" text-anchor="middle">IHM &amp; supervision</text>
+                <rect x="420" y="24" width="170" height="44" rx="8" fill="#f1f5f9" stroke="#374151" stroke-width="1.8"/>
+                <text x="505" y="44" fill="#374151" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Operator Station</text>
+                <text x="505" y="59" fill="#374151" font-family="sans-serif" font-size="10" text-anchor="middle">IHM &amp; supervision</text>
 
                 <!-- Flèches vers services transverses -->
-                <line x1="115" y1="68" x2="115" y2="108" stroke="#64748b" stroke-width="1.5" marker-end="url(#v-arr)"/>
-                <line x1="505" y1="68" x2="505" y2="108" stroke="#64748b" stroke-width="1.5" marker-end="url(#v-arr)"/>
+                <line x1="115" y1="68" x2="115" y2="108" stroke="#6b7280" stroke-width="1.5" marker-end="url(#v-arr)"/>
+                <line x1="505" y1="68" x2="505" y2="108" stroke="#6b7280" stroke-width="1.5" marker-end="url(#v-arr)"/>
 
                 <!-- ══ COUCHE 2 : Services transverses ══ -->
-                <text x="310" y="100" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle" font-style="italic">Services transverses centralisés</text>
+                <text x="310" y="100" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle" font-style="italic">Services transverses centralisés</text>
                 <!-- Failures Controller -->
-                <rect x="20" y="108" width="150" height="44" rx="7" fill="#450a0a" stroke="#f87171" stroke-width="1.5"/>
-                <text x="95" y="126" fill="#fecaca" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Failures Controller</text>
-                <text x="95" y="141" fill="#f87171" font-family="sans-serif" font-size="9" text-anchor="middle">Injection de pannes</text>
+                <rect x="20" y="108" width="150" height="44" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+                <text x="95" y="126" fill="#7c2d12" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Failures Controller</text>
+                <text x="95" y="141" fill="#ea580c" font-family="sans-serif" font-size="9" text-anchor="middle">Injection de pannes</text>
                 <!-- Power Supply -->
-                <rect x="235" y="108" width="150" height="44" rx="7" fill="#1c1917" stroke="#a8a29e" stroke-width="1.5"/>
-                <text x="310" y="126" fill="#e7e5e4" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Power Supply</text>
-                <text x="310" y="141" fill="#a8a29e" font-family="sans-serif" font-size="9" text-anchor="middle">Alimentation simulée</text>
+                <rect x="235" y="108" width="150" height="44" rx="7" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="310" y="126" fill="#374151" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Power Supply</text>
+                <text x="310" y="141" fill="#374151" font-family="sans-serif" font-size="9" text-anchor="middle">Alimentation simulée</text>
                 <!-- Simulation Monitoring -->
-                <rect x="450" y="108" width="150" height="44" rx="7" fill="#052e16" stroke="#4ade80" stroke-width="1.5"/>
-                <text x="525" y="126" fill="#bbf7d0" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Simulation Monitor</text>
-                <text x="525" y="141" fill="#4ade80" font-family="sans-serif" font-size="9" text-anchor="middle">État &amp; logging global</text>
+                <rect x="450" y="108" width="150" height="44" rx="7" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+                <text x="525" y="126" fill="#7c2d12" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Simulation Monitor</text>
+                <text x="525" y="141" fill="#f97316" font-family="sans-serif" font-size="9" text-anchor="middle">État &amp; logging global</text>
 
                 <!-- Flèches vers bus -->
-                <line x1="95"  y1="152" x2="200" y2="210" stroke="#64748b" stroke-width="1.5" marker-end="url(#v-arr)"/>
-                <line x1="310" y1="152" x2="310" y2="210" stroke="#64748b" stroke-width="1.5" marker-end="url(#v-arr)"/>
-                <line x1="525" y1="152" x2="420" y2="210" stroke="#64748b" stroke-width="1.5" marker-end="url(#v-arr)"/>
+                <line x1="95"  y1="152" x2="200" y2="210" stroke="#6b7280" stroke-width="1.5" marker-end="url(#v-arr)"/>
+                <line x1="310" y1="152" x2="310" y2="210" stroke="#6b7280" stroke-width="1.5" marker-end="url(#v-arr)"/>
+                <line x1="525" y1="152" x2="420" y2="210" stroke="#6b7280" stroke-width="1.5" marker-end="url(#v-arr)"/>
 
                 <!-- ══ COUCHE 3 : Simulation Bus ══ -->
-                <rect x="60" y="210" width="500" height="52" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
-                <text x="310" y="232" fill="#e0f2fe" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Simulation Bus</text>
-                <text x="310" y="250" fill="#38bdf8" font-family="sans-serif" font-size="10" text-anchor="middle">Bus de simulation centralisé — point de passage unique de toutes les données</text>
+                <rect x="60" y="210" width="500" height="52" rx="10" fill="#1c1917" stroke="#f97316" stroke-width="2.5"/>
+                <text x="310" y="232" fill="#fff7ed" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Simulation Bus</text>
+                <text x="310" y="250" fill="#f97316" font-family="sans-serif" font-size="10" text-anchor="middle">Bus de simulation centralisé — point de passage unique de toutes les données</text>
 
                 <!-- Flèches bidirectionnelles vers composants -->
-                <line x1="130" y1="262" x2="100" y2="330" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#v-arr)"/>
-                <line x1="100" y1="330" x2="130" y2="262" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#v-arr)"/>
+                <line x1="130" y1="262" x2="100" y2="330" stroke="#f97316" stroke-width="1.8" marker-end="url(#v-arr)"/>
+                <line x1="100" y1="330" x2="130" y2="262" stroke="#f97316" stroke-width="1.8" marker-end="url(#v-arr)"/>
 
-                <line x1="220" y1="262" x2="210" y2="330" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#v-arr)"/>
-                <line x1="210" y1="330" x2="220" y2="262" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#v-arr)"/>
+                <line x1="220" y1="262" x2="210" y2="330" stroke="#f97316" stroke-width="1.8" marker-end="url(#v-arr)"/>
+                <line x1="210" y1="330" x2="220" y2="262" stroke="#f97316" stroke-width="1.8" marker-end="url(#v-arr)"/>
 
-                <line x1="310" y1="262" x2="310" y2="330" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#v-arr)"/>
-                <line x1="310" y1="330" x2="310" y2="262" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#v-arr)"/>
+                <line x1="310" y1="262" x2="310" y2="330" stroke="#f97316" stroke-width="1.8" marker-end="url(#v-arr)"/>
+                <line x1="310" y1="330" x2="310" y2="262" stroke="#f97316" stroke-width="1.8" marker-end="url(#v-arr)"/>
 
-                <line x1="400" y1="262" x2="410" y2="330" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#v-arr)"/>
-                <line x1="410" y1="330" x2="400" y2="262" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#v-arr)"/>
+                <line x1="400" y1="262" x2="410" y2="330" stroke="#f97316" stroke-width="1.8" marker-end="url(#v-arr)"/>
+                <line x1="410" y1="330" x2="400" y2="262" stroke="#f97316" stroke-width="1.8" marker-end="url(#v-arr)"/>
 
-                <line x1="490" y1="262" x2="510" y2="330" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#v-arr)"/>
-                <line x1="510" y1="330" x2="490" y2="262" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#v-arr)"/>
+                <line x1="490" y1="262" x2="510" y2="330" stroke="#f97316" stroke-width="1.8" marker-end="url(#v-arr)"/>
+                <line x1="510" y1="330" x2="490" y2="262" stroke="#f97316" stroke-width="1.8" marker-end="url(#v-arr)"/>
 
                 <!-- ══ COUCHE 4 : Composants ══ -->
-                <text x="310" y="322" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle" font-style="italic">Composants connectés (UUT, modèles, outils)</text>
+                <text x="310" y="322" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle" font-style="italic">Composants connectés (UUT, modèles, outils)</text>
 
                 <!-- Supplier Component / UUT -->
-                <rect x="20" y="330" width="140" height="52" rx="7" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
-                <text x="90" y="351" fill="#bfdbfe" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Supplier Component</text>
-                <text x="90" y="365" fill="#93c5fd" font-family="sans-serif" font-size="9" text-anchor="middle">UUT / BM</text>
-                <text x="90" y="376" fill="#64748b" font-family="sans-serif" font-size="8" text-anchor="middle">(équipement sous test)</text>
+                <rect x="20" y="330" width="140" height="52" rx="7" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+                <text x="90" y="351" fill="#7c2d12" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Supplier Component</text>
+                <text x="90" y="365" fill="#7c2d12" font-family="sans-serif" font-size="9" text-anchor="middle">UUT / BM</text>
+                <text x="90" y="376" fill="#6b7280" font-family="sans-serif" font-size="8" text-anchor="middle">(équipement sous test)</text>
 
                 <!-- Airframer Component -->
-                <rect x="175" y="330" width="130" height="52" rx="7" fill="#14532d" stroke="#4ade80" stroke-width="1.5"/>
-                <text x="240" y="351" fill="#bbf7d0" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Airframer</text>
-                <text x="240" y="365" fill="#86efac" font-family="sans-serif" font-size="9" text-anchor="middle">Component</text>
-                <text x="240" y="376" fill="#64748b" font-family="sans-serif" font-size="8" text-anchor="middle">(modèle avionneur)</text>
+                <rect x="175" y="330" width="130" height="52" rx="7" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="240" y="351" fill="#374151" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Airframer</text>
+                <text x="240" y="365" fill="#374151" font-family="sans-serif" font-size="9" text-anchor="middle">Component</text>
+                <text x="240" y="376" fill="#6b7280" font-family="sans-serif" font-size="8" text-anchor="middle">(modèle avionneur)</text>
 
                 <!-- Supplier Component 2 -->
-                <rect x="320" y="330" width="130" height="52" rx="7" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
-                <text x="385" y="351" fill="#bfdbfe" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Supplier</text>
-                <text x="385" y="365" fill="#93c5fd" font-family="sans-serif" font-size="9" text-anchor="middle">Component</text>
-                <text x="385" y="376" fill="#64748b" font-family="sans-serif" font-size="8" text-anchor="middle">(sous-traitant)</text>
+                <rect x="320" y="330" width="130" height="52" rx="7" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+                <text x="385" y="351" fill="#7c2d12" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Supplier</text>
+                <text x="385" y="365" fill="#7c2d12" font-family="sans-serif" font-size="9" text-anchor="middle">Component</text>
+                <text x="385" y="376" fill="#6b7280" font-family="sans-serif" font-size="8" text-anchor="middle">(sous-traitant)</text>
 
                 <!-- Pollution Controller -->
-                <rect x="465" y="330" width="135" height="52" rx="7" fill="#450a0a" stroke="#f87171" stroke-width="1.5"/>
-                <text x="532" y="351" fill="#fecaca" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Pollution</text>
-                <text x="532" y="365" fill="#f87171" font-family="sans-serif" font-size="9" text-anchor="middle">Controller</text>
-                <text x="532" y="376" fill="#64748b" font-family="sans-serif" font-size="8" text-anchor="middle">(perturbations bus)</text>
+                <rect x="465" y="330" width="135" height="52" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+                <text x="532" y="351" fill="#7c2d12" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Pollution</text>
+                <text x="532" y="365" fill="#ea580c" font-family="sans-serif" font-size="9" text-anchor="middle">Controller</text>
+                <text x="532" y="376" fill="#6b7280" font-family="sans-serif" font-size="8" text-anchor="middle">(perturbations bus)</text>
 
                 <!-- Flèches vers protocole VISTAS -->
-                <line x1="90"  y1="382" x2="180" y2="438" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#v-arr)"/>
-                <line x1="240" y1="382" x2="260" y2="438" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#v-arr)"/>
-                <line x1="385" y1="382" x2="360" y2="438" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#v-arr)"/>
-                <line x1="532" y1="382" x2="440" y2="438" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#v-arr)"/>
+                <line x1="90"  y1="382" x2="180" y2="438" stroke="#6b7280" stroke-width="1.5" marker-end="url(#v-arr)"/>
+                <line x1="240" y1="382" x2="260" y2="438" stroke="#6b7280" stroke-width="1.5" marker-end="url(#v-arr)"/>
+                <line x1="385" y1="382" x2="360" y2="438" stroke="#6b7280" stroke-width="1.5" marker-end="url(#v-arr)"/>
+                <line x1="532" y1="382" x2="440" y2="438" stroke="#6b7280" stroke-width="1.5" marker-end="url(#v-arr)"/>
 
                 <!-- ══ COUCHE 5 : Protocole VISTAS ══ -->
-                <text x="310" y="430" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle" font-style="italic">Protocole VISTAS</text>
-                <rect x="60" y="438" width="500" height="44" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-width="2"/>
-                <text x="310" y="456" fill="#ede9fe" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">VISTAS Protocol</text>
-                <text x="310" y="471" fill="#a78bfa" font-family="sans-serif" font-size="10" text-anchor="middle">Virtual Avionics Bus over Ethernet</text>
+                <text x="310" y="430" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle" font-style="italic">Protocole VISTAS</text>
+                <rect x="60" y="438" width="500" height="44" rx="10" fill="#1c1917" stroke="#f97316" stroke-width="2"/>
+                <text x="310" y="456" fill="#fff7ed" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">VISTAS Protocol</text>
+                <text x="310" y="471" fill="#f97316" font-family="sans-serif" font-size="10" text-anchor="middle">Virtual Avionics Bus over Ethernet</text>
 
                 <!-- Flèches vers services bas -->
-                <line x1="180" y1="482" x2="130" y2="530" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#v-arr)"/>
-                <line x1="310" y1="482" x2="310" y2="530" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#v-arr)"/>
-                <line x1="440" y1="482" x2="490" y2="530" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#v-arr)"/>
+                <line x1="180" y1="482" x2="130" y2="530" stroke="#6b7280" stroke-width="1.5" marker-end="url(#v-arr)"/>
+                <line x1="310" y1="482" x2="310" y2="530" stroke="#6b7280" stroke-width="1.5" marker-end="url(#v-arr)"/>
+                <line x1="440" y1="482" x2="490" y2="530" stroke="#6b7280" stroke-width="1.5" marker-end="url(#v-arr)"/>
 
                 <!-- ══ COUCHE 6 : Services bas niveau ══ -->
                 <!-- Bus Observer -->
-                <rect x="30" y="530" width="185" height="44" rx="7" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
-                <text x="122" y="549" fill="#e0e7ff" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Bus Observer</text>
-                <text x="122" y="564" fill="#a5b4fc" font-family="sans-serif" font-size="9" text-anchor="middle">Capture &amp; analyse du trafic</text>
+                <rect x="30" y="530" width="185" height="44" rx="7" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="122" y="549" fill="#374151" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Bus Observer</text>
+                <text x="122" y="564" fill="#374151" font-family="sans-serif" font-size="9" text-anchor="middle">Capture &amp; analyse du trafic</text>
                 <!-- Virtual Avionics Bus -->
-                <rect x="230" y="530" width="160" height="44" rx="7" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
-                <text x="310" y="549" fill="#e0e7ff" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Virtual Av. Bus</text>
-                <text x="310" y="564" fill="#a5b4fc" font-family="sans-serif" font-size="9" text-anchor="middle">ARINC 429/664 simulé</text>
+                <rect x="230" y="530" width="160" height="44" rx="7" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="310" y="549" fill="#374151" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Virtual Av. Bus</text>
+                <text x="310" y="564" fill="#374151" font-family="sans-serif" font-size="9" text-anchor="middle">ARINC 429/664 simulé</text>
                 <!-- Virtual Warning -->
-                <rect x="405" y="530" width="185" height="44" rx="7" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
-                <text x="497" y="549" fill="#e0e7ff" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Virtual Warning</text>
-                <text x="497" y="564" fill="#a5b4fc" font-family="sans-serif" font-size="9" text-anchor="middle">Alarmes &amp; alertes simulées</text>
+                <rect x="405" y="530" width="185" height="44" rx="7" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="497" y="549" fill="#374151" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Virtual Warning</text>
+                <text x="497" y="564" fill="#374151" font-family="sans-serif" font-size="9" text-anchor="middle">Alarmes &amp; alertes simulées</text>
 
                 <!-- Bande Ethernet physique -->
-                <rect x="60" y="592" width="500" height="24" rx="6" fill="#334155" stroke="#475569" stroke-width="1"/>
-                <text x="310" y="609" fill="#94a3b8" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Réseau Ethernet physique (support de transport)</text>
+                <rect x="60" y="592" width="500" height="24" rx="6" fill="#f1f5f9" stroke="#d1d5db" stroke-width="1"/>
+                <text x="310" y="609" fill="#6b7280" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Réseau Ethernet physique (support de transport)</text>
             </svg>
         </div>
 
@@ -465,28 +465,28 @@
             </thead>
             <tbody>
                 <tr>
-                    <td><strong style="color:#60a5fa;">TCP</strong><br><span class="proto-sub">Unicast</span></td>
+                    <td><strong style="color:#f97316;">TCP</strong><br><span class="proto-sub">Unicast</span></td>
                     <td>Connexion orientée, flots continus</td>
                     <td><span class="tag-ok">Fiable · Ordonné</span><br><span class="proto-sub">ACK + retransmission</span></td>
                     <td>Plan de contrôle (join, config FOM), commandes opérateur</td>
                     <td><span class="tag-warn">Élevée</span></td>
                 </tr>
                 <tr>
-                    <td><strong style="color:#4ade80;">UDP</strong><br><span class="proto-sub">Unicast / Multicast</span></td>
+                    <td><strong style="color:#374151;">UDP</strong><br><span class="proto-sub">Unicast / Multicast</span></td>
                     <td>Sans connexion, datagrammes</td>
                     <td><span class="tag-ko">Non fiable · Non ordonné</span><br><span class="proto-sub">Pas de retransmission</span></td>
                     <td>État des entités temps-réel (DIS PDUs), télémétrie, dead reckoning</td>
                     <td><span class="tag-ok">Faible</span></td>
                 </tr>
                 <tr>
-                    <td><strong style="color:#a78bfa;">PGM</strong><br><span class="proto-sub">Multicast fiable · RFC 3208</span></td>
+                    <td><strong style="color:#374151;">PGM</strong><br><span class="proto-sub">Multicast fiable · RFC 3208</span></td>
                     <td>Multicast orienté source (arbre)</td>
                     <td><span class="tag-ok">Fiable · Ordonné</span><br><span class="proto-sub">via NACK, 1 source → N récepteurs</span></td>
                     <td>RTI HLA — diffusion d'attributs à N fédérés sans flood d'ACKs</td>
                     <td><span class="tag-mid">Moyenne</span></td>
                 </tr>
                 <tr>
-                    <td><strong style="color:#f87171;">NACK</strong><br><span class="proto-sub">Mécanisme</span></td>
+                    <td><strong style="color:#ea580c;">NACK</strong><br><span class="proto-sub">Mécanisme</span></td>
                     <td>ACK négatif — signalement de perte à la demande</td>
                     <td><span class="tag-ok">Fiabilité conditionnelle</span><br><span class="proto-sub">Retransmission uniquement si perte</span></td>
                     <td>Utilisé par PGM et certaines RTI ; zéro surcoût en cas nominal</td>
@@ -538,45 +538,45 @@
         <div class="timeline-diagram-container" style="margin:1.2rem 0;">
             <svg viewBox="0 0 620 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:620px;display:block;margin:auto;font-family:sans-serif;font-size:13px;">
                 <!-- CPU -->
-                <rect x="10" y="80" width="100" height="60" rx="6" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
-                <text x="60" y="106" text-anchor="middle" fill="#60a5fa" font-weight="bold">CPU</text>
-                <text x="60" y="123" text-anchor="middle" fill="#94a3b8" font-size="11">+ CRAM</text>
+                <rect x="10" y="80" width="100" height="60" rx="6" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="60" y="106" text-anchor="middle" fill="#374151" font-weight="bold">CPU</text>
+                <text x="60" y="123" text-anchor="middle" fill="#6b7280" font-size="11">+ CRAM</text>
                 <!-- RAM -->
-                <rect x="250" y="80" width="100" height="60" rx="6" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5"/>
-                <text x="300" y="115" text-anchor="middle" fill="#a78bfa" font-weight="bold">RAM</text>
+                <rect x="250" y="80" width="100" height="60" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+                <text x="300" y="115" text-anchor="middle" fill="#7c2d12" font-weight="bold">RAM</text>
                 <!-- GPU -->
-                <rect x="490" y="30" width="100" height="55" rx="6" fill="#1e293b" stroke="#4ade80" stroke-width="1.5"/>
-                <text x="540" y="63" text-anchor="middle" fill="#4ade80" font-weight="bold">GPU</text>
+                <rect x="490" y="30" width="100" height="55" rx="6" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="540" y="63" text-anchor="middle" fill="#374151" font-weight="bold">GPU</text>
                 <!-- VRAM -->
-                <rect x="490" y="135" width="100" height="55" rx="6" fill="#1e293b" stroke="#fb923c" stroke-width="1.5"/>
-                <text x="540" y="168" text-anchor="middle" fill="#fb923c" font-weight="bold">VRAM</text>
+                <rect x="490" y="135" width="100" height="55" rx="6" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="540" y="168" text-anchor="middle" fill="#374151" font-weight="bold">VRAM</text>
                 <!-- NIC -->
-                <rect x="250" y="175" width="100" height="40" rx="6" fill="#1e293b" stroke="#f87171" stroke-width="1.5"/>
-                <text x="300" y="200" text-anchor="middle" fill="#f87171" font-weight="bold">NIC</text>
+                <rect x="250" y="175" width="100" height="40" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+                <text x="300" y="200" text-anchor="middle" fill="#7c2d12" font-weight="bold">NIC</text>
 
                 <!-- CPU <-> RAM (DMA) -->
-                <line x1="110" y1="110" x2="250" y2="110" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="5,3"/>
-                <text x="180" y="104" text-anchor="middle" fill="#a78bfa" font-size="11">DMA</text>
+                <line x1="110" y1="110" x2="250" y2="110" stroke="#f97316" stroke-width="1.5" stroke-dasharray="5,3"/>
+                <text x="180" y="104" text-anchor="middle" fill="#f97316" font-size="11">DMA</text>
 
                 <!-- RAM <-> GPU (DMA) -->
-                <line x1="350" y1="95" x2="490" y2="57" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="5,3"/>
-                <text x="430" y="68" text-anchor="middle" fill="#4ade80" font-size="11">DMA</text>
+                <line x1="350" y1="95" x2="490" y2="57" stroke="#f97316" stroke-width="1.5" stroke-dasharray="5,3"/>
+                <text x="430" y="68" text-anchor="middle" fill="#f97316" font-size="11">DMA</text>
 
                 <!-- GPU <-> VRAM -->
-                <line x1="540" y1="85" x2="540" y2="135" stroke="#e2e8f0" stroke-width="1.5"/>
-                <text x="556" y="115" fill="#94a3b8" font-size="10">local</text>
+                <line x1="540" y1="85" x2="540" y2="135" stroke="#6b7280" stroke-width="1.5"/>
+                <text x="556" y="115" fill="#6b7280" font-size="10">local</text>
 
                 <!-- NIC <-> RAM (RDMA local) -->
-                <line x1="300" y1="175" x2="300" y2="140" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4,3"/>
-                <text x="316" y="162" fill="#f87171" font-size="10">RDMA</text>
+                <line x1="300" y1="175" x2="300" y2="140" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <text x="316" y="162" fill="#ea580c" font-size="10">RDMA</text>
 
                 <!-- NIC -> réseau -->
-                <line x1="250" y1="195" x2="130" y2="195" stroke="#f87171" stroke-width="1.5" marker-end="url(#arr)"/>
-                <text x="190" y="210" text-anchor="middle" fill="#f87171" font-size="11">réseau →</text>
+                <line x1="250" y1="195" x2="130" y2="195" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arr)"/>
+                <text x="190" y="210" text-anchor="middle" fill="#ea580c" font-size="11">réseau →</text>
 
                 <defs>
                     <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                        <path d="M0,0 L0,6 L8,3 z" fill="#f87171"/>
+                        <path d="M0,0 L0,6 L8,3 z" fill="#ea580c"/>
                     </marker>
                 </defs>
             </svg>
@@ -585,7 +585,7 @@
         <h4>Prédictibilité réseau — PRP et AFDX</h4>
         <p>Dans les systèmes embarqués critiques (avionique, ferroviaire), Ethernet standard est non déterministe : les collisions, retransmissions et variations de latence le rendent impropre à un usage temps-réel strict. Deux approches adressent ce problème : la <strong>redondance parallèle (PRP)</strong> et le <strong>réseau commuté déterministe (AFDX)</strong>.</p>
 
-        <h5 style="color:#94a3b8;margin:1rem 0 0.4rem;">PRP — Parallel Redundancy Protocol (IEC 62439-3)</h5>
+        <h5 style="color:#6b7280;margin:1rem 0 0.4rem;">PRP — Parallel Redundancy Protocol (IEC 62439-3)</h5>
         <p>PRP envoie chaque trame simultanément sur deux réseaux Ethernet indépendants (LAN A et LAN B). Le récepteur accepte la première trame arrivée et élimine le doublon.</p>
         <ul>
             <li><strong>Tolérance aux pannes à zéro-temps de recouvrement :</strong> si LAN A tombe, LAN B assure la continuité sans interruption ni retransmission — aucune reconfiguration n'est nécessaire.</li>
@@ -595,29 +595,29 @@
         <div class="timeline-diagram-container" style="margin:1rem 0;">
             <svg viewBox="0 0 580 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:580px;display:block;margin:auto;font-family:sans-serif;font-size:12px;">
                 <!-- Talker -->
-                <rect x="10" y="45" width="100" height="50" rx="6" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
-                <text x="60" y="66" text-anchor="middle" fill="#60a5fa" font-weight="bold">Talker</text>
-                <text x="60" y="82" text-anchor="middle" fill="#94a3b8" font-size="10">DANP</text>
+                <rect x="10" y="45" width="100" height="50" rx="6" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="60" y="66" text-anchor="middle" fill="#374151" font-weight="bold">Talker</text>
+                <text x="60" y="82" text-anchor="middle" fill="#6b7280" font-size="10">DANP</text>
                 <!-- LAN A -->
-                <rect x="200" y="15" width="160" height="36" rx="5" fill="#14532d" stroke="#4ade80" stroke-width="1.5"/>
-                <text x="280" y="38" text-anchor="middle" fill="#4ade80" font-weight="bold">LAN A</text>
+                <rect x="200" y="15" width="160" height="36" rx="5" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+                <text x="280" y="38" text-anchor="middle" fill="#7c2d12" font-weight="bold">LAN A</text>
                 <!-- LAN B -->
-                <rect x="200" y="89" width="160" height="36" rx="5" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
-                <text x="280" y="112" text-anchor="middle" fill="#a5b4fc" font-weight="bold">LAN B</text>
+                <rect x="200" y="89" width="160" height="36" rx="5" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="280" y="112" text-anchor="middle" fill="#374151" font-weight="bold">LAN B</text>
                 <!-- Listener -->
-                <rect x="460" y="45" width="110" height="50" rx="6" fill="#1e293b" stroke="#f87171" stroke-width="1.5"/>
-                <text x="515" y="65" text-anchor="middle" fill="#f87171" font-weight="bold">Listener</text>
-                <text x="515" y="81" text-anchor="middle" fill="#94a3b8" font-size="10">élimine doublon</text>
+                <rect x="460" y="45" width="110" height="50" rx="6" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="515" y="65" text-anchor="middle" fill="#374151" font-weight="bold">Listener</text>
+                <text x="515" y="81" text-anchor="middle" fill="#6b7280" font-size="10">élimine doublon</text>
                 <!-- Liens -->
-                <line x1="110" y1="60" x2="200" y2="33" stroke="#4ade80" stroke-width="1.5"/>
-                <line x1="110" y1="80" x2="200" y2="107" stroke="#818cf8" stroke-width="1.5"/>
-                <line x1="360" y1="33" x2="460" y2="60" stroke="#4ade80" stroke-width="1.5"/>
-                <line x1="360" y1="107" x2="460" y2="80" stroke="#818cf8" stroke-width="1.5"/>
-                <text x="280" y="75" text-anchor="middle" fill="#64748b" font-size="10">trames dupliquées</text>
+                <line x1="110" y1="60" x2="200" y2="33" stroke="#f97316" stroke-width="1.5"/>
+                <line x1="110" y1="80" x2="200" y2="107" stroke="#6b7280" stroke-width="1.5"/>
+                <line x1="360" y1="33" x2="460" y2="60" stroke="#f97316" stroke-width="1.5"/>
+                <line x1="360" y1="107" x2="460" y2="80" stroke="#6b7280" stroke-width="1.5"/>
+                <text x="280" y="75" text-anchor="middle" fill="#6b7280" font-size="10">trames dupliquées</text>
             </svg>
         </div>
 
-        <h5 style="color:#94a3b8;margin:1rem 0 0.4rem;">AFDX — Avionics Full-Duplex Switched Ethernet (ARINC 664 Part 7)</h5>
+        <h5 style="color:#6b7280;margin:1rem 0 0.4rem;">AFDX — Avionics Full-Duplex Switched Ethernet (ARINC 664 Part 7)</h5>
         <p>AFDX est un profil d'Ethernet commuté conçu pour l'avionique, imposant un déterminisme temporel strict via le concept de <strong>Virtual Link (VL)</strong>.</p>
         <ul>
             <li><strong>Virtual Link :</strong> canal logique unidirectionnel d'un émetteur vers un ou plusieurs récepteurs, configuré statiquement dans les commutateurs. Chaque VL a une bande passante garantie et bornée.</li>
@@ -647,29 +647,29 @@
             <svg viewBox="0 0 620 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:620px;display:block;margin:auto;font-family:sans-serif;font-size:12px;">
                 <defs>
                     <marker id="fi-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
                     </marker>
                     <marker id="fi-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#f87171"/>
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/>
                     </marker>
                 </defs>
                 <!-- Émetteur -->
-                <rect x="10" y="50" width="110" height="40" rx="6" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
-                <text x="65" y="75" text-anchor="middle" fill="#60a5fa" font-weight="bold">Émetteur</text>
+                <rect x="10" y="50" width="110" height="40" rx="6" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="65" y="75" text-anchor="middle" fill="#374151" font-weight="bold">Émetteur</text>
                 <!-- Flèche normale -->
-                <line x1="120" y1="70" x2="240" y2="70" stroke="#64748b" stroke-width="1.5" marker-end="url(#fi-arr)"/>
+                <line x1="120" y1="70" x2="240" y2="70" stroke="#6b7280" stroke-width="1.5" marker-end="url(#fi-arr)"/>
                 <!-- Fault Injector -->
-                <rect x="240" y="40" width="140" height="60" rx="6" fill="#450a0a" stroke="#f87171" stroke-width="2"/>
-                <text x="310" y="65" text-anchor="middle" fill="#fecaca" font-weight="bold">Fault Injector</text>
-                <text x="310" y="82" text-anchor="middle" fill="#f87171" font-size="10">drop · delay · corrupt · dup</text>
+                <rect x="240" y="40" width="140" height="60" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+                <text x="310" y="65" text-anchor="middle" fill="#7c2d12" font-weight="bold">Fault Injector</text>
+                <text x="310" y="82" text-anchor="middle" fill="#ea580c" font-size="10">drop · delay · corrupt · dup</text>
                 <!-- Flèche perturbée -->
-                <line x1="380" y1="70" x2="500" y2="70" stroke="#f87171" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#fi-red)"/>
+                <line x1="380" y1="70" x2="500" y2="70" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#fi-red)"/>
                 <!-- Récepteur -->
-                <rect x="500" y="50" width="110" height="40" rx="6" fill="#1e293b" stroke="#4ade80" stroke-width="1.5"/>
-                <text x="555" y="75" text-anchor="middle" fill="#4ade80" font-weight="bold">Récepteur</text>
+                <rect x="500" y="50" width="110" height="40" rx="6" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="555" y="75" text-anchor="middle" fill="#374151" font-weight="bold">Récepteur</text>
                 <!-- Injection verticale -->
-                <line x1="310" y1="20" x2="310" y2="40" stroke="#f87171" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#fi-red)"/>
-                <text x="310" y="15" text-anchor="middle" fill="#f87171" font-size="10">scénario de test</text>
+                <line x1="310" y1="20" x2="310" y2="40" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#fi-red)"/>
+                <text x="310" y="15" text-anchor="middle" fill="#ea580c" font-size="10">scénario de test</text>
             </svg>
         </div>
 
@@ -689,25 +689,25 @@
             </thead>
             <tbody>
                 <tr>
-                    <td><strong style="color:#60a5fa;">Physique (L1)</strong></td>
+                    <td><strong style="color:#f97316;">Physique (L1)</strong></td>
                     <td>Atténuation, bruit électrique</td>
                     <td>Signal CAN perturbé, câble dégradé</td>
                     <td>Générateur de signal, résistance variable</td>
                 </tr>
                 <tr>
-                    <td><strong style="color:#4ade80;">Liaison (L2)</strong></td>
+                    <td><strong style="color:#374151;">Liaison (L2)</strong></td>
                     <td>Corruption CRC, trame tronquée</td>
                     <td>FCS invalide, erreur bit AFDX</td>
                     <td>Scapy, FPGA injecteur</td>
                 </tr>
                 <tr>
-                    <td><strong style="color:#a78bfa;">Réseau/Transport (L3-L4)</strong></td>
+                    <td><strong style="color:#374151;">Réseau/Transport (L3-L4)</strong></td>
                     <td>Drop, délai, duplication</td>
                     <td>Perte paquet UDP, retard TCP</td>
                     <td>netem, iptables, Wireshark+Lua</td>
                 </tr>
                 <tr>
-                    <td><strong style="color:#fb923c;">Application (L7)</strong></td>
+                    <td><strong style="color:#ea580c;">Application (L7)</strong></td>
                     <td>Données hors gabarit, valeurs aberrantes</td>
                     <td>PDU DIS incohérente, attribut HLA hors plage</td>
                     <td>TTCN-3, fuzzer applicatif</td>
@@ -738,11 +738,11 @@
 
         <!-- Diagramme : co-simulation FMI -->
         <div class="timeline-diagram-container">
-            <h4 style="text-align:center; margin-top:0; margin-bottom:1.2rem; color:#0f172a; font-size:1.05rem;">Co-simulation FMI — échange aux points de communication</h4>
+            <h4 style="text-align:center; margin-top:0; margin-bottom:1.2rem; color:#111827; font-size:1.05rem;">Co-simulation FMI — échange aux points de communication</h4>
             <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" style="min-width:560px;max-width:100%;height:auto;">
                 <defs>
                     <marker id="fmi-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#a855f7"/>
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316"/>
                     </marker>
                     <marker id="fmi-arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                         <path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316"/>
@@ -750,58 +750,58 @@
                 </defs>
 
                 <!-- Master (outil hôte) -->
-                <rect x="20" y="30" width="180" height="160" rx="10" fill="#1e1b4b" stroke="#a855f7" stroke-width="2"/>
-                <text x="110" y="58" fill="#e9d5ff" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Master</text>
-                <text x="110" y="76" fill="#c4b5fd" font-family="sans-serif" font-size="10" text-anchor="middle">(outil hôte)</text>
-                <rect x="40" y="88" width="140" height="30" rx="5" fill="#312e81" stroke="#818cf8" stroke-width="1"/>
-                <text x="110" y="108" fill="#a5b4fc" font-family="sans-serif" font-size="10" text-anchor="middle">Ordonnancement</text>
-                <rect x="40" y="128" width="140" height="30" rx="5" fill="#312e81" stroke="#818cf8" stroke-width="1"/>
-                <text x="110" y="148" fill="#a5b4fc" font-family="sans-serif" font-size="10" text-anchor="middle">Gestion du temps</text>
+                <rect x="20" y="30" width="180" height="160" rx="10" fill="#1c1917" stroke="#f97316" stroke-width="2"/>
+                <text x="110" y="58" fill="#fff7ed" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Master</text>
+                <text x="110" y="76" fill="#fff7ed" font-family="sans-serif" font-size="10" text-anchor="middle">(outil hôte)</text>
+                <rect x="40" y="88" width="140" height="30" rx="5" fill="#374151" stroke="#6b7280" stroke-width="1"/>
+                <text x="110" y="108" fill="#fff7ed" font-family="sans-serif" font-size="10" text-anchor="middle">Ordonnancement</text>
+                <rect x="40" y="128" width="140" height="30" rx="5" fill="#374151" stroke="#6b7280" stroke-width="1"/>
+                <text x="110" y="148" fill="#fff7ed" font-family="sans-serif" font-size="10" text-anchor="middle">Gestion du temps</text>
 
                 <!-- FMU 1 -->
-                <rect x="290" y="20" width="160" height="80" rx="8" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
-                <text x="370" y="50" fill="#bfdbfe" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">FMU 1</text>
-                <text x="370" y="68" fill="#93c5fd" font-family="sans-serif" font-size="10" text-anchor="middle">Modèle mécanique</text>
-                <text x="370" y="84" fill="#64748b" font-family="sans-serif" font-size="9" text-anchor="middle">+ solveur interne</text>
+                <rect x="290" y="20" width="160" height="80" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+                <text x="370" y="50" fill="#7c2d12" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">FMU 1</text>
+                <text x="370" y="68" fill="#7c2d12" font-family="sans-serif" font-size="10" text-anchor="middle">Modèle mécanique</text>
+                <text x="370" y="84" fill="#6b7280" font-family="sans-serif" font-size="9" text-anchor="middle">+ solveur interne</text>
 
                 <!-- FMU 2 -->
-                <rect x="290" y="120" width="160" height="80" rx="8" fill="#14532d" stroke="#4ade80" stroke-width="1.5"/>
-                <text x="370" y="150" fill="#bbf7d0" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">FMU 2</text>
-                <text x="370" y="168" fill="#86efac" font-family="sans-serif" font-size="10" text-anchor="middle">Modèle thermique</text>
-                <text x="370" y="184" fill="#64748b" font-family="sans-serif" font-size="9" text-anchor="middle">+ solveur interne</text>
+                <rect x="290" y="120" width="160" height="80" rx="8" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+                <text x="370" y="150" fill="#374151" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">FMU 2</text>
+                <text x="370" y="168" fill="#374151" font-family="sans-serif" font-size="10" text-anchor="middle">Modèle thermique</text>
+                <text x="370" y="184" fill="#6b7280" font-family="sans-serif" font-size="9" text-anchor="middle">+ solveur interne</text>
 
                 <!-- FMU 3 -->
-                <rect x="540" y="60" width="190" height="100" rx="8" fill="#4a1942" stroke="#e879f9" stroke-width="1.5"/>
-                <text x="635" y="92" fill="#f5d0fe" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">FMU 3</text>
-                <text x="635" y="110" fill="#e879f9" font-family="sans-serif" font-size="10" text-anchor="middle">Contrôleur embarqué</text>
-                <text x="635" y="126" fill="#64748b" font-family="sans-serif" font-size="9" text-anchor="middle">(depuis Simulink)</text>
-                <text x="635" y="142" fill="#64748b" font-family="sans-serif" font-size="9" text-anchor="middle">+ solveur interne</text>
+                <rect x="540" y="60" width="190" height="100" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+                <text x="635" y="92" fill="#7c2d12" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">FMU 3</text>
+                <text x="635" y="110" fill="#7c2d12" font-family="sans-serif" font-size="10" text-anchor="middle">Contrôleur embarqué</text>
+                <text x="635" y="126" fill="#6b7280" font-family="sans-serif" font-size="9" text-anchor="middle">(depuis Simulink)</text>
+                <text x="635" y="142" fill="#6b7280" font-family="sans-serif" font-size="9" text-anchor="middle">+ solveur interne</text>
 
                 <!-- Flèches Master ↔ FMU -->
-                <line x1="200" y1="80" x2="288" y2="60" stroke="#a855f7" stroke-width="1.8" marker-end="url(#fmi-arr)"/>
-                <line x1="200" y1="110" x2="288" y2="155" stroke="#a855f7" stroke-width="1.8" marker-end="url(#fmi-arr)"/>
+                <line x1="200" y1="80" x2="288" y2="60" stroke="#f97316" stroke-width="1.8" marker-end="url(#fmi-arr)"/>
+                <line x1="200" y1="110" x2="288" y2="155" stroke="#f97316" stroke-width="1.8" marker-end="url(#fmi-arr)"/>
                 <!-- Flèche FMU1 → FMU3 -->
                 <line x1="450" y1="70" x2="538" y2="100" stroke="#f97316" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#fmi-arr2)"/>
                 <!-- Flèche FMU2 → FMU3 -->
                 <line x1="450" y1="155" x2="538" y2="130" stroke="#f97316" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#fmi-arr2)"/>
 
                 <!-- Labels échanges -->
-                <text x="240" y="62" fill="#a855f7" font-family="sans-serif" font-size="9" text-anchor="middle">setInput</text>
-                <text x="240" y="130" fill="#a855f7" font-family="sans-serif" font-size="9" text-anchor="middle">getOutput</text>
+                <text x="240" y="62" fill="#f97316" font-family="sans-serif" font-size="9" text-anchor="middle">setInput</text>
+                <text x="240" y="130" fill="#f97316" font-family="sans-serif" font-size="9" text-anchor="middle">getOutput</text>
                 <text x="498" y="78" fill="#f97316" font-family="sans-serif" font-size="9" text-anchor="middle">couplage</text>
 
                 <!-- Points de communication sur axe temps -->
-                <line x1="20" y1="210" x2="740" y2="210" stroke="#e2e8f0" stroke-width="1.5"/>
-                <text x="20" y="210" fill="#64748b" font-family="sans-serif" font-size="10">t₀</text>
-                <circle cx="150" cy="210" r="4" fill="#a855f7"/>
-                <text x="145" y="208" fill="#a855f7" font-family="sans-serif" font-size="8">hc</text>
-                <circle cx="300" cy="210" r="4" fill="#a855f7"/>
-                <text x="295" y="208" fill="#a855f7" font-family="sans-serif" font-size="8">hc</text>
-                <circle cx="450" cy="210" r="4" fill="#a855f7"/>
-                <text x="445" y="208" fill="#a855f7" font-family="sans-serif" font-size="8">hc</text>
-                <circle cx="600" cy="210" r="4" fill="#a855f7"/>
-                <text x="595" y="208" fill="#a855f7" font-family="sans-serif" font-size="8">hc</text>
-                <text x="400" y="195" fill="#64748b" font-family="sans-serif" font-size="9" text-anchor="middle">hc = pas de communication (communication step)</text>
+                <line x1="20" y1="210" x2="740" y2="210" stroke="#6b7280" stroke-width="1.5"/>
+                <text x="20" y="210" fill="#6b7280" font-family="sans-serif" font-size="10">t₀</text>
+                <circle cx="150" cy="210" r="4" fill="#fff7ed" stroke="#f97316" stroke-width="1.8"/>
+                <text x="145" y="208" fill="#f97316" font-family="sans-serif" font-size="8">hc</text>
+                <circle cx="300" cy="210" r="4" fill="#fff7ed" stroke="#f97316" stroke-width="1.8"/>
+                <text x="295" y="208" fill="#f97316" font-family="sans-serif" font-size="8">hc</text>
+                <circle cx="450" cy="210" r="4" fill="#fff7ed" stroke="#f97316" stroke-width="1.8"/>
+                <text x="445" y="208" fill="#f97316" font-family="sans-serif" font-size="8">hc</text>
+                <circle cx="600" cy="210" r="4" fill="#fff7ed" stroke="#f97316" stroke-width="1.8"/>
+                <text x="595" y="208" fill="#f97316" font-family="sans-serif" font-size="8">hc</text>
+                <text x="400" y="195" fill="#6b7280" font-family="sans-serif" font-size="9" text-anchor="middle">hc = pas de communication (communication step)</text>
             </svg>
         </div>
 
@@ -832,47 +832,47 @@
         <div class="timeline-diagram-container" style="padding: 1rem;">
             <svg viewBox="0 0 820 200" xmlns="http://www.w3.org/2000/svg" style="min-width:560px;max-width:100%;height:auto;">
                 <!-- En-têtes -->
-                <rect x="0" y="0" width="820" height="32" rx="6" fill="#1e293b"/>
-                <text x="140" y="21" fill="#e2e8f0" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Standard</text>
-                <text x="310" y="21" fill="#e2e8f0" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Norme</text>
-                <text x="460" y="21" fill="#e2e8f0" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Usage principal</text>
-                <text x="630" y="21" fill="#e2e8f0" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Gestion du temps</text>
-                <text x="760" y="21" fill="#e2e8f0" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Complexité</text>
+                <rect x="0" y="0" width="820" height="32" rx="6" fill="#1c1917"/>
+                <text x="140" y="21" fill="#fff7ed" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Standard</text>
+                <text x="310" y="21" fill="#fff7ed" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Norme</text>
+                <text x="460" y="21" fill="#fff7ed" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Usage principal</text>
+                <text x="630" y="21" fill="#fff7ed" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Gestion du temps</text>
+                <text x="760" y="21" fill="#fff7ed" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Complexité</text>
 
                 <!-- Ligne HLA -->
-                <rect x="0" y="32" width="820" height="52" rx="0" fill="#172554" opacity="0.6"/>
-                <text x="140" y="63" fill="#60a5fa" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">HLA</text>
-                <text x="310" y="58" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">IEEE 1516</text>
-                <text x="310" y="74" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">(OTAN STANAG)</text>
-                <text x="460" y="58" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">Fédérations complexes,</text>
-                <text x="460" y="74" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">défense, aéronautique</text>
-                <text x="630" y="63" fill="#4ade80" font-family="sans-serif" font-size="10" text-anchor="middle">Avancée (LBTS, lookahead)</text>
-                <text x="760" y="63" fill="#fbbf24" font-family="sans-serif" font-size="10" text-anchor="middle">Élevée</text>
+                <rect x="0" y="32" width="820" height="52" rx="0" fill="#fff7ed"/>
+                <text x="140" y="63" fill="#f97316" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">HLA</text>
+                <text x="310" y="58" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle">IEEE 1516</text>
+                <text x="310" y="74" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle">(OTAN STANAG)</text>
+                <text x="460" y="58" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle">Fédérations complexes,</text>
+                <text x="460" y="74" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle">défense, aéronautique</text>
+                <text x="630" y="63" fill="#111827" font-family="sans-serif" font-size="10" text-anchor="middle">Avancée (LBTS, lookahead)</text>
+                <text x="760" y="63" fill="#111827" font-family="sans-serif" font-size="10" text-anchor="middle">Élevée</text>
 
                 <!-- Ligne DIS -->
-                <rect x="0" y="84" width="820" height="52" rx="0" fill="#1e293b" opacity="0.6"/>
+                <rect x="0" y="84" width="820" height="52" rx="0" fill="#fafaf9"/>
                 <text x="140" y="115" fill="#f97316" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">DIS</text>
-                <text x="310" y="110" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">IEEE 1278</text>
-                <text x="460" y="110" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">Simulation militaire,</text>
-                <text x="460" y="126" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">entraînement temps-réel</text>
+                <text x="310" y="110" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle">IEEE 1278</text>
+                <text x="460" y="110" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle">Simulation militaire,</text>
+                <text x="460" y="126" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle">entraînement temps-réel</text>
                 <text x="630" y="115" fill="#f97316" font-family="sans-serif" font-size="10" text-anchor="middle">Dead reckoning (simple)</text>
-                <text x="760" y="115" fill="#4ade80" font-family="sans-serif" font-size="10" text-anchor="middle">Faible</text>
+                <text x="760" y="115" fill="#111827" font-family="sans-serif" font-size="10" text-anchor="middle">Faible</text>
 
                 <!-- Ligne FMI -->
-                <rect x="0" y="136" width="820" height="52" rx="0" fill="#14532d" opacity="0.4"/>
-                <text x="140" y="167" fill="#4ade80" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">FMI / FMU</text>
-                <text x="310" y="162" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">Modelica v2 / v3</text>
-                <text x="310" y="178" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">(MAP standard)</text>
-                <text x="460" y="162" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">Échange de modèles</text>
-                <text x="460" y="178" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">multi-outils (co-sim)</text>
-                <text x="630" y="167" fill="#94a3b8" font-family="sans-serif" font-size="10" text-anchor="middle">Via master (pas de comm.)</text>
-                <text x="760" y="167" fill="#4ade80" font-family="sans-serif" font-size="10" text-anchor="middle">Moyenne</text>
+                <rect x="0" y="136" width="820" height="52" rx="0" fill="#fff7ed"/>
+                <text x="140" y="167" fill="#f97316" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">FMI / FMU</text>
+                <text x="310" y="162" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle">Modelica v2 / v3</text>
+                <text x="310" y="178" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle">(MAP standard)</text>
+                <text x="460" y="162" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle">Échange de modèles</text>
+                <text x="460" y="178" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle">multi-outils (co-sim)</text>
+                <text x="630" y="167" fill="#6b7280" font-family="sans-serif" font-size="10" text-anchor="middle">Via master (pas de comm.)</text>
+                <text x="760" y="167" fill="#111827" font-family="sans-serif" font-size="10" text-anchor="middle">Moyenne</text>
 
                 <!-- Séparateurs verticaux -->
-                <line x1="230" y1="0" x2="230" y2="200" stroke="#334155" stroke-width="1"/>
-                <line x1="390" y1="0" x2="390" y2="200" stroke="#334155" stroke-width="1"/>
-                <line x1="540" y1="0" x2="540" y2="200" stroke="#334155" stroke-width="1"/>
-                <line x1="710" y1="0" x2="710" y2="200" stroke="#334155" stroke-width="1"/>
+                <line x1="230" y1="0" x2="230" y2="200" stroke="#d1d5db" stroke-width="1"/>
+                <line x1="390" y1="0" x2="390" y2="200" stroke="#d1d5db" stroke-width="1"/>
+                <line x1="540" y1="0" x2="540" y2="200" stroke="#d1d5db" stroke-width="1"/>
+                <line x1="710" y1="0" x2="710" y2="200" stroke="#d1d5db" stroke-width="1"/>
             </svg>
         </div>
 
@@ -889,8 +889,8 @@
             margin: 1.5rem 0;
         }
         .proto-table thead tr {
-            background: #1e293b;
-            color: #e2e8f0;
+            background: #1c1917;
+            color: #fff7ed;
         }
         .proto-table th {
             padding: 0.6rem 0.9rem;
@@ -898,32 +898,28 @@
             font-weight: 600;
             font-size: 0.8rem;
             letter-spacing: 0.03em;
-            border-bottom: 2px solid #334155;
+            border-bottom: 2px solid #f97316;
         }
         .proto-table td {
             padding: 0.65rem 0.9rem;
             vertical-align: top;
-            border-bottom: 1px solid #e2e8f0;
-            color: #334155;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            color: #cbd5e1;
             line-height: 1.5;
         }
         .proto-table tbody tr:last-child td { border-bottom: none; }
-        .proto-table tbody tr:nth-child(odd)  { background: #f8fafc; }
-        .proto-table tbody tr:nth-child(even) { background: #f1f5f9; }
-        .proto-sub { font-size: 0.75rem; color: #64748b; }
-        .tag-ok  { display:inline-block; background:#dcfce7; color:#166534; border-radius:4px; padding:1px 6px; font-size:0.75rem; font-weight:600; }
-        .tag-ko  { display:inline-block; background:#fee2e2; color:#991b1b; border-radius:4px; padding:1px 6px; font-size:0.75rem; font-weight:600; }
-        .tag-warn{ display:inline-block; background:#ffedd5; color:#9a3412; border-radius:4px; padding:1px 6px; font-size:0.75rem; font-weight:600; }
-        .tag-mid { display:inline-block; background:#fef9c3; color:#854d0e; border-radius:4px; padding:1px 6px; font-size:0.75rem; font-weight:600; }
+        .proto-table tbody tr:nth-child(odd)  { background: rgba(255,255,255,0.03); }
+        .proto-table tbody tr:nth-child(even) { background: rgba(249,115,22,0.05); }
+        .proto-sub { font-size: 0.75rem; color: #94a3b8; }
+        .tag-ok  { display:inline-block; background:rgba(249,115,22,0.15); color:#fb923c; border-radius:4px; padding:1px 6px; font-size:0.75rem; font-weight:600; }
+        .tag-ko  { display:inline-block; background:rgba(255,255,255,0.08); color:#cbd5e1; border-radius:4px; padding:1px 6px; font-size:0.75rem; font-weight:600; }
+        .tag-warn{ display:inline-block; background:rgba(249,115,22,0.15); color:#fb923c; border-radius:4px; padding:1px 6px; font-size:0.75rem; font-weight:600; }
+        .tag-mid { display:inline-block; background:rgba(249,115,22,0.1); color:#fdba74; border-radius:4px; padding:1px 6px; font-size:0.75rem; font-weight:600; }
 
         .timeline-diagram-container {
             margin: 2rem 0;
-            background: #ffffff;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
             padding: 1.5rem 1rem;
             overflow-x: auto;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
         }
     </style>
 </body>

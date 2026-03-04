@@ -9,7 +9,7 @@
 <body>
     <!-- Tâches d'arrière-plan pour l'effet Glassmorphism -->
     <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
+    <div class="cursor-halo" id="cursor-halo"></div>
 
     <div class="app-container">
         <!-- Barre de navigation latérale (Sidebar) -->
@@ -21,34 +21,38 @@
             
             <div class="nav-links">
                 <button class="nav-btn active" onclick="loadSection('section-intro.html', this)">
-                    <span class="icon">🏠</span> Introduction
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><polyline points="9 21 9 13 15 13 15 21"/></svg></span> Introduction
                 </button>
                 <button class="nav-btn" onclick="loadSection('section-definitions.html', this)">
-                    <span class="icon">📖</span> Définitions
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/></svg></span> Définitions
                 </button>
                 <button class="nav-btn" onclick="loadSection('section-classifications.html', this)">
-                    <span class="icon">🗂️</span> Classifications
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span> Classifications
                 </button>
                 <button class="nav-btn" onclick="loadSection('section-contexte.html', this)">
-                    <span class="icon">🌍</span> Contexte
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span> Contexte
                 </button>
                 <button class="nav-btn" onclick="loadSection('section-temps.html', this)">
-                    <span class="icon">⏱️</span> Représentation du temps
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span> Représentation du temps
                 </button>
                 <button class="nav-btn" onclick="loadSection('section-distribuee.html', this)">
-                    <span class="icon">🌐</span> Simulation distribuée
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><line x1="12" y1="7" x2="5" y2="17"/><line x1="12" y1="7" x2="19" y2="17"/><line x1="5" y1="19" x2="19" y2="19"/></svg></span> Simulation distribuée
                 </button>
                 <button class="nav-btn" onclick="loadSection('section-modelisation.html', this)">
-                    <span class="icon">📐</span> Modélisation
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="6" height="5" rx="1"/><rect x="16" y="3" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><line x1="5" y1="8" x2="5" y2="13"/><line x1="19" y1="8" x2="19" y2="13"/><line x1="5" y1="13" x2="19" y2="13"/><line x1="12" y1="13" x2="12" y2="16"/></svg></span> Modélisation
                 </button>
                 <button class="nav-btn" onclick="loadSection('section-representativite.html', this)">
-                    <span class="icon">🎯</span> Représentativité
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span> Représentativité
                 </button>
                 <button class="nav-btn" onclick="loadSection('section-outils.html', this)">
-                    <span class="icon">🛠️</span> Outils
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span> Outils
                 </button>
                 <button class="nav-btn" onclick="loadSection('section-matlab.html', this)">
-                    <span class="icon">💻</span> MATLAB
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="12" y1="3" x2="12" y2="21" stroke-dasharray="2 2"/></svg></span> MATLAB
+                </button>
+                <div style="height: 1px; background: rgba(249,115,22,0.2); margin: 8px 4px;"></div>
+                <button class="nav-btn" onclick="loadSection('section-examen.html', this)">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span> Examen Blanc
                 </button>
             </div>
         </nav>
@@ -65,6 +69,25 @@
     </div>
 
     <script>
+        // Halo orange qui suit le curseur
+        const halo = document.getElementById('cursor-halo');
+
+        function moveHalo(x, y) {
+            halo.style.left = x + 'px';
+            halo.style.top = y + 'px';
+        }
+
+        document.addEventListener('mousemove', (e) => moveHalo(e.clientX, e.clientY));
+
+        function attachIframeHalo(frame) {
+            try {
+                frame.contentWindow.document.addEventListener('mousemove', (e) => {
+                    const rect = frame.getBoundingClientRect();
+                    moveHalo(rect.left + e.clientX, rect.top + e.clientY);
+                });
+            } catch (err) { /* cross-origin, ignoré */ }
+        }
+
         let isCompactMode = localStorage.getItem('isCompactMode') === 'true';
 
         // Initialisation au chargement de la page principale
@@ -90,7 +113,8 @@
             frame.onload = () => {
                 frame.style.opacity = 1;
                 applyModeToFrame();
-                
+                attachIframeHalo(frame);
+
                 // Restaurer la position de défilement
                 const scrollPos = localStorage.getItem('scrollPos_' + savedSection);
                 if (scrollPos) {
@@ -117,7 +141,8 @@
                 frame.onload = () => {
                     frame.style.opacity = 1;
                     applyModeToFrame(); // Appliquer le mode à la nouvelle page chargée
-                    
+                    attachIframeHalo(frame);
+
                     // Restaurer la position de défilement pour cette nouvelle page
                     const scrollPos = localStorage.getItem('scrollPos_' + url);
                     if (scrollPos) {

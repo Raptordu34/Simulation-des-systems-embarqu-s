@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" width="680" height="280" font-family="'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <filter id="glow-o">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#f97316" flood-opacity="0.42"/>
+    </filter>
+    <filter id="clay-node" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6"  stdDeviation="10" flood-color="#f97316" flood-opacity="0.20"/>
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#1c1917" flood-opacity="0.12"/>
+    </filter>
+    <radialGradient id="hl" cx="50%" cy="0%" r="70%">
+      <stop offset="0%"   stop-color="white" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ffe4c8"/>
+    </linearGradient>
+    <linearGradient id="gs" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#dde4ef"/>
+    </linearGradient>
+
+    <!--
+      Arrowheads — dos incurvé via bezier C pour aspect organique/fluffy
+      Tip = point le plus à droite → refX positionné dessus
+    -->
+
+    <!-- orange · tip à x=15 -->
+    <marker id="ao" markerWidth="20" markerHeight="13" refX="15" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 2 C 4 2 8 4.5 8 6 C 8 7.5 4 10 0 10 L 15 6 Z" fill="#f97316"/>
+    </marker>
+    <!-- orange gauche (bidirectionnel) -->
+    <marker id="ao-l" markerWidth="20" markerHeight="13" refX="0" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 15 2 C 11 2 7 4.5 7 6 C 7 7.5 11 10 15 10 L 0 6 Z" fill="#f97316"/>
+    </marker>
+    <!-- gris -->
+    <marker id="ag" markerWidth="20" markerHeight="13" refX="15" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 2 C 4 2 8 4.5 8 6 C 8 7.5 4 10 0 10 L 15 6 Z" fill="#6b7280"/>
+    </marker>
+    <!-- gris gauche -->
+    <marker id="ag-l" markerWidth="20" markerHeight="13" refX="0" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 15 2 C 11 2 7 4.5 7 6 C 7 7.5 11 10 15 10 L 0 6 Z" fill="#6b7280"/>
+    </marker>
+    <!-- danger -->
+    <marker id="ad" markerWidth="20" markerHeight="13" refX="15" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 2 C 4 2 8 4.5 8 6 C 8 7.5 4 10 0 10 L 15 6 Z" fill="#ea580c"/>
+    </marker>
+
+    <!-- Dots d'origine (épaisseur à la source) -->
+    <marker id="dot-o" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="5" fill="#f97316"/>
+    </marker>
+    <marker id="dot-g" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="4" fill="#6b7280"/>
+    </marker>
+    <marker id="dot-d" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="5" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <!-- ── Colonne gauche ── -->
+  <text x="30" y="22" font-size="10" font-weight="700" fill="#f97316" letter-spacing="1">TYPES DE LIGNES</text>
+
+  <!-- Flux actif -->
+  <line x1="40" y1="52" x2="222" y2="52"
+        stroke="#f97316" stroke-width="3.5" stroke-linecap="round"
+        marker-start="url(#dot-o)" marker-end="url(#ao)"
+        filter="url(#glow-o)"/>
+  <text x="130" y="40" text-anchor="middle" font-size="10" font-weight="600" fill="#f97316">Flux actif</text>
+
+  <!-- Flux neutre -->
+  <line x1="40" y1="96" x2="222" y2="96"
+        stroke="#6b7280" stroke-width="2.5" stroke-linecap="round"
+        marker-start="url(#dot-g)" marker-end="url(#ag)"/>
+  <text x="130" y="84" text-anchor="middle" font-size="10" fill="#6b7280">Flux neutre</text>
+
+  <!-- Couplage tiret orange -->
+  <line x1="40" y1="140" x2="222" y2="140"
+        stroke="#f97316" stroke-width="2.5" stroke-linecap="round"
+        stroke-dasharray="10,6"
+        marker-start="url(#dot-o)" marker-end="url(#ao)"/>
+  <text x="130" y="128" text-anchor="middle" font-size="10" fill="#f97316">Couplage / tiret</text>
+
+  <!-- Faute danger -->
+  <line x1="40" y1="184" x2="222" y2="184"
+        stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"
+        stroke-dasharray="6,5"
+        marker-start="url(#dot-d)" marker-end="url(#ad)"/>
+  <text x="130" y="172" text-anchor="middle" font-size="10" fill="#ea580c">Faute injectée</text>
+
+  <!-- Secondaire tiret fin -->
+  <line x1="40" y1="228" x2="222" y2="228"
+        stroke="#6b7280" stroke-width="1.6" stroke-linecap="round"
+        stroke-dasharray="5,5" marker-end="url(#ag)"/>
+  <text x="130" y="216" text-anchor="middle" font-size="10" fill="#9ca3af">Secondaire fin</text>
+
+  <!-- Séparateur -->
+  <line x1="268" y1="10" x2="268" y2="258" stroke="#e8e0d8" stroke-width="1" stroke-dasharray="6,4"/>
+
+  <!-- ── Colonne droite : mise en situation ── -->
+  <text x="294" y="22" font-size="10" font-weight="700" fill="#f97316" letter-spacing="1">MISE EN SITUATION</text>
+
+  <!-- Nœud A -->
+  <g filter="url(#clay-node)">
+    <rect x="294" y="36" width="110" height="52" rx="18" fill="url(#gp)" stroke="#f97316" stroke-width="1.4"/>
+    <rect x="294" y="36" width="110" height="52" rx="18" fill="url(#hl)"/>
+  </g>
+  <text x="349" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#7c2d12">Nœud A</text>
+  <text x="349" y="78" text-anchor="middle" font-size="9" fill="#9a3412" letter-spacing="0.8">PRIMARY</text>
+
+  <!-- Bidirectionnel A ↔ B -->
+  <line x1="418" y1="62" x2="518" y2="62"
+        stroke="#f97316" stroke-width="3.5" stroke-linecap="round"
+        marker-start="url(#ao-l)" marker-end="url(#ao)"
+        filter="url(#glow-o)"/>
+
+  <!-- Nœud B -->
+  <g filter="url(#clay-node)">
+    <rect x="530" y="36" width="110" height="52" rx="18" fill="url(#gs)" stroke="#6b7280" stroke-width="1.2"/>
+    <rect x="530" y="36" width="110" height="52" rx="18" fill="url(#hl)"/>
+  </g>
+  <text x="585" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="#374151">Nœud B</text>
+  <text x="585" y="78" text-anchor="middle" font-size="9" fill="#6b7280" letter-spacing="0.8">SECONDARY</text>
+
+  <!-- Feedback courbé -->
+  <path d="M 404 90 Q 404 148 349 148 Q 294 148 294 110"
+        stroke="#f97316" stroke-width="2.2" fill="none"
+        stroke-linecap="round" stroke-dasharray="9,5"
+        marker-end="url(#ao)"/>
+  <text x="374" y="162" text-anchor="middle" font-size="9" fill="#f97316">feedback</text>
+
+  <!-- Orthogonale B → C -->
+  <path d="M 530 92 L 470 92 L 470 182 L 530 182"
+        stroke="#6b7280" stroke-width="2.2" fill="none"
+        stroke-linecap="round" stroke-linejoin="round"
+        marker-start="url(#dot-g)" marker-end="url(#ag)"/>
+  <text x="449" y="142" text-anchor="middle" font-size="9" fill="#6b7280" transform="rotate(-90 449 142)">routage</text>
+
+  <!-- Nœud C -->
+  <g filter="url(#clay-node)">
+    <rect x="530" y="168" width="110" height="52" rx="18" fill="url(#gs)" stroke="#6b7280" stroke-width="1.2"/>
+    <rect x="530" y="168" width="110" height="52" rx="18" fill="url(#hl)"/>
+  </g>
+  <text x="585" y="194" text-anchor="middle" font-size="12" font-weight="600" fill="#374151">Nœud C</text>
+  <text x="585" y="210" text-anchor="middle" font-size="9" fill="#6b7280" letter-spacing="0.8">SECONDARY</text>
+
+  <!-- Légende -->
+  <line x1="30" y1="252" x2="650" y2="252" stroke="#f0ede8" stroke-width="1"/>
+  <rect x="30"  y="260" width="90" height="16" rx="8" fill="#f97316"/>
+  <text x="75"  y="272" text-anchor="middle" font-size="9" font-weight="600" fill="white">flux actif</text>
+  <rect x="132" y="260" width="90" height="16" rx="8" fill="#f1f5f9" stroke="#6b7280" stroke-width="1"/>
+  <text x="177" y="272" text-anchor="middle" font-size="9" fill="#374151">flux neutre</text>
+  <rect x="234" y="260" width="90" height="16" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="279" y="272" text-anchor="middle" font-size="9" font-weight="600" fill="#9a3412">danger</text>
+</svg>
